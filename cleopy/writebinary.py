@@ -126,11 +126,11 @@ class MetadataPerVariable(DataTypeCodes):
     def __init__(self):
         super().__init__()
 
-        self.mpv_format = "IIIccd"
+        self.mpv_format = "QIIccd"  # 64-bit start position allows files > 4 GB
         self.mpv_bytesize = self.format_size(self.mpv_format)
 
     def varmetadata(self, datap0, ndata, datatype, unit, scale_factor):
-        bytespos0 = np.uintc(datap0)  # position of first datapoint of var
+        bytespos0 = np.uint64(datap0)  # position of first datapoint of var
         varsz = self.dtype2bytesize(datatype)  # size in bytes of 1 datapoint of var
         nvar = np.uintc(ndata)  # number of datapoints of var
         vartype = self.d2binaryf[datatype]  # binary char symbolising datatype of var
@@ -139,7 +139,7 @@ class MetadataPerVariable(DataTypeCodes):
 
         metapervar = [bytespos0, varsz, nvar, vartype, varunts, varsf]
 
-        varbytes = varsz * nvar
+        varbytes = int(varsz) * int(nvar)  # python int, cannot overflow
 
         return metapervar, varbytes
 
@@ -160,8 +160,8 @@ class CreateMetadataForBinaryArray(MetadataPerVariable):
             + " 2. no. bytes of (this) global metadata string, 3. no. bytes"
             + " per variable specific metadata, 4. no. of variables in data]."
             + " After this global metadata string comes variable specific"
-            + " metadata. For each variable, this is 3 unsigned ints, 2 chars"
-            + " and then a double; it states: [1. position of first databyte,"
+            + " metadata. For each variable, this is 1 unsigned 64-bit int, 2 unsigned"
+            + " ints, 2 chars and then a double; it states: [1. position of first databyte,"
             + " 2. size (in bytes) of one datapoint, 3. no. of datapoints,"
             + " 4. char to indicate python struct type, 5. char to indicate"
             + " the units once multiplied by, 6. the scale factor]. "
@@ -171,7 +171,7 @@ class CreateMetadataForBinaryArray(MetadataPerVariable):
     def get_metadata(self):
         gblmeta, gblmeta_format, gblmeta_bytes = self.metastr_to_chars(self.gblmetastr)
 
-        datap0 = (
+        datap0 = int(
             self.format_size("IIII") + gblmeta_bytes + self.mpv_bytesize * self.nvars
         )
         metapvars, metapvars_format, metapv_bytes = self.variables_metadata(datap0)

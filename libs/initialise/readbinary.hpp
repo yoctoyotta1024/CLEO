@@ -20,6 +20,7 @@
 #ifndef LIBS_INITIALISE_READBINARY_HPP_
 #define LIBS_INITIALISE_READBINARY_HPP_
 
+#include <cstdint>
 #include <filesystem>
 #include <fstream>
 #include <ios>
@@ -47,7 +48,7 @@ struct GblMetadata {
 /* metadata in file related to a
 particular variable (vaR) in that file */
 struct VarMetadata {
-  unsigned int b0;      // first byte in file containing this var's data
+  uint64_t b0;          // first byte in file containing this var's data (64-bit for files > 4 GB)
   unsigned int bsize;   // size in bytes of 1 datapoint of this var
   unsigned int nvar;    // no. datapoints of this var
   char vtype;           // char indicating type of this var
