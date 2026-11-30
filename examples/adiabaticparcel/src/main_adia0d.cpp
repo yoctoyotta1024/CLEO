@@ -89,7 +89,8 @@ inline MicrophysicalProcess auto create_microphysics(const Config& config,
 
 template <typename Dataset, typename Store>
 inline Observer auto create_superdrops_observer(const unsigned int interval, Dataset& dataset,
-                                                Store& store, const int maxchunk) {
+                                                Store& store, const int maxchunk,
+                                                const size_t maxnsupers, const unsigned int t_end) {
   CollectDataForDataset<Dataset> auto sdid = CollectSdId(dataset, maxchunk);
   CollectDataForDataset<Dataset> auto sdgbxindex = CollectSdgbxindex(dataset, maxchunk);
   CollectDataForDataset<Dataset> auto xi = CollectXi(dataset, maxchunk);
@@ -97,7 +98,7 @@ inline Observer auto create_superdrops_observer(const unsigned int interval, Dat
   CollectDataForDataset<Dataset> auto msol = CollectMsol(dataset, maxchunk);
 
   const auto collect_sddata = msol >> radius >> xi >> sdgbxindex >> sdid;
-  return SuperdropsObserver(interval, dataset, store, maxchunk, collect_sddata);
+  return SuperdropsObserver(interval, dataset, store, maxchunk, maxnsupers, t_end, collect_sddata);
 }
 
 template <typename Dataset, typename Store>
@@ -105,17 +106,21 @@ inline Observer auto create_observer(const Config& config, const Timesteps& tste
                                      Dataset& dataset, Store& store) {
   const auto obsstep = tsteps.get_obsstep();
   const auto maxchunk = config.get_maxchunk();
+  const auto maxnsupers = config.get_maxnsupers();
   const auto ngbxs = config.get_ngbxs();
+  const auto t_end = tsteps.get_t_end();
 
   const Observer auto obs1 = StreamOutObserver(obsstep * 10, &step2realtime);
 
-  const Observer auto obs2 = TimeObserver(obsstep, dataset, store, maxchunk, &step2dimlesstime);
+  const Observer auto obs2 =
+      TimeObserver(obsstep, dataset, store, maxchunk, &step2dimlesstime, t_end);
 
   const Observer auto obs3 = GbxindexObserver(dataset, store, maxchunk, ngbxs);
 
   const Observer auto obs4 = StateObserver(obsstep, dataset, maxchunk, ngbxs);
 
-  const Observer auto obs5 = create_superdrops_observer(obsstep, dataset, store, maxchunk);
+  const Observer auto obs5 =
+      create_superdrops_observer(obsstep, dataset, store, maxchunk, maxnsupers, t_end);
 
   return obs5 >> obs4 >> obs3 >> obs2 >> obs1;
 }

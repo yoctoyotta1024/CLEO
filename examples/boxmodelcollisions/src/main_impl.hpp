@@ -82,14 +82,15 @@ inline auto create_movement(const CartesianMaps& gbxmaps) {
 
 template <typename Dataset, typename Store>
 inline Observer auto create_superdrops_observer(const unsigned int interval, Dataset& dataset,
-                                                Store& store, const int maxchunk) {
+                                                Store& store, const int maxchunk,
+                                                const size_t maxnsupers, const unsigned int t_end) {
   CollectDataForDataset<Dataset> auto sdid = CollectSdId(dataset, maxchunk);
   CollectDataForDataset<Dataset> auto xi = CollectXi(dataset, maxchunk);
   CollectDataForDataset<Dataset> auto radius = CollectRadius(dataset, maxchunk);
   CollectDataForDataset<Dataset> auto msol = CollectMsol(dataset, maxchunk);
 
   const auto collect_sddata = msol >> radius >> xi >> sdid;
-  return SuperdropsObserver(interval, dataset, store, maxchunk, collect_sddata);
+  return SuperdropsObserver(interval, dataset, store, maxchunk, maxnsupers, t_end, collect_sddata);
 }
 
 template <typename Dataset, typename Store>
@@ -97,12 +98,16 @@ inline Observer auto create_observer(const Config& config, const Timesteps& tste
                                      Dataset& dataset, Store& store) {
   const auto obsstep = tsteps.get_obsstep();
   const auto maxchunk = config.get_maxchunk();
+  const auto maxnsupers = config.get_maxnsupers();
+  const auto t_end = tsteps.get_t_end();
 
   const Observer auto obs0 = StreamOutObserver(obsstep, &step2realtime);
 
-  const Observer auto obs1 = TimeObserver(obsstep, dataset, store, maxchunk, &step2dimlesstime);
+  const Observer auto obs1 =
+      TimeObserver(obsstep, dataset, store, maxchunk, &step2dimlesstime, t_end);
 
-  const Observer auto obssd = create_superdrops_observer(obsstep, dataset, store, maxchunk);
+  const Observer auto obssd =
+      create_superdrops_observer(obsstep, dataset, store, maxchunk, maxnsupers, t_end);
 
   return obssd >> obs1 >> obs0;
 }
