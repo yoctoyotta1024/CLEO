@@ -14,7 +14,7 @@
  * -----
  * File Description:
  * Distributed memory enabled structure to create a ZarrGroup which is xarray
- * and netCDF compatible. All processes have data, only one process creates the
+ * and netCDF4 compatible. All processes have data, only one process creates the
  * output arrays, receives data, organizes it, and writes to the filesystem.
  */
 
@@ -34,6 +34,7 @@
 #include <vector>
 
 #include "configuration/communicator.hpp"
+#include "zarr/dataset_attrs.hpp"
 #include "zarr/variable_metadata.hpp"
 #include "zarr/xarray_zarr_array.hpp"
 #include "zarr/zarr_group.hpp"
@@ -44,7 +45,7 @@
  *
  * This class provides functionality to create a dataset as a group of arrays obeying the Zarr
  * storage specification version 2 (https://zarr.readthedocs.io/en/stable/spec/v2.html) that is
- * also compatible with Xarray and NetCDF.
+ * also compatible with Xarray and NetCDF4.
  *
  * @tparam Store The type of the store object used by the dataset.
  */
@@ -216,19 +217,23 @@ class CollectiveDataset {
 
  public:
   /**
-   * @brief Constructs a Dataset with the specified store object.
+   * @brief Constructs a Dataset with the specified store object, recording the setup in its
+   * attributes.
    *
    * This constructor initializes a Dataset with the provided store object by initialising a
-   * ZarrGroup and writing some additional metatdata for Xarray and NetCDF.
+   * ZarrGroup and writing the dataset's attributes (see `dataset_attributes_json(...)`), i.e.
+   * some metadata for Xarray and NetCDF, as well as information about the run setup, e.g.
+   * the time the dataset was created, the contents of the configuration file,
+   * and Cleo's constants (cleoconstants.hpp).
    *
+   * @param config_filename The name of the YAML configuration file.
    * @param store The store object associated with the Dataset.
    */
-  explicit CollectiveDataset(Store& store) : group(store), datasetdims() {
-    store[".zattrs"] =
-        "{\n"
-        "  \"creator\": \"Clara Bayley\",\n"
-        "  \"title\": \"Dataset from CLEO is Xarray and NetCDF compatible Zarr Group of Arrays\""
-        "\n}";
+  CollectiveDataset(const std::filesystem::path config_filename, Store& store)
+      : group(store), datasetdims() {
+    if (init_communicator::get_comm_rank() == 0) {
+      store[".zattrs"] = dataset_attributes_json(config_filename);
+    }
     global_superdroplet_ordering = std::make_shared<std::vector<unsigned int>>();
     comm = init_communicator::get_communicator();
   }

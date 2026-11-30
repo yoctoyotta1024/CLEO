@@ -15,6 +15,7 @@ find_package(MPI REQUIRED COMPONENTS C)
 
 # Add executables and create library target
 set(SOURCES
+"dataset_attrs.cpp"
 "fsstore.cpp"
 "xarray_metadata.cpp"
 "zarr_metadata.cpp"
