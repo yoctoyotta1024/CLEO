@@ -38,7 +38,7 @@ def create_null_sdm(cleo, tsteps, gbxmaps):
     return sdm
 
 
-def create_sdm(cleo, cleo_config, tsteps, is_sdm_null):
+def create_sdm(cleo, config_filename, cleo_config, tsteps, is_sdm_null):
     print("CLEO STATUS: creating GridboxMaps")
     gbxmaps = cleo.create_cartesian_maps(
         cleo_config.get_ngbxs(),
@@ -52,7 +52,7 @@ def create_sdm(cleo, cleo_config, tsteps, is_sdm_null):
     else:
         print("CLEO STATUS: creating Observer")
         store = cleo.FSStore(cleo_config.get_zarrbasedir())
-        dataset = cleo.SimpleDataset(store)
+        dataset = cleo.SimpleDataset(config_filename.resolve(), store)
         obs = cleo.pycreate_observer(cleo_config, tsteps, dataset, store)
 
         print("CLEO STATUS: creating Microphysical Process")
@@ -104,6 +104,7 @@ class CleoSDM:
     def __init__(
         self,
         cleo,  # CLEO python bindings module
+        config_filename,
         cleo_config,
         t_start,
         timestep,
@@ -140,7 +141,7 @@ class CleoSDM:
         self.comms = cleo.coupldyn_numpy.NumpyComms()
 
         self.sdm, self.dataset, self.store = create_sdm(
-            cleo, cleo_config, tsteps, is_sdm_null
+            cleo, config_filename, cleo_config, tsteps, is_sdm_null
         )
         self.sdm, self.gbxs, self.allsupers = prepare_to_timestep_sdm(
             cleo, cleo_config, self.sdm
