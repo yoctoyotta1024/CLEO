@@ -75,6 +75,8 @@
 #include "superdrops/motion.hpp"
 #include "superdrops/terminalvelocity.hpp"
 #include "zarr/fsstore.hpp"
+#include "zarr/null_dataset.hpp"
+#include "zarr/nullstore.hpp"
 #include "zarr/simple_dataset.hpp"
 
 inline CoupledDynamics auto create_coupldyn(const Config& config, const CartesianMaps& gbxmaps,
