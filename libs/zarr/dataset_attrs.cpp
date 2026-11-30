@@ -278,7 +278,7 @@ std::string dataset_attributes_json(const std::filesystem::path config_filename)
   attrs.emplace_back("config_filename",
                      json_string(std::filesystem::absolute(config_filename).string()));
 
-  const YAML::Node config = YAML::LoadFile(std::string{config_filename});
+  const YAML::Node config = YAML::LoadFile(config_filename.string());
   flatten_yaml(config, "config", attrs);
   add_cleoconstants(attrs);
 
