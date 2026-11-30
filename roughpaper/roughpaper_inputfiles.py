@@ -235,9 +235,16 @@ def create_initial_superdroplets(
 ):
     """example of various ways to use cleopy to create the binary file for the initial
     superdroplet conditions"""
-    # import numpy as np
+    import numpy as np
+
     from cleopy import geninitconds
-    from cleopy.initsuperdropsbinary_src import attrsgen, crdgens, probdists, rgens
+    from cleopy.initsuperdropsbinary_src import (
+        attrsgen,
+        crdgens,
+        dryrgens,
+        probdists,
+        rgens,
+    )
 
     gbxs2plt = "all"  # indexes of GBx index of SDs to plot (nb. "all" can be very slow)
 
@@ -256,16 +263,16 @@ def create_initial_superdroplets(
     # monor                = 0.05e-6                        # all SDs have this same radius [m]
     # radiigen  =  rgens.MonoAttrGen(monor)                 # all SDs have the same radius [m]
 
-    rspan = [1e-6, 1e-3]  # min and max range of radii to sample [m]
+    rspan = [1e-9, 1e-4]  # min and max range of radii to sample [m]
     radiigen = rgens.SampleLog10RadiiGen(rspan)  # radii are sampled from rspan [m]
     ### ---------------------------------------------- ###
 
     ### --- Choice of Superdroplet Dry Radii Generator --- ###
-    monodryr = 1e-9  # all SDs have this same dryradius [m]
-    dryradiigen = rgens.MonoAttrGen(monodryr)  # all SDs have the same dryradius [m]
+    # monodryr = 1e-9  # all SDs have this same dryradius [m]
+    # dryradiigen = rgens.MonoAttrGen(monodryr)  # all SDs have the same dryradius [m]
 
-    # dryr_sf = 1.0  # scale factor for dry radii [m]
-    # dryradiigen = dryrgens.ScaledRadiiGen(dryr_sf)  # dryradii are 1/sf of radii [m]
+    dryr_sf = 1.0  # scale factor for dry radii [m]
+    dryradiigen = dryrgens.ScaledRadiiGen(dryr_sf)  # dryradii are 1/sf of radii [m]
 
     ### ---------------------------------------------- ###
 
@@ -275,35 +282,38 @@ def create_initial_superdroplets(
     # numconc              = 512e6                         # total no. conc of real droplets [m^-3]
     # xiprobdist = probdists.DiracDelta(dirac0)
 
-    # geomeans           = [0.075e-6]                  # lnnormal modes' geometric mean droplet radius [m]
-    # geosigs            = [1.5]                       # lnnormal modes' geometric standard deviation
-    # scalefacs          = [1]                         # relative heights of modes
-    # geomeans             = [0.02e-6, 0.2e-6, 3.5e-6]
-    # geosigs              = [1.55, 2.3, 2]
-    # scalefacs            = [1, 0.3, 0.025]
-    # geomeans = [0.02e-6, 0.15e-6]
-    # geosigs = [1.4, 1.6]
-    # scalefacs = [0.6, 0.4]
-    # numconc = np.sum(scalefacs) * 1e9
-    # xiprobdist = probdists.LnNormal(geomeans, geosigs, scalefacs)
+    geomeans = [0.075e-6]  # lnnormal modes' geometric mean droplet radius [m]
+    geosigs = [1.5]  # lnnormal modes' geometric standard deviation
+    scalefacs = [1]  # relative heights of modes
+    geomeans = [0.02e-6, 0.2e-6, 3.5e-6]
+    geosigs = [1.55, 2.3, 2]
+    scalefacs = [1, 0.3, 0.025]
+    geomeans = [0.02e-6, 0.15e-6]
+    geosigs = [1.4, 1.6]
+    scalefacs = [0.6, 0.4]
+    numconc = np.sum(scalefacs) * 1e9
+    xi_min = 10
+    xiprobdist = probdists.MinXiDistrib(
+        probdists.LnNormal(geomeans, geosigs, scalefacs), xi_min
+    )
 
     # volexpr0             = 30.531e-6                   # peak of volume exponential distribution [m]
     # numconc              = 2**(23)                     # total no. conc of real droplets [m^-3]
     # xiprobdist = probdists.VolExponential(volexpr0, rspan)
 
-    reff = 7e-6  # effective radius [m]
-    nueff = 0.08  # effective variance
-    # xiprobdist = probdists.ClouddropsHansenGamma(reff, nueff)
-    rdist1 = probdists.ClouddropsHansenGamma(reff, nueff)
-    nrain = 3000  # raindrop concentration [m^-3]
-    qrain = 0.9  # rainwater content [g/m^3]
-    dvol = 8e-4  # mean volume diameter [m]
-    # xiprobdist = probdists.RaindropsGeoffroyGamma(nrain, qrain, dvol)
-    rdist2 = probdists.RaindropsGeoffroyGamma(nrain, qrain, dvol)
-    numconc = 1e9  # [m^3]
-    distribs = [rdist1, rdist2]
-    scalefacs = [1000, 1]
-    xiprobdist = probdists.CombinedRadiiProbDistribs(distribs, scalefacs)
+    # reff = 7e-6  # effective radius [m]
+    # nueff = 0.08  # effective variance
+    # # xiprobdist = probdists.ClouddropsHansenGamma(reff, nueff)
+    # rdist1 = probdists.ClouddropsHansenGamma(reff, nueff)
+    # nrain = 3000  # raindrop concentration [m^-3]
+    # qrain = 0.9  # rainwater content [g/m^3]
+    # dvol = 8e-4  # mean volume diameter [m]
+    # # xiprobdist = probdists.RaindropsGeoffroyGamma(nrain, qrain, dvol)
+    # rdist2 = probdists.RaindropsGeoffroyGamma(nrain, qrain, dvol)
+    # numconc = 1e9  # [m^3]
+    # distribs = [rdist1, rdist2]
+    # scalefacs = [1000, 1]
+    # xiprobdist = probdists.CombinedRadiiProbDistribs(distribs, scalefacs)
 
     ### --------------------------------------------------------- ###
 
