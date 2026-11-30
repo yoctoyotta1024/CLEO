@@ -2,6 +2,16 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.75.2](https://github.com/yoctoyotta1024/CLEO/compare/7a0b5f3bbe3a499dcbdfbf89ff8eee25a83138fd..v0.75.2) - 2026-11-30
+#### Bug Fixes
+- only finalize MPI if Cleo initialised it - ([11be725](https://github.com/yoctoyotta1024/CLEO/commit/11be72515aa5efa828e28fc99cae2275299acd54)) - clara.bayley
+- make pybind compatible with python > 3.13 - ([99aac2d](https://github.com/yoctoyotta1024/CLEO/commit/99aac2d65a043754ddf43f1f1dde03ac7d9fe176)) - clara.bayley
+#### Documentation
+- note on pybind compatibility updated - ([da346f8](https://github.com/yoctoyotta1024/CLEO/commit/da346f8691faf458bb89fc032bce5adcf20cca66)) - clara.bayley
+- update additional relative paths since library restructuring - ([7a0b5f3](https://github.com/yoctoyotta1024/CLEO/commit/7a0b5f3bbe3a499dcbdfbf89ff8eee25a83138fd)) - clara.bayley
+
+- - -
+
 ## [v0.75.1](https://github.com/yoctoyotta1024/CLEO/compare/f76405968e603bb702610c7b3a7c64bb0ac80275..v0.75.1) - 2026-11-26
 #### Bug Fixes
 - Cocogitto 7 doesn't support empty packages - ([08ed7d5](https://github.com/yoctoyotta1024/CLEO/commit/08ed7d5c3e2b13195e0d85798c88b391a553f3d9)) - clara.bayley
