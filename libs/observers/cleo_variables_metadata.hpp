@@ -290,7 +290,8 @@ inline constexpr VariableMetadata raggedcount{
     1.0,
     "ragged count",
     "",
-    "number of superdroplets in each gridbox at each timestep (count variable for ragged arrays)"};
+    "number of superdroplets in each gridbox at each timestep "
+    "(count variable for ragged arrays)"};
 
 }  // namespace cleo_metadata
 
