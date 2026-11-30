@@ -2,6 +2,18 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.76.0](https://github.com/yoctoyotta1024/CLEO/compare/f5d69e118db6aee35afe6640207fdb23f4d361b7..v0.76.0) - 2026-11-30
+#### Features
+- new observers for qrain, qcloud and qaero - ([41ebec8](https://github.com/yoctoyotta1024/CLEO/commit/41ebec8f338a1035e8705dae6b5e4cab41222341)) - clara.bayley
+#### Documentation
+- add new observer files to API - ([2612aae](https://github.com/yoctoyotta1024/CLEO/commit/2612aaef0c4ea9e20209415b26ec141f362c9d7e)) - clara.bayley
+#### Refactoring
+- add mass mixing ratio observers to roughpaper - ([e01fec6](https://github.com/yoctoyotta1024/CLEO/commit/e01fec6ac6ddabe73d3f96b6818c8c87eff468c5)) - clara.bayley
+#### Miscellaneous Chores
+- formatting - ([f5d69e1](https://github.com/yoctoyotta1024/CLEO/commit/f5d69e118db6aee35afe6640207fdb23f4d361b7)) - clara.bayley
+
+- - -
+
 ## [v0.75.2](https://github.com/yoctoyotta1024/CLEO/compare/7a0b5f3bbe3a499dcbdfbf89ff8eee25a83138fd..v0.75.2) - 2026-11-30
 #### Bug Fixes
 - only finalize MPI if Cleo initialised it - ([11be725](https://github.com/yoctoyotta1024/CLEO/commit/11be72515aa5efa828e28fc99cae2275299acd54)) - clara.bayley
