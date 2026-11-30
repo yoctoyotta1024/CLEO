@@ -18,6 +18,8 @@
 
 #include "./cleo_python_bindings.hpp"
 
+#include <mpi.h>
+
 int test_cleo_python_bindings(const int i, const int j) {
   std::cout << "Hello World\n";
   return i + j;
@@ -25,8 +27,16 @@ int test_cleo_python_bindings(const int i, const int j) {
 
 void cleo_initialize(const Config& config) {
   /* Initialize Communicator here */
-  /* NOTE: call to init_communicator constructor assumes MPI was initialised aleady,
-    e.g. in python with ```from mpi4py import MPI``` */
+  /* NOTE: MPI must be initialised and later finalised by the caller, e.g. in python with
+    ```from mpi4py import MPI``` (so that init_communicator struct does not finalise MPI
+    when it goes out of scope at the end of this function) */
+  int mpi_initialized;
+  MPI_Initialized(&mpi_initialized);
+  if (!mpi_initialized) {
+    throw std::runtime_error(
+        "ERROR: MPI must be initialised before cleo_initialize(), "
+        "e.g. with 'from mpi4py import MPI' in python");
+  }
   init_communicator init_comm(0, NULL, config);
 
   /* Prevent python bindings from running with more than one MPI process */

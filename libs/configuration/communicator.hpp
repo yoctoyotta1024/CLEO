@@ -35,6 +35,7 @@ class init_communicator {
   static int yac_comp_id;
   static MPI_Comm comm;
   bool is_using_yac;
+  bool is_mpi_initialised_by_cleo;
   static int comm_size;
   static int my_rank;
 
