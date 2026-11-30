@@ -16,6 +16,7 @@ Contents:
    dataset
    fsstore
    store_accessor
+   variable_metadata
    xarray_zarr_array
    xarray_metadata
    zarr_array

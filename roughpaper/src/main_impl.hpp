@@ -45,6 +45,7 @@
 #include "initialise/timesteps.hpp"
 #include "observers/collect_data_for_simple_dataset.hpp"
 #include "observers/gbxindex_observer.hpp"
+#include "observers/mass_mixing_ratio_observers.hpp"
 #include "observers/massmoments_observer.hpp"
 #include "observers/nsupers_observer.hpp"
 #include "observers/observers.hpp"
@@ -222,8 +223,11 @@ inline Observer auto create_gridboxes_observer(const unsigned int interval, Data
   const CollectDataForDataset<Dataset> auto thermo = CollectThermo(dataset, maxchunk, ngbxs);
   const CollectDataForDataset<Dataset> auto windvel = CollectWindVel(dataset, maxchunk, ngbxs);
   const CollectDataForDataset<Dataset> auto nsupers = CollectNsupers(dataset, maxchunk, ngbxs);
+  const CollectDataForDataset<Dataset> auto massmix =
+      CollectMassMixingRatios(dataset, maxchunk, ngbxs);
 
-  const CollectDataForDataset<Dataset> auto collect_gbxdata = nsupers >> windvel >> thermo;
+  const CollectDataForDataset<Dataset> auto collect_gbxdata =
+      nsupers >> windvel >> thermo >> massmix;
   return WriteToDatasetObserver(interval, dataset, collect_gbxdata);
 }
 

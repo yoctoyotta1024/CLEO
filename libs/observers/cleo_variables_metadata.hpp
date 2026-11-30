@@ -56,14 +56,58 @@ inline constexpr VariableMetadata temp{"temp",
 inline constexpr VariableMetadata qvap{"qvap",
                                        "g/kg",
                                        1000.0,
-                                       "vapour mass mixing ratio",
+                                       "vapour mass mixing ratio (q_vapour)",
                                        "humidity_mixing_ratio",
                                        "mass of water vapour per unit mass of dry air in gridbox"};
 
 inline constexpr VariableMetadata qcond{
-    "qcond", "g/kg",
-    1000.0,  "liquid mass mixing ratio",
-    "",      "mass of condensed (total liquid) water per unit mass of dry air in gridbox"};
+    "qcond",
+    "g/kg",
+    1000.0,
+    "liquid mass mixing ratio (q_condensate)",
+    "",
+    "total mass of liquid water per unit mass of dry air in each gridbox, "
+    "calculated from the gridbox's state (mass of water excludes mass of solute)"};
+
+inline constexpr VariableMetadata qaero{
+    "qaero",
+    "g/kg",
+    1000.0,
+    "aerosol mass mixing ratio (q_aerosol)",
+    "",
+    "mass of solute in droplets with radius < CLOUDDROP_RADIUS "
+    "per unit mass of dry air in gridbox (mass of solute "
+    "excludes liquid water but radius threshold includes water volume)"};
+
+inline constexpr VariableMetadata qcloud{
+    "qcloud",
+    "g/kg",
+    1000.0,
+    "cloud liquid mass mixing ratio (q_cloud)",
+    "",
+    "mass of condensed water in droplets with CLOUDDROP_RADIUS <= radius < RAINDROP_RADIUS "
+    "per unit mass of dry air in gridbox (mass of water excludes mass of solute "
+    "but radius threshold includes solute volume)"};
+
+inline constexpr VariableMetadata qrain{
+    "qrain",
+    "g/kg",
+    1000.0,
+    "rain liquid mass mixing ratio (q_rain)",
+    "",
+    "mass of condensed water in droplets with radius >= RAINDROP_RADIUS "
+    "per unit mass of dry air in gridbox (mass of water excludes mass of solute "
+    "but radius threshold includes solute volume)"};
+
+inline constexpr VariableMetadata qliq{
+    "qliq",
+    "g/kg",
+    1000.0,
+    "liquid mass mixing ratio (q_liquid)",
+    "",
+    "total mass of liquid water per unit mass of dry air, "
+    "calculated from the total condensate mass of droplets in the gridbox "
+    "(mass of water excludes mass of solute)"};
 
 inline constexpr VariableMetadata wvel{
     "wvel",
@@ -290,7 +334,8 @@ inline constexpr VariableMetadata raggedcount{
     1.0,
     "ragged count",
     "",
-    "number of superdroplets in each gridbox at each timestep (count variable for ragged arrays)"};
+    "number of superdroplets in each gridbox at each timestep "
+    "(count variable for ragged arrays)"};
 
 }  // namespace cleo_metadata
 

@@ -119,9 +119,11 @@ pyobserver::gridboxes create_gridboxes_observer(const unsigned int interval,
       CollectWindVel(dataset, maxchunk, ngbxs);
   const CollectDataForDataset<SimpleDataset<FSStore>> auto nsupers =
       CollectNsupers(dataset, maxchunk, ngbxs);
+  const CollectDataForDataset<SimpleDataset<FSStore>> auto massmix =
+      CollectMassMixingRatios(dataset, maxchunk, ngbxs);
 
   const CollectDataForDataset<SimpleDataset<FSStore>> auto collect_gbxdata =
-      nsupers >> windvel >> thermo;
+      nsupers >> windvel >> thermo >> massmix;
   return WriteToDatasetObserver(interval, dataset, collect_gbxdata);
 }
 
