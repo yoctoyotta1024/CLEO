@@ -581,12 +581,12 @@ about it from <a class="reference external" href="https://computing.llnl.gov/pro
 <h2>pybind11<a class="headerlink" href="#pybind11" title="Link to this heading">¶</a></h2>
 <p>Cleo’s <code class="docutils literal notranslate"><span class="pre">cleo_python_bindings</span></code> library requires pybind11 to create python binding for selected parts of Cleo’s
 libraries. You can find more information about it from <a class="reference external" href="https://github.com/pybind/pybind11">the pybind11 repository:</a>.</p>
-<div class="admonition-using-python-bindings-with-python-version-3-14 admonition" id="id2">
-<p class="admonition-title">Using python bindings with python version &gt;= 3.14</p>
-<p>Cleo’s python bindings may not work with python versions higher than 3.13.*. One way
-to ensure you have a reasonable version of python for the bindings is to change the python
-requirement to <code class="docutils literal notranslate"><span class="pre">requires-python=&quot;&gt;=3.13,&lt;3.14&quot;</span></code> in the  <code class="docutils literal notranslate"><span class="pre">cleopy</span></code> <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> and then
-update your python environment, e.g. with <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span> <span class="pre">--extra</span> <span class="pre">examples</span> <span class="pre">--extra</span> <span class="pre">yac</span></code></p>
+<div class="admonition note" id="id2">
+<p class="admonition-title">Note</p>
+<p>Cleo fetches pybind11 via CMake’s <code class="docutils literal notranslate"><span class="pre">FetchContent</span></code> (see <code class="docutils literal notranslate"><span class="pre">libs/cleo_python_bindings/CMakeLists.txt</span></code>).
+As of pybind11 3.1.0, Python 3.14 is supported (pybind11 &lt; 3.0 does not support Python 3.14 and will
+abort at runtime when creating bindings under a 3.14 interpreter, so if you build Cleo’s python
+bindings against an older pinned pybind11 version, keep your python environment on &lt;3.14).</p>
 </div>
 <p>The pybind11 library for Cleo is automatically built using CMAKE and compiled if required.
 <em>Note</em>: you can avoid making Cleo’s python bindings, and thereby avoid the pybind11
@@ -630,7 +630,7 @@ cmake. E.g. <code class="docutils literal notranslate"><span class="pre">cmake</
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 26 November 2026</div>
+              Last updated on 30 November 2026</div>
           </div>
           <div class="right-details">
             
