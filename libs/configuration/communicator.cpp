@@ -49,6 +49,9 @@ init_communicator::init_communicator(int argc, char* argv[], const Config& confi
     if (!mpi_initialized) {
       MPI_Init(&argc, &argv);
       MPI_Initialized(&mpi_initialized);
+      is_mpi_initialised_by_cleo = true;
+    } else {
+      is_mpi_initialised_by_cleo = false;
     }
     std::cout << "MPI initialized " << mpi_initialized << "\n";
 
@@ -60,10 +63,14 @@ init_communicator::init_communicator(int argc, char* argv[], const Config& confi
 
 init_communicator::~init_communicator() {
   if (is_using_yac) {
-    std::cout << "yac_finalized elsewhere" << std::endl;
-  } else {
-    std::cout << "mpi finalizing" << std::endl;
+    std::cout << "Not finalizing MPI nor YAC, assuming yac_finalized called elsewhere" << std::endl;
+  } else if (is_mpi_initialised_by_cleo) {
     MPI_Finalize();
+    std::cout << "Finalizing MPI succeeded" << std::endl;
+  } else {
+    std::cout << "Not finalizing MPI, MPI initialised elsewhere so assuming it is also finalized "
+                 "elsewhere"
+              << std::endl;
   }
 };
 

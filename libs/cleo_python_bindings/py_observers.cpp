@@ -44,7 +44,7 @@ void pyObserver(py::module& m) {
 void pycreate_observer(py::module& m) {
   m.def("pycreate_observer", &create_observer,
         "returns type of Observer suitable for KiD test case", py::arg("config"), py::arg("tsteps"),
-        py::arg("dataset"), py::arg("store"));
+        py::arg("dataset"), py::arg("store"), py::keep_alive<0, 3>(), py::keep_alive<0, 4>());
 }
 
 pyobserver::obs create_observer(const Config& config, const Timesteps& tsteps,

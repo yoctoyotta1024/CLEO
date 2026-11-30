@@ -54,7 +54,8 @@ void pyCartesianNullSDMMethods(py::module& m) {
 void pyCartesianSDMMethods(py::module& m) {
   py::class_<pyca::sdm_cart_all>(m, "CartesianSDMMethods")
       .def(py::init<const unsigned int, pyca::map_cart, pyca::micro_all, pyca::move_cart,
-                    pyobserver::obs>())
+                    pyobserver::obs>(),
+           py::keep_alive<1, 6>())
       .def_readonly("gbxmaps", &pyca::sdm_cart_all::gbxmaps)
       .def_readonly("obs", &pyca::sdm_cart_all::obs)
       .def("get_couplstep", &pyca::sdm_cart_all::get_couplstep)
