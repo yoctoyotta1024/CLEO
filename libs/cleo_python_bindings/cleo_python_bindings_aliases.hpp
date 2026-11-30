@@ -34,6 +34,7 @@
 #include "observers/collect_data_for_simple_dataset.hpp"
 #include "observers/consttstep_observer.hpp"
 #include "observers/gbxindex_observer.hpp"
+#include "observers/mass_mixing_ratio_observers.hpp"
 #include "observers/massmoments_observer.hpp"
 #include "observers/nsupers_observer.hpp"
 #include "observers/observers.hpp"
@@ -72,17 +73,25 @@ using rainmassmoms = ConstTstepObserver<DoWriteToDataset<
 using gridboxes = ConstTstepObserver<DoWriteToDataset<ParallelWriteGridboxes<
     SimpleDataset<FSStore>, ParallelGridboxesRangePolicyFunc,
     CombinedCollectDataForDataset<
-        CombinedCollectDataForDataset<
-            GenericCollectData<FSStore, uint32_t, NsupersFunc>,
+        CombinedCollectDataForDataset<  // nsupers >> windvel >> thermo
             CombinedCollectDataForDataset<
-                CombinedCollectDataForDataset<GenericCollectData<FSStore, float, VvelFunc>,
-                                              GenericCollectData<FSStore, float, UvelFunc>>,
-                GenericCollectData<FSStore, float, WvelFunc>>>,
-        CombinedCollectDataForDataset<
-            CombinedCollectDataForDataset<GenericCollectData<FSStore, float, PressFunc>,
-                                          GenericCollectData<FSStore, float, TempFunc>>,
-            CombinedCollectDataForDataset<GenericCollectData<FSStore, float, QvapFunc>,
-                                          GenericCollectData<FSStore, float, QcondFunc>>>>>>>;
+                GenericCollectData<FSStore, uint32_t, NsupersFunc>,
+                CombinedCollectDataForDataset<  // windvel
+                    CombinedCollectDataForDataset<GenericCollectData<FSStore, float, VvelFunc>,
+                                                  GenericCollectData<FSStore, float, UvelFunc>>,
+                    GenericCollectData<FSStore, float, WvelFunc>>>,
+            CombinedCollectDataForDataset<  // thermo
+                CombinedCollectDataForDataset<GenericCollectData<FSStore, float, PressFunc>,
+                                              GenericCollectData<FSStore, float, TempFunc>>,
+                CombinedCollectDataForDataset<GenericCollectData<FSStore, float, QvapFunc>,
+                                              GenericCollectData<FSStore, float, QcondFunc>>>>,
+        CombinedCollectDataForDataset<  // [...] >> massmix (qrain, qcloud, qaero, qliq)
+            CombinedCollectDataForDataset<
+                CombinedCollectDataForDataset<
+                    GenericCollectData<FSStore, float, MassMixingRatioFunc>,
+                    GenericCollectData<FSStore, float, MassMixingRatioFunc>>,
+                GenericCollectData<FSStore, float, MassMixingRatioFunc>>,
+            GenericCollectData<FSStore, float, MassMixingRatioFunc>>>>>>;
 
 using superdrops = ConstTstepObserver<DoWriteToDataset<
     ParallelWriteSupers<SimpleDataset<FSStore>,

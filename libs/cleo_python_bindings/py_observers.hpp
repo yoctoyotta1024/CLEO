@@ -30,6 +30,7 @@
 #include "observers/collect_data_for_simple_dataset.hpp"
 #include "observers/consttstep_observer.hpp"
 #include "observers/gbxindex_observer.hpp"
+#include "observers/mass_mixing_ratio_observers.hpp"
 #include "observers/massmoments_observer.hpp"
 #include "observers/nsupers_observer.hpp"
 #include "observers/observers.hpp"
