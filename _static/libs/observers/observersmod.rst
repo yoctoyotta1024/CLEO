@@ -19,6 +19,7 @@ Contents:
    collect_data_for_dataset.rst
    collect_data_for_simple_dataset
    generic_collect_data.rst
+   cleo_variables_metadata.rst
    time_observer.rst
    gbxindex_observer.rst
    superdrops_observer.rst
@@ -26,6 +27,7 @@ Contents:
    totnsupers_observer.rst
    state_observer.rst
    thermo_observer.rst
+   mass_mixing_ratio_observers.rst
    windvel_observer.rst
    massmoments_observer.rst
    create_massmoments_arrays

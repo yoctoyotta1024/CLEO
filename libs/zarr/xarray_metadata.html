@@ -174,7 +174,7 @@
           <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
         </button>
       </div>
-      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
         <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
       </label>
     </div>
@@ -375,6 +375,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../observers/collect_data_for_dataset.html">Collect Data For Dataset</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../observers/collect_data_for_simple_dataset.html">Collect Data For Simple Dataset</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../observers/generic_collect_data.html">Generic Collect Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../observers/cleo_variables_metadata.html">CLEO Variables Metadata</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../observers/time_observer.html">Time Observer</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../observers/gbxindex_observer.html">Gbxindex Observer</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../observers/superdrops_observer.html">Superdrops Observer</a></li>
@@ -382,6 +383,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../observers/totnsupers_observer.html">TotNsupers Observer</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../observers/state_observer.html">State Observer</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../observers/thermo_observer.html">Thermodynamics Observer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../observers/mass_mixing_ratio_observers.html">Mass Mixing Ratio Observers</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../observers/windvel_observer.html">WindVel Observer</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../observers/massmoments_observer.html">Massmoments Observer</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../observers/create_massmoments_arrays.html">Create Massmoments Arrays</a></li>
@@ -401,6 +403,7 @@
 <li class="toctree-l3"><a class="reference internal" href="dataset.html">Dataset</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fsstore.html">FSStore</a></li>
 <li class="toctree-l3"><a class="reference internal" href="store_accessor.html">StoreAccessor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="variable_metadata.html">Variable Metadata</a></li>
 <li class="toctree-l3"><a class="reference internal" href="xarray_zarr_array.html">XarrayZarrArray</a></li>
 <li class="toctree-l3 current current-page"><a class="current reference internal" href="#">Xarray Metadata</a></li>
 <li class="toctree-l3"><a class="reference internal" href="zarr_array.html">ZarrArray</a></li>
@@ -490,7 +493,7 @@
               <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
             </button>
           </div>
-          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
             <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
           </label>
         </div>
@@ -499,26 +502,47 @@
 <h1>Xarray Metadata<a class="headerlink" href="#xarray-metadata" title="Link to this heading">¶</a></h1>
 <p>Header file: <code class="docutils literal notranslate"><span class="pre">&lt;libs/zarr/xarray_metadata.hpp&gt;</span></code>
 <a class="reference external" href="https://github.com/yoctoyotta1024/CLEO/blob/main/libs/zarr/xarray_metadata.hpp">[source]</a></p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>doxygenfunction: Unable to resolve function “xarray_metadata” with arguments (const std::string_view, const double, const std::vector&lt;std::string&gt;&amp;) in doxygen xml output for project “cleo_python_bindings” from directory: ../build/doxygen/xml/.
-Potential matches:
-</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span> <span class="n">template</span><span class="o">&lt;</span><span class="n">typename</span> <span class="n">T</span><span class="o">&gt;</span> <span class="n">std</span><span class="p">::</span><span class="n">string</span> <span class="n">xarray_metadata</span><span class="p">(</span><span class="n">const</span> <span class="n">VariableMetadata</span> <span class="o">&amp;</span><span class="n">meta</span><span class="p">,</span> <span class="n">const</span> <span class="n">std</span><span class="p">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="p">::</span><span class="n">string</span><span class="o">&gt;</span> <span class="o">&amp;</span><span class="n">dimnames</span><span class="p">)</span>
-<span class="o">-</span> <span class="n">template</span><span class="o">&lt;</span><span class="n">typename</span> <span class="n">T</span><span class="o">&gt;</span> <span class="n">std</span><span class="p">::</span><span class="n">string</span> <span class="n">xarray_metadata</span><span class="p">(</span><span class="n">const</span> <span class="n">VariableMetadata</span> <span class="o">&amp;</span><span class="n">meta</span><span class="p">,</span> <span class="n">const</span> <span class="n">std</span><span class="p">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="p">::</span><span class="n">string</span><span class="o">&gt;</span> <span class="o">&amp;</span><span class="n">dimnames</span><span class="p">,</span> <span class="n">const</span> <span class="n">std</span><span class="p">::</span><span class="n">string_view</span> <span class="n">sampledimname</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>doxygenfunction: Unable to resolve function “xarray_metadata” with arguments (const std::string_view, const double, const std::vector&lt;std::string&gt;&amp;, const std::string_view) in doxygen xml output for project “cleo_python_bindings” from directory: ../build/doxygen/xml/.
-Potential matches:
-</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span> <span class="n">template</span><span class="o">&lt;</span><span class="n">typename</span> <span class="n">T</span><span class="o">&gt;</span> <span class="n">std</span><span class="p">::</span><span class="n">string</span> <span class="n">xarray_metadata</span><span class="p">(</span><span class="n">const</span> <span class="n">VariableMetadata</span> <span class="o">&amp;</span><span class="n">meta</span><span class="p">,</span> <span class="n">const</span> <span class="n">std</span><span class="p">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="p">::</span><span class="n">string</span><span class="o">&gt;</span> <span class="o">&amp;</span><span class="n">dimnames</span><span class="p">)</span>
-<span class="o">-</span> <span class="n">template</span><span class="o">&lt;</span><span class="n">typename</span> <span class="n">T</span><span class="o">&gt;</span> <span class="n">std</span><span class="p">::</span><span class="n">string</span> <span class="n">xarray_metadata</span><span class="p">(</span><span class="n">const</span> <span class="n">VariableMetadata</span> <span class="o">&amp;</span><span class="n">meta</span><span class="p">,</span> <span class="n">const</span> <span class="n">std</span><span class="p">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="p">::</span><span class="n">string</span><span class="o">&gt;</span> <span class="o">&amp;</span><span class="n">dimnames</span><span class="p">,</span> <span class="n">const</span> <span class="n">std</span><span class="p">::</span><span class="n">string_view</span> <span class="n">sampledimname</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0E15xarray_metadataNSt6stringERK16VariableMetadataRKNSt6vectorINSt6stringEEE">
+<span id="_CPPv3I0E15xarray_metadataRK16VariableMetadataRKNSt6vectorINSt6stringEEE"></span><span id="_CPPv2I0E15xarray_metadataRK16VariableMetadataRKNSt6vectorINSt6stringEEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="xarray__metadata_8hpp_1a8aeab27ee3ea9adca42f7c9ae86b755a"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xarray_metadata</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="variable_metadata.html#_CPPv416VariableMetadata" title="VariableMetadata"><span class="n"><span class="pre">VariableMetadata</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">meta</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">dimnames</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0E15xarray_metadataNSt6stringERK16VariableMetadataRKNSt6vectorINSt6stringEEE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Make string of array attributes metadata for .zattrs json which is used to make zarr array compatible with Xarray and NetCDF for a certain data type, T. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>T</strong> – The data type of the array. </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>meta</strong> – The variable’s metadata (units, scale_factor, long_name, standard_name, description). </p></li>
+<li><p><strong>dimnames</strong> – The names of each dimension of the array. </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A string representing the metadata. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0E15xarray_metadataNSt6stringERK16VariableMetadataRKNSt6vectorINSt6stringEEEKNSt11string_viewE">
+<span id="_CPPv3I0E15xarray_metadataRK16VariableMetadataRKNSt6vectorINSt6stringEEEKNSt11string_viewE"></span><span id="_CPPv2I0E15xarray_metadataRK16VariableMetadataRKNSt6vectorINSt6stringEEEKNSt11string_viewE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="xarray__metadata_8hpp_1a0e7ac5adfb8d6e8850694786028563f7"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xarray_metadata</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="variable_metadata.html#_CPPv416VariableMetadata" title="VariableMetadata"><span class="n"><span class="pre">VariableMetadata</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">meta</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">dimnames</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sampledimname</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0E15xarray_metadataNSt6stringERK16VariableMetadataRKNSt6vectorINSt6stringEEEKNSt11string_viewE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Make string of array attributes metadata for .zattrs json which is used to make array for a raggedcount variable in Zarr compatible with Xarray and NetCDF for a certain data type, T. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>T</strong> – The data type of the array. </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>meta</strong> – The variable’s metadata (units, scale_factor, long_name, standard_name, description). </p></li>
+<li><p><strong>dimnames</strong> – The names of each dimension of the array. </p></li>
+<li><p><strong>sampledimname</strong> – The name of the dimension the ragged count samples. </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A string representing the metadata. </p>
+</dd>
+</dl>
+</dd></dl>
+
 </section>
 
         </article>
@@ -565,8 +589,28 @@ Potential matches:
         
       </footer>
     </div>
-    <aside class="toc-drawer no-toc">
+    <aside class="toc-drawer">
       
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Xarray Metadata</a><ul>
+<li><a class="reference internal" href="#_CPPv4I0E15xarray_metadataNSt6stringERK16VariableMetadataRKNSt6vectorINSt6stringEEE"><code class="docutils literal notranslate"><span class="pre">xarray_metadata()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4I0E15xarray_metadataNSt6stringERK16VariableMetadataRKNSt6vectorINSt6stringEEEKNSt11string_viewE"><code class="docutils literal notranslate"><span class="pre">xarray_metadata()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
       
       
     </aside>
