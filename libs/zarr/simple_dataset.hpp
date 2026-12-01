@@ -174,7 +174,7 @@ class SimpleDataset {
   }
 
   /**
-   * @brief Calls array's shape function to write the shape of the array for a ragged array.
+   * @brief Calls array's shape function to write the shape of the array for a 1-D ragged array.
    *
    * @tparam T The data type of the array.
    * @param xzarr An instance of XarrayZarrArray representing the array.
@@ -182,6 +182,20 @@ class SimpleDataset {
   template <typename T>
   void write_ragged_arrayshape(XarrayZarrArray<Store, T>& xzarr) const {
     xzarr.write_ragged_arrayshape();
+  }
+
+  /**
+   * @brief Calls array's shape function to set the shape of a 1-D ragged array to
+   * ``nsuperdroplets``.
+   *
+   * @tparam T The data type of the array.
+   * @param xzarr An instance of XarrayZarrArray representing the array.
+   * @param nsuperdroplets The (upper-bound) number of elements for the 1-D ragged array dimension.
+   */
+  template <typename T>
+  void write_ragged_arrayshape(XarrayZarrArray<Store, T>& xzarr,
+                               const size_t nsuperdroplets) const {
+    xzarr.write_ragged_arrayshape(nsuperdroplets);
   }
 
   /**

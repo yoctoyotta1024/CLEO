@@ -27,7 +27,8 @@ pyobserver::gridboxes create_gridboxes_observer(const unsigned int interval,
 
 pyobserver::superdrops create_superdrops_observer(const unsigned int interval,
                                                   SimpleDataset<FSStore>& dataset, FSStore& store,
-                                                  const size_t maxchunk);
+                                                  const size_t maxchunk, const size_t maxnsupers,
+                                                  const unsigned int t_end);
 
 void pyNullObserver(py::module& m) {
   py::class_<pyca::obs_null>(m, "NullObserver")
@@ -53,6 +54,8 @@ pyobserver::obs create_observer(const Config& config, const Timesteps& tsteps,
   const auto obsstep = tsteps.get_obsstep();
   const auto maxchunk = config.get_maxchunk();
   const auto ngbxs = config.get_ngbxs();
+  const auto maxnsupers = config.get_maxnsupers();
+  const auto t_end = tsteps.get_t_end();
 
   if (!enable_observers.gbxindex) {
     throw std::invalid_argument("gbxindex observer cannot be turned off");
@@ -98,7 +101,7 @@ pyobserver::obs create_observer(const Config& config, const Timesteps& tsteps,
     superdrops_interval = obsstep;
   }
   const Observer auto obs6 =
-      create_superdrops_observer(superdrops_interval, dataset, store, maxchunk);
+      create_superdrops_observer(superdrops_interval, dataset, store, maxchunk, maxnsupers, t_end);
 
   auto precip_interval = LIMITVALUES::uintmax;
   if (enable_observers.precip) {
@@ -129,7 +132,8 @@ pyobserver::gridboxes create_gridboxes_observer(const unsigned int interval,
 
 pyobserver::superdrops create_superdrops_observer(const unsigned int interval,
                                                   SimpleDataset<FSStore>& dataset, FSStore& store,
-                                                  const size_t maxchunk) {
+                                                  const size_t maxchunk, const size_t maxnsupers,
+                                                  const unsigned int t_end) {
   CollectDataForDataset<SimpleDataset<FSStore>> auto sdid = CollectSdId(dataset, maxchunk);
   CollectDataForDataset<SimpleDataset<FSStore>> auto sdgbxindex =
       CollectSdgbxindex(dataset, maxchunk);
@@ -142,5 +146,5 @@ pyobserver::superdrops create_superdrops_observer(const unsigned int interval,
 
   const auto collect_sddata =
       coord1 >> coord2 >> coord3 >> msol >> radius >> xi >> sdgbxindex >> sdid;
-  return SuperdropsObserver(interval, dataset, store, maxchunk, collect_sddata);
+  return SuperdropsObserver(interval, dataset, store, maxchunk, maxnsupers, t_end, collect_sddata);
 }

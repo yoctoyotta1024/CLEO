@@ -164,6 +164,13 @@ class NullDataset {
     fail("write_ragged_arrayshape");
   }
 
+  /** @brief Simply passes through to ``write_ragged_arrayshape(xzarr)`` */
+  template <typename T>
+  void write_ragged_arrayshape(XarrayZarrArray<Store, T>& xzarr,
+                               const size_t nsuperdroplets) const {
+    write_ragged_arrayshape(xzarr);
+  }
+
   /** @brief Always throws: writing to an array means using the dataset for output. */
   template <typename T>
   void write_to_array(XarrayZarrArray<Store, T>& xzarr,

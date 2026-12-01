@@ -480,14 +480,18 @@ CollectDataForDataset<Dataset> auto CollectCoord2(const Dataset& dataset, const 
  * @param maxchunk Maximum number of elements in a chunk (1-D vector size).
  * @param collect_data Object satisfying CollectDataForDataset for given Store to write superdroplet
  * data, such as their attributes, to ragged arrays.
+ * @param maxnsupers Maximum number of superdroplets in the simulation (at any given time).
+ * @param t_end The end time of the simulation.
  * @return Observer An observer instance for writing thermodynamic variables from each gridbox.
  */
 template <typename Dataset, typename Store>
 inline Observer auto SuperdropsObserver(const unsigned int interval, const Dataset& dataset,
                                         Store& store, const size_t maxchunk,
+                                        const size_t maxnsupers, const unsigned int t_end,
                                         CollectDataForDataset<Dataset> auto collect_data) {
+  const auto nsuperdroplets = size_t{maxnsupers * (t_end / interval + 1)};
   const CollectRaggedCount<Dataset> auto ragged_count = RaggedCount(dataset, store, maxchunk);
-  return WriteToDatasetObserver(interval, dataset, collect_data, ragged_count);
+  return WriteToDatasetObserver(interval, dataset, collect_data, ragged_count, nsuperdroplets);
 }
 
 #endif  // LIBS_OBSERVERS_SUPERDROPS_OBSERVER_HPP_

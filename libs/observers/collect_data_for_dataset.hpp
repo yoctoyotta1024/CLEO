@@ -42,6 +42,7 @@ concept CollectDataForDataset = requires(CDD cdd, const Dataset& ds, const viewd
   { cdd.template write_to_ragged_arrays<Dataset>(ds) } -> std::same_as<void>;
   { cdd.template write_arrayshapes<Dataset>(ds) } -> std::same_as<void>;
   { cdd.template write_ragged_arrayshapes<Dataset>(ds) } -> std::same_as<void>;
+  { cdd.template write_ragged_arrayshapes<Dataset>(ds, sz) } -> std::same_as<void>;
 };
 
 /**
@@ -122,6 +123,12 @@ struct CombinedCollectDataForDataset {
     b.write_ragged_arrayshapes(dataset);
   }
 
+  template <typename Dataset>
+  void write_ragged_arrayshapes(const Dataset& dataset, const size_t nsuperdroplets) const {
+    a.write_ragged_arrayshapes(dataset, nsuperdroplets);
+    b.write_ragged_arrayshapes(dataset, nsuperdroplets);
+  }
+
   void reallocate_views(const size_t sz) const {
     a.reallocate_views(sz);
     b.reallocate_views(sz);
@@ -154,6 +161,9 @@ struct NullCollectDataForDataset {
 
   template <typename Dataset>
   void write_ragged_arrayshapes(const Dataset& dataset) const {}
+
+  template <typename Dataset>
+  void write_ragged_arrayshapes(const Dataset& dataset, const size_t nsuperdroplets) const {}
 
   void reallocate_views(const size_t sz) const {}
 };

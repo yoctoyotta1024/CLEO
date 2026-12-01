@@ -124,7 +124,7 @@ class XarrayZarrArray {
   }
 
   /**
-   * @brief Sets shape of array along each dimension to be the same as shape according to zarr.
+   * @brief Sets shape of 1-D array to be the same as shape according to zarr data length.
    *
    * Useful when writing a ragged arrray in a dataset (meaning length of dimensions if not length of
    * array)
@@ -266,7 +266,7 @@ class XarrayZarrArray {
   }
 
   /**
-   * @brief Sets shape of array along each dimension to be the same a expected for a 1-D ragged
+   * @brief Sets shape of array along each dimension to be the same as expected for a 1-D ragged
    * array.
    *
    * Expected shape is 1-D array with size of the total number of elements written to a zarr array.
@@ -281,6 +281,24 @@ class XarrayZarrArray {
     if (ischange) {
       zarr.write_arrayshape(arrayshape);
     }
+  }
+
+  /**
+   * @brief Sets and writes the shape of a 1-D raggedarray to ``nsuperdroplets``.
+   *
+   * This is instead of using a data-derived shape when set_ragged_arrayshape returns true
+   * (as done by calling ``write_ragged_arrayshape()`` above.
+   *
+   * Intended to be called once, straight after construction, so a crash mid-timestepping still
+   * leaves a correctly (if generously) shaped array on disk instead of one stuck at its initial,
+   * empty [0] shape. A clean shutdown still overwrites this with the true final shape via the
+   * call to write_ragged_arrayshape() above.
+   *
+   * @param nsuperdroplets The (upper-bound) number of elements for the 1-D ragged array dimension.
+   */
+  void write_ragged_arrayshape(const size_t nsuperdroplets) {
+    arrayshape = {nsuperdroplets};
+    zarr.write_arrayshape(arrayshape);
   }
 };
 

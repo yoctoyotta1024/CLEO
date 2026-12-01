@@ -193,6 +193,18 @@ class GenericCollectData {
   void write_ragged_arrayshapes(const Dataset& dataset) const {
     dataset.write_ragged_arrayshape(ptr->xzarr);
   }
+
+  /**
+   * @brief Calls a function to write the shape of a ragged array to the dataset to
+   * ``nsuperdroplets``.
+   *
+   * @param dataset The dataset to write array shape to.
+   * @param nsuperdroplets The (upper-bound) number of elements for the 1-D ragged array dimension.
+   */
+  template <typename Dataset>
+  void write_ragged_arrayshapes(const Dataset& dataset, const size_t nsuperdroplets) const {
+    dataset.write_ragged_arrayshape(ptr->xzarr, nsuperdroplets);
+  }
 };
 
 #endif  // LIBS_OBSERVERS_GENERIC_COLLECT_DATA_HPP_
