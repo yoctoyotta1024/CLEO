@@ -125,7 +125,7 @@ class ZarrMetadata<double> : public ZarrMetadata<void> {
 
  public:
   explicit ZarrMetadata(const std::vector<size_t>& chunkshape)
-      : ZarrMetadata<void>(chunkshape, dtype, "NaN") {}
+      : ZarrMetadata<void>(chunkshape, dtype, "\"NaN\"") {}
 };
 
 template <>
@@ -134,7 +134,7 @@ class ZarrMetadata<float> : public ZarrMetadata<void> {
 
  public:
   explicit ZarrMetadata(const std::vector<size_t>& chunkshape)
-      : ZarrMetadata<void>(chunkshape, dtype, "NaN") {}
+      : ZarrMetadata<void>(chunkshape, dtype, "\"NaN\"") {}
 };
 
 #endif  // LIBS_ZARR_ZARR_METADATA_HPP_
