@@ -45,7 +45,7 @@ std::string config_iso8601_seconds_string(const double seconds) {
 
 /* read configuration file given by config_filename to set members of required configuration */
 OptionalConfigParams::OptionalConfigParams(const std::filesystem::path config_filename) {
-  const YAML::Node config = YAML::LoadFile(std::string{config_filename});
+  const YAML::Node config = YAML::LoadFile(config_filename.string());
 
   if (config["kokkos_settings"]) {
     set_kokkos_settings(config);

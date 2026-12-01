@@ -149,8 +149,8 @@ inline constexpr VariableMetadata massmom0_raindrops{
     1.0,
     "0th mass moment of raindrops",
     "",
-    "0th mass moment of the raindrop (>= 40micron) mass distribution in each gridbox "
-    "(i.e. the number of droplets >= 40micron)"};
+    "0th mass moment of the raindrop (>= RAINDROP_RADIUS) mass distribution in each gridbox "
+    "(i.e. the number of droplets >= RAINDROP_RADIUS)"};
 
 inline constexpr VariableMetadata massmom1{
     "massmom1",
@@ -166,8 +166,8 @@ inline constexpr VariableMetadata massmom1_raindrops{
     dlc::MASS0grams,
     "1st mass moment of raindrops",
     "",
-    "1st mass moment of the raindrop (>= 40micron) mass distribution "
-    "in each gridbox (i.e. total droplet mass of droplets >= 40micron)"};
+    "1st mass moment of the raindrop (>= RAINDROP_RADIUS) mass distribution "
+    "in each gridbox (i.e. total droplet mass of droplets >= RAINDROP_RADIUS)"};
 
 inline constexpr VariableMetadata massmom2{
     "massmom2",
@@ -183,9 +183,9 @@ inline constexpr VariableMetadata massmom2_raindrops{
     dlc::MASS0grams* dlc::MASS0grams,
     "2nd mass moment of raindrops",
     "",
-    "2nd mass moment of the raindrop (>= 40micron) mass distribution in each gridbox "
+    "2nd mass moment of the raindrop (>= RAINDROP_RADIUS) mass distribution in each gridbox "
     "(proportional to radar reflectivity in Rayleigh regime but "
-    "accounting for only droplets >= 40micron)"};
+    "accounting for only droplets >= RAINDROP_RADIUS)"};
 
 inline constexpr VariableMetadata delta_massmom0_microphys{
     "delta_massmom0_microphys",
@@ -237,7 +237,7 @@ inline constexpr VariableMetadata delta_massmom0_raindrops_microphys{
     1.0,
     "change in 0th mass moment of raindrops from microphysics",
     "",
-    "change in the 0th mass moment of the raindrop (>= 40micron) distribution "
+    "change in the 0th mass moment of the raindrop (>= RAINDROP_RADIUS) distribution "
     "due to microphysics"};
 inline constexpr VariableMetadata delta_massmom1_raindrops_microphys{
     "delta_massmom1_raindrops_microphys",
@@ -245,7 +245,7 @@ inline constexpr VariableMetadata delta_massmom1_raindrops_microphys{
     dlc::MASS0grams,
     "change in 1st mass moment of raindrops from microphysics",
     "",
-    "change in the 1st mass moment of the raindrop (>= 40micron) distribution "
+    "change in the 1st mass moment of the raindrop (>= RAINDROP_RADIUS) distribution "
     "due to microphysics"};
 inline constexpr VariableMetadata delta_massmom2_raindrops_microphys{
     "delta_massmom2_raindrops_microphys",
@@ -253,7 +253,7 @@ inline constexpr VariableMetadata delta_massmom2_raindrops_microphys{
     dlc::MASS0grams* dlc::MASS0grams,
     "change in 2nd mass moment of raindrops from microphysics",
     "",
-    "change in the 2nd mass moment of the raindrop (>= 40micron) distribution "
+    "change in the 2nd mass moment of the raindrop (>= RAINDROP_RADIUS) distribution "
     "due to microphysics in each gridbox"};
 
 inline constexpr VariableMetadata delta_massmom0_raindrops_motion{
@@ -262,7 +262,7 @@ inline constexpr VariableMetadata delta_massmom0_raindrops_motion{
     1.0,
     "change in 0th mass moment of raindrops from motion",
     "",
-    "change in the 0th mass moment of the raindrop (>= 40micron) distribution "
+    "change in the 0th mass moment of the raindrop (>= RAINDROP_RADIUS) distribution "
     "due to superdroplet motion"};
 inline constexpr VariableMetadata delta_massmom1_raindrops_motion{
     "delta_massmom1_raindrops_motion",
@@ -270,7 +270,7 @@ inline constexpr VariableMetadata delta_massmom1_raindrops_motion{
     dlc::MASS0grams,
     "change in 1st mass moment of raindrops from motion",
     "",
-    "change in the 1st mass moment of the raindrop (>= 40micron) distribution "
+    "change in the 1st mass moment of the raindrop (>= RAINDROP_RADIUS) distribution "
     "due to superdroplet motion in each gridbox"};
 inline constexpr VariableMetadata delta_massmom2_raindrops_motion{
     "delta_massmom2_raindrops_motion",
@@ -278,7 +278,7 @@ inline constexpr VariableMetadata delta_massmom2_raindrops_motion{
     dlc::MASS0grams* dlc::MASS0grams,
     "change in 2nd mass moment of raindrops from motion",
     "",
-    "change in the 2nd mass moment of the raindrop (>= 40micron) distribution "
+    "change in the 2nd mass moment of the raindrop (>= RAINDROP_RADIUS) distribution "
     "due to superdroplet motion in each gridbox"};
 
 inline constexpr VariableMetadata massdelta_cond{

@@ -13,7 +13,7 @@
  * https://opensource.org/licenses/BSD-3-Clause
  * -----
  * File Description:
- * Structure to create a ZarrGroup which is xarray and netCDF compatible.
+ * Structure to create a ZarrGroup which is xarray and netCDF4 compatible.
  */
 
 #ifndef LIBS_ZARR_SIMPLE_DATASET_HPP_
@@ -27,6 +27,7 @@
 #include <utility>
 #include <vector>
 
+#include "zarr/dataset_attrs.hpp"
 #include "zarr/variable_metadata.hpp"
 #include "zarr/xarray_zarr_array.hpp"
 #include "zarr/zarr_group.hpp"
@@ -37,7 +38,7 @@
  *
  * This class provides functionality to create a dataset as a group of arrays obeying the Zarr
  * storage specification version 2 (https://zarr.readthedocs.io/en/stable/spec/v2.html) that is also
- * compatible with Xarray and NetCDF.
+ * compatible with Xarray and NetCDF4.
  *
  * @tparam Store The type of the store object used by the dataset.
  */
@@ -59,19 +60,21 @@ class SimpleDataset {
 
  public:
   /**
-   * @brief Constructs a Dataset with the specified store object.
+   * @brief Constructs a Dataset with the specified store object, recording the setup in its
+   * attributes.
    *
    * This constructor initializes a Dataset with the provided store object by initialising a
-   * ZarrGroup and writing some additional metatdata for Xarray and NetCDF.
+   * ZarrGroup and writing the dataset's attributes (see `dataset_attributes_json(...)`), i.e.
+   * some metadata for Xarray and NetCDF, as well as information about the run setup, e.g.
+   * the time the dataset was created, the contents of the configuration file,
+   * and Cleo's constants (cleoconstants.hpp).
    *
+   * @param config_filename The name of the YAML configuration file.
    * @param store The store object associated with the Dataset.
    */
-  explicit SimpleDataset(Store& store) : group(store), datasetdims() {
-    store[".zattrs"] =
-        "{\n"
-        "  \"creator\": \"Clara Bayley\",\n"
-        "  \"title\": \"Dataset from CLEO is Xarray and NetCDF compatible Zarr Group of Arrays\""
-        "\n}";
+  SimpleDataset(const std::filesystem::path config_filename, Store& store)
+      : group(store), datasetdims() {
+    store[".zattrs"] = dataset_attributes_json(config_filename);
   }
 
   /**

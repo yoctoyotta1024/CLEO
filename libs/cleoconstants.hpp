@@ -14,9 +14,15 @@
  * -----
  * File Description:
  * header file with namespaces for (physical) constants used by CLEO
- * _Note:_ All letters in CAPITALS indicates constants have dimensions
+ *
+ * _NOTE:_ All letters in CAPITALS indicates constants have dimensions
  * (or are naturally dimensionless as for IONIC). Only first letter
  * capitalised indicates value is dimensionless (version of a) constant.
+ *
+ * _NOTE:_ every constant defined should also be written to the global attributes of CLEO's datasets
+ * - see add_cleoconstants() in libs/zarr/dataset_attrs.cpp. If you add, rename or remove a
+ * constant here, update that list too, otherwise the dataset's record of the
+ * constants will be incomplete/incorrect.
  */
 
 #ifndef LIBS_CLEOCONSTANTS_HPP_

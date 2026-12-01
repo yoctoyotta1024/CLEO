@@ -20,7 +20,7 @@
 
 /* read configuration file given by config_filename to set members of required configuration */
 RequiredConfigParams::RequiredConfigParams(const std::filesystem::path config_filename) {
-  const YAML::Node config = YAML::LoadFile(std::string{config_filename});
+  const YAML::Node config = YAML::LoadFile(config_filename.string());
 
   /* convert string to std::filesystem::path type */
   auto fspath_from_yaml = [](YAML::Node& node, const std::string& key) {

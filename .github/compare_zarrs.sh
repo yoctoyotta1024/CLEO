@@ -68,11 +68,11 @@ for processes in 2 4 8; do
 
     # group-level metadata
     for meta in .zattrs .zgroup; do
-        if diff -q "$zarr1/$meta" "$zarrX/$meta" > /dev/null 2>&1; then
+        if diff -q -I '"created"' "$zarr1/$meta" "$zarrX/$meta" > /dev/null 2>&1; then
             echo "  PASS  $meta"
         else
             echo "  FAIL  $meta"
-            diff "$zarr1/$meta" "$zarrX/$meta" | sed 's/^/        /'
+            diff -I '"created"' "$zarr1/$meta" "$zarrX/$meta" | sed 's/^/        /'
             run_failed=1
         fi
     done

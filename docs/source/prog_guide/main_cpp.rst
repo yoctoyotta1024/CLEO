@@ -79,7 +79,7 @@ for Cleo should look as follows:
         const Timesteps tsteps(config.get_timesteps());
 
         auto store = FSStore(config.get_zarrbasedir());
-        auto dataset = SimpleDataset(store);
+        auto dataset = SimpleDataset(config_filename, store);
 
         /* STEP (4) CLEO Super-Droplet Model (excluding coupled dynamics solver) */
         const SDMMethods sdm = create_sdm(config, tsteps, dataset, store);

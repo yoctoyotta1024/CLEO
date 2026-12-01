@@ -36,7 +36,8 @@ inline void pyFSStore(py::module& m) {
 
 inline void pySimpleDataset(py::module& m) {
   py::class_<SimpleDataset<FSStore>>(m, "SimpleDataset")
-      .def(py::init<FSStore&>(), py::keep_alive<1, 2>());
+      .def(py::init<const std::filesystem::path, FSStore&>(), py::arg("config_filename"),
+           py::arg("store"), py::keep_alive<1, 3>());
 }
 
 #endif  // LIBS_CLEO_PYTHON_BINDINGS_PY_ZARR_HPP_

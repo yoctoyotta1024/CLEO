@@ -18,8 +18,12 @@
 
 #include <Kokkos_Core.hpp>
 #include <array>
+#include <cmath>
 #include <concepts>
+#include <filesystem>
 #include <iostream>
+#include <stdexcept>
+#include <string_view>
 
 #include "./cleotypes_sizes.hpp"
 #include "configuration/communicator.hpp"
@@ -177,7 +181,9 @@ int main(int argc, char* argv[]) {
   Kokkos::Timer kokkostimer;
 
   /* Read input parameters from configuration file(s) */
-  const Config config("/home/m/m300950/CLEO/roughpaper/scratch/share/config.yaml");
+  const std::filesystem::path config_filename(
+      "/home/m/m300950/CLEO/roughpaper/scratch/share/config.yaml");
+  const Config config(config_filename);
 
   /* Initialize Communicator here */
   init_communicator init_comm(argc, argv, config);
@@ -191,7 +197,7 @@ int main(int argc, char* argv[]) {
 
     /* Create zarr store for writing output to storage */
     auto store = FSStore(config.get_zarrbasedir());
-    auto dataset = SimpleDataset(store);
+    auto dataset = SimpleDataset(config_filename, store);
 
     /* CLEO Super-Droplet Model (excluding coupled dynamics solver) */
     const SDMMethods sdm(create_sdm(config, tsteps, dataset, store));

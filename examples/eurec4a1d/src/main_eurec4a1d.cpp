@@ -22,6 +22,7 @@
 #include <array>
 #include <cmath>
 #include <concepts>
+#include <filesystem>
 #include <iostream>
 #include <stdexcept>
 #include <string_view>
@@ -138,9 +139,8 @@ template <typename Dataset>
 inline Observer auto create_gridboxes_observer(const unsigned int interval, Dataset& dataset,
                                                const int maxchunk, const size_t ngbxs) {
   const CollectDataForDataset<Dataset> auto thermo = CollectThermo(dataset, maxchunk, ngbxs);
-  const CollectDataForDataset<Dataset> auto wvel =
-      CollectWindVariable<Dataset, WvelFunc>(dataset, WvelFunc{}, cleo_metadata::wvel, maxchunk,
-                                            ngbxs);
+  const CollectDataForDataset<Dataset> auto wvel = CollectWindVariable<Dataset, WvelFunc>(
+      dataset, WvelFunc{}, cleo_metadata::wvel, maxchunk, ngbxs);
 
   const CollectDataForDataset<Dataset> auto nsupers = CollectNsupers(dataset, maxchunk, ngbxs);
 
@@ -218,7 +218,7 @@ int main(int argc, char* argv[]) {
 
     /* Create Xarray dataset wit Zarr backend for writing output data to a store */
     auto store = FSStore(config.get_zarrbasedir());
-    auto dataset = SimpleDataset(store);
+    auto dataset = SimpleDataset(config_filename, store);
 
     /* CLEO Super-Droplet Model (excluding coupled dynamics solver) */
     const SDMMethods sdm = create_sdm(config, tsteps, dataset, store);
