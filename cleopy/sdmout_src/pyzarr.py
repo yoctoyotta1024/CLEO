@@ -36,7 +36,7 @@ def get_rawdata4key(dataset, key):
 
 def get_rawdata4raggedkey(dataset, key):
     ds = get_rawdataset(dataset)
-    return ak.unflatten(ds[key].values, ds["raggedcount"].values)
+    return ak.unflatten(ds[key].values, ds["raggedcount"].values.astype("uint32"))
 
 
 def raggedvar_fromzarr(ds, raggedcount, var):
@@ -45,7 +45,7 @@ def raggedvar_fromzarr(ds, raggedcount, var):
     if isinstance(ds, (str, Path)):
         ds = get_rawdataset(ds)
 
-    return ak.unflatten(ds[var].values, raggedcount)
+    return ak.unflatten(ds[var].values, raggedcount.astype("uint32"))
 
 
 def var4d_fromzarr(ds, ntime, ndims, key):
@@ -123,9 +123,11 @@ def surfaceprecip_estimate(dataset, gbxs):
 
     ds = get_rawdataset(dataset)
 
-    sdId = ak.unflatten(ds["sdId"].values, ds["raggedcount"].values)
-    radius = ak.unflatten(ds["radius"].values, ds["raggedcount"].values)
-    xi = ak.unflatten(ds["xi"].values, ds["raggedcount"].values)
+    sdId = ak.unflatten(ds["sdId"].values, ds["raggedcount"].values.astype("uint32"))
+    radius = ak.unflatten(
+        ds["radius"].values, ds["raggedcount"].values.astype("uint32")
+    )
+    xi = ak.unflatten(ds["xi"].values, ds["raggedcount"].values.astype("uint32"))
 
     r3sum = []
     for ti in range(ds.time.shape[0] - 1):

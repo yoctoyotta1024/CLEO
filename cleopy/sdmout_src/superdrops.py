@@ -189,7 +189,7 @@ class Superdrops(SuperdropProperties):
         for a variable "var" in xarray dataset 'ds'.
         If attempt fails, returns empty array instead"""
         try:
-            return ak.unflatten(ds[var].values, raggedcount.values)
+            return ak.unflatten(ds[var].values, raggedcount.values.astype("uint32"))
         except KeyError:
             return ak.Array([])
 
