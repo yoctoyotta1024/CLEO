@@ -19,7 +19,8 @@ python class to handle mass moments data from SDM zarr store in cartesian domain
 from pathlib import Path
 
 import numpy as np
-import xarray as xr
+
+from . import open_cleo_zarr as ocz
 
 
 class MassMoms:
@@ -54,7 +55,7 @@ class MassMoms:
     def tryopen_dataset(self, dataset):
         if isinstance(dataset, (str, Path)):
             print("mass moments dataset: ", dataset)
-            return xr.open_dataset(dataset, engine="zarr", consolidated=False)
+            return ocz.open_cleo_zarr(dataset)
         else:
             return dataset
 

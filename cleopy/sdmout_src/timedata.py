@@ -18,7 +18,7 @@ python class to get time data from SDM zarr store and return in various formats
 
 from pathlib import Path
 
-import xarray as xr
+from . import open_cleo_zarr as ocz
 
 
 class Time:
@@ -37,7 +37,7 @@ class Time:
 
         if isinstance(dataset, (str, Path)):
             print("time from dataset: ", dataset)
-            timeds = xr.open_dataset(dataset, engine="zarr", consolidated=False)["time"]
+            timeds = ocz.open_cleo_zarr(dataset)["time"]
         else:
             timeds = dataset["time"]
 

@@ -14,6 +14,7 @@ Contents:
    :maxdepth: 1
 
    pyzarr
+   open_cleo_zarr
    pysetuptxt
    pygbxsdat
    timedata
