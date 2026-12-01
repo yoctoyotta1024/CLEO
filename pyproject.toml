@@ -13,6 +13,7 @@ requires-python=">=3.13"
 
 dependencies = [
   "awkward",
+  "dask",
 	"numpy",
   "matplotlib",
   "ruamel.yaml",
