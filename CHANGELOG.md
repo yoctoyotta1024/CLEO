@@ -2,6 +2,14 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.77.1](https://github.com/yoctoyotta1024/CLEO/compare/e8b0f5b6c542f8f8b648efadf40460fbcffd72e2..v0.77.1) - 2026-12-01
+#### Bug Fixes
+- use 64-bit start positions in binary input files - ([e8b0f5b](https://github.com/yoctoyotta1024/CLEO/commit/e8b0f5b6c542f8f8b648efadf40460fbcffd72e2)) - Harshada Balasubramanian, Claude Opus 5.5
+#### Continuous Integration
+- inputfiles for parallel execution test updated to be compatible with 64 bit format input - ([d96bdea](https://github.com/yoctoyotta1024/CLEO/commit/d96bdeabe47d932e0446be2ebe82bb96db4eee93)) - clara.bayley
+
+- - -
+
 ## [v0.77.0](https://github.com/yoctoyotta1024/CLEO/compare/61c0dcaa2bea01350b682feb22ee90565ab936a1..v0.77.0) - 2026-12-01
 #### Features
 - datasets write out basic setup information as attributes upon their creation - ([61c0dca](https://github.com/yoctoyotta1024/CLEO/commit/61c0dcaa2bea01350b682feb22ee90565ab936a1)) - clara.bayley
