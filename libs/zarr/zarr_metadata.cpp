@@ -47,14 +47,16 @@ std::string vec_to_string(const std::vector<size_t>& vals) {
  *
  * @param chunkshape The shape of individual data chunks along each dimension.
  * @param dtype The data type stored in the arrays (e.g., "<f8").
+ * @param fill_value The value to fill in for data from a missing chunk's elements (e.g. "NaN" for
+ * floating-point dtypes, or the dtype's max value), written as a JSON token.
  * @return A string view containing the partial metadata for the Zarr array.
  */
 std::string make_part_zarrmetadata(const std::vector<size_t>& chunkshape,
-                                   const std::string_view dtype) {
+                                   const std::string_view dtype,
+                                   const std::string_view fill_value) {
   const auto chunkshape_str = vec_to_string(chunkshape);  // shape of each chunk of array
   const auto order = 'C';  // layout of bytes in each chunk of array in storage ('C' or 'F')
   const auto compressor = std::string{"null"};  // compression of data when writing to store
-  const auto fill_value = std::string{"null"};  // fill value for empty datapoints in array
   const auto filters = std::string{"null"};     // codec configurations for compression
   const auto zarr_format = '2';                 // storage spec. version 2
 
@@ -70,7 +72,7 @@ std::string make_part_zarrmetadata(const std::vector<size_t>& chunkshape,
                                              compressor +
                                              ",\n"
                                              "  \"fill_value\": " +
-                                             fill_value +
+                                             std::string(fill_value) +
                                              ",\n"
                                              "  \"filters\": " +
                                              filters +
