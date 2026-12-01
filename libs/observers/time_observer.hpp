@@ -78,8 +78,8 @@ class DoTimeObs {
             const std::function<double(unsigned int)> step2dimlesstime, const size_t ntimes)
       : dataset(dataset),
         xzarr_ptr(std::make_shared<XarrayZarrArray<Store, float>>(
-            dataset.template create_coordinate_array<float>(cleo_metadata::time, maxchunk,
-                                                            ntimes))),
+            dataset.template create_coordinate_array<float>(
+                cleo_metadata::time, good1Dchunkshape(maxchunk, ntimes).at(0), ntimes))),
         step2dimlesstime(step2dimlesstime) {}
 
   /**

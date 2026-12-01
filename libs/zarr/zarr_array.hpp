@@ -52,6 +52,26 @@ inline std::vector<size_t> good2Dchunkshape(const size_t maxchunk, const size_t 
 }
 
 /**
+ * @brief Given maximum chunk size 'maxchunk' and the size of the dimension 'dimsize', function
+ * returns a 1-D chunk shape that is <= maxchunk by splitting the dimension as evenly as possible
+ * across the smallest number of chunks that respects maxchunk.
+ *
+ * The number of chunks needed to make them each as evenly sized as possible is
+ * ceil(dimsize / maxchunk), and the chunk size returned is dimsize divided evenly
+ * (by floor) across that many chunks. This does not generally divide
+ * dimsize exactly: any remainder forms a smaller trailing chunk.
+ *
+ * @param maxchunk The maximum chunk size (maximum number of elements in chunk).
+ * @param dimsize The length of (number of elements along) the dimension of the array.
+ * @return std::vector<size_t> The 1-D chunk shape.
+ */
+inline std::vector<size_t> good1Dchunkshape(const size_t maxchunk, const size_t dimsize) {
+  const auto nchunks = size_t{(dimsize + maxchunk - 1) / maxchunk};  // ceil(dimsize / maxchunk)
+  const auto shape0 = size_t{dimsize / nchunks};                     // dimsize split evenly
+  return {shape0};
+}
+
+/**
  * @brief Write metadata string to a store under a .zarray key.
  *
  * write metadata under .zarray key in store for an array called 'name'. The key and metadata

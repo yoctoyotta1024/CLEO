@@ -69,12 +69,13 @@ class DoTotNsupersObs {
    * @param dataset Dataset to write totnsupers data to.
    * @param store Store which dataset writes to.
    * @param maxchunk Maximum number of elements in a chunk (1-D vector size).
+   * @param ntimes Number of timesteps in the simulation.
    */
-  DoTotNsupersObs(Dataset& dataset, Store& store, const size_t maxchunk)
+  DoTotNsupersObs(Dataset& dataset, Store& store, const size_t maxchunk, const size_t ntimes)
       : dataset(dataset),
         xzarr_ptr(std::make_shared<XarrayZarrArray<Store, uint32_t>>(
-            dataset.template create_array<uint32_t>(cleo_metadata::totnsupers, {maxchunk},
-                                                    {"time"}))) {}
+            dataset.template create_array<uint32_t>(
+                cleo_metadata::totnsupers, good1Dchunkshape(maxchunk, ntimes), {"time"}))) {}
 
   /**
    * @brief Destructor for DoTotNsupersObs.
@@ -131,7 +132,8 @@ class DoTotNsupersObs {
 template <typename Dataset, typename Store>
 inline Observer auto TotNsupersObserver(const unsigned int interval, Dataset& dataset, Store& store,
                                         const size_t maxchunk) {
-  return ConstTstepObserver(interval, DoTotNsupersObs(dataset, store, maxchunk));
+  const auto ntimes = dataset.get_dimension("time");
+  return ConstTstepObserver(interval, DoTotNsupersObs(dataset, store, maxchunk, ntimes));
 }
 
 #endif  // LIBS_OBSERVERS_TOTNSUPERS_OBSERVER_HPP_
