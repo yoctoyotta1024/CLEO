@@ -642,6 +642,10 @@ Some Common Errors
      - Missing or empty output variables usually mean the corresponding observer wasn't included
        in your ``create_observer`` combination (:doc:`microphysics_and_observers`) — check the
        ``>>``-chain includes it.
+   * - Output
+     - A crashed run's dataset opens but shows ``NaN`` (or implausibly large integers)
+       for times or superdroplets — this is expected; see :ref:`if_your_run_crashed` above
+       for how to trim the dataset down to its real data.
 
 ----
 
