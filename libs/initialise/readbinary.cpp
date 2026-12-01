@@ -55,7 +55,10 @@ std::string GblMetadata::read_global_metastring(std::ifstream& file, const int o
 VarMetadata::VarMetadata(std::ifstream& file, const int off) {
   file.seekg(off, std::ios::beg);
 
-  std::vector<unsigned int> uints(3, 0);
+  uint64_t startbyte;
+  file.read(reinterpret_cast<char*>(&startbyte), sizeof(uint64_t));
+
+  std::vector<unsigned int> uints(2, 0);
   binary_into_buffer<unsigned int>(file, uints);
 
   char chars[2];
@@ -64,8 +67,8 @@ VarMetadata::VarMetadata(std::ifstream& file, const int off) {
   double dbl;
   file.read(reinterpret_cast<char*>(&dbl), sizeof(double));
 
-  b0 = uints.front();
-  bsize = uints.at(1);
+  b0 = startbyte;
+  bsize = uints.front();
   nvar = uints.back();
   vtype = chars[0];
   units = chars[1];

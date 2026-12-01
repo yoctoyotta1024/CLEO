@@ -161,8 +161,8 @@ jobs:
       - name: Run Parallelization Execution Test
         run: |
           cd build
-          curl https://swift.dkrz.de/v1/dkrz_8f1b1e92-f07c-41c5-a4ae-8089ec495d87/CLEO/${{ matrix.target }}_data.tar.gz -o ${{ matrix.target }}_data.tar.gz
-          tar -zxvf ${{ matrix.target }}_data.tar.gz
+          curl https://swift.dkrz.de/v1/dkrz_8f1b1e92-f07c-41c5-a4ae-8089ec495d87/CLEO/${{ matrix.target }}_share.tar.gz -o ${{ matrix.target }}_share.tar.gz
+          tar -zxvf ${{ matrix.target }}_share.tar.gz
           cd .. && pwd
           echo "mpirun --version && nproc"
           mpiexec --version && nproc
