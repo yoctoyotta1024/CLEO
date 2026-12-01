@@ -64,7 +64,7 @@ pyobserver::obs create_observer(const Config& config, const Timesteps& tsteps,
     time_interval = obsstep;
   }
   const Observer auto obs1 =
-      TimeObserver(time_interval, dataset, store, maxchunk, &step2dimlesstime);
+      TimeObserver(time_interval, dataset, store, maxchunk, &step2dimlesstime, t_end);
 
   auto totnsupers_interval = LIMITVALUES::uintmax;
   if (enable_observers.totnsupers) {

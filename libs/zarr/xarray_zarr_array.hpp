@@ -97,7 +97,6 @@ class XarrayZarrArray {
   ZarrArray<Store, T> zarr;          /**< zarr array in store */
   std::vector<std::string> dimnames; /**< ordered list of names of each dimenion of array */
   std::vector<size_t> arrayshape;    /**< current size of the array along each of its dimensions */
-  size_t last_totnchunks;            /**< Number of chunks of array since arrayshape last written */
   MPI_Comm comm; /**< (YAC compatible) communicator for MPI domain decomposition */
 
   /**
@@ -157,8 +156,7 @@ class XarrayZarrArray {
       : zarr(store, meta.name, chunkshape, true,
              reduced_arrayshape_from_dims(datasetdims, dimnames)),
         dimnames(dimnames),
-        arrayshape(dimnames.size(), 0),
-        last_totnchunks(0) {
+        arrayshape(dimnames.size(), 0) {
     if (chunkshape.size() != dimnames.size()) {
       throw std::runtime_error(
           "number of named dimensions of array must match number dimensions of chunks");
@@ -190,8 +188,7 @@ class XarrayZarrArray {
       : zarr(store, meta.name, chunkshape, true,
              reduced_arrayshape_from_dims(datasetdims, dimnames)),
         dimnames(dimnames),
-        arrayshape(dimnames.size(), 0),
-        last_totnchunks(0) {
+        arrayshape(dimnames.size(), 0) {
     if (chunkshape.size() != dimnames.size()) {
       throw std::runtime_error(
           "number of named dimensions of array must match number dimensions of chunks");
@@ -254,19 +251,17 @@ class XarrayZarrArray {
    *
    * The order of the dimensions in the array's shape is the order of dimensions in dimnames
    * (outermost -> innermost). Setting the shape to be conistent with the size of the dataset's
-   * dimensions makes zarr array also consistent with Xarray and NetCDF conventions. If chunks have
-   * been written since last writing of the arrayshape, and the shape of the array has changed, then
-   * function also overwrites the .zarray json file with metadata containing the new shape of the
-   * array.
+   * dimensions makes zarr array also consistent with Xarray and NetCDF conventions. If the shape of
+   * the array has changed, then function also overwrites the .zarray json file with metadata
+   * containing the new shape of the array.
    *
    * @param datasetdims Dictionary like object for the dimensions of the dataset.
    */
   void write_arrayshape(const std::unordered_map<std::string, size_t>& datasetdims) {
     auto ischange = set_arrayshape(datasetdims);
 
-    if (last_totnchunks != zarr.get_totnchunks() && ischange) {
+    if (ischange) {
       zarr.write_arrayshape(arrayshape);
-      last_totnchunks = zarr.get_totnchunks();
     }
   }
 
@@ -276,16 +271,15 @@ class XarrayZarrArray {
    *
    * Expected shape is 1-D array with size of the total number of elements written to a zarr array.
    *
-   * If chunks have been written since last writing of the arrayshape, then function also overwrites
-   * the .zarray json file with metadata containing the new shape of the array.
+   * If the shape of the array has changed, then function also overwrites the .zarray json file with
+   * metadata containing the new shape of the array.
    *
    */
   void write_ragged_arrayshape() {
     auto ischange = set_ragged_arrayshape();
 
-    if (last_totnchunks != zarr.get_totnchunks() && ischange) {
+    if (ischange) {
       zarr.write_arrayshape(arrayshape);
-      last_totnchunks = zarr.get_totnchunks();
     }
   }
 };
