@@ -2,6 +2,22 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.77.0](https://github.com/yoctoyotta1024/CLEO/compare/61c0dcaa2bea01350b682feb22ee90565ab936a1..v0.77.0) - 2026-12-01
+#### Features
+- datasets write out basic setup information as attributes upon their creation - ([61c0dca](https://github.com/yoctoyotta1024/CLEO/commit/61c0dcaa2bea01350b682feb22ee90565ab936a1)) - clara.bayley
+#### Performance Improvements
+- don't hardcode RAINDROP_RADIUS in dataset metadata - ([ed191f4](https://github.com/yoctoyotta1024/CLEO/commit/ed191f49b79af934b4c711218ed3423620baa0c4)) - clara.bayley
+- use string() not wrap string{} - ([cb63a10](https://github.com/yoctoyotta1024/CLEO/commit/cb63a1076c0e104e9a7976d3b790595427caad40)) - clara.bayley
+#### Documentation
+- update API with new dataset attributes - ([5b49fa9](https://github.com/yoctoyotta1024/CLEO/commit/5b49fa938d4e7e74ef346dfc3bb6c790e63d9639)) - clara.bayley
+#### Continuous Integration
+- don't compare time created when comparing datasets - ([711e41e](https://github.com/yoctoyotta1024/CLEO/commit/711e41efa16268d8abb614198d897d031a7b3935)) - clara.bayley
+#### Refactoring
+- add note on cleo constants list - ([0eba576](https://github.com/yoctoyotta1024/CLEO/commit/0eba57661e443e3a89f2f6df7b506644ae668ef1)) - clara.bayley
+- make examples and roughpaper compatible with new dataset signature - ([20485c4](https://github.com/yoctoyotta1024/CLEO/commit/20485c40ea6fa797d2d5e97742b436f8d582511e)) - clara.bayley
+
+- - -
+
 ## [v0.76.0](https://github.com/yoctoyotta1024/CLEO/compare/f5d69e118db6aee35afe6640207fdb23f4d361b7..v0.76.0) - 2026-11-30
 #### Features
 - new observers for qrain, qcloud and qaero - ([41ebec8](https://github.com/yoctoyotta1024/CLEO/commit/41ebec8f338a1035e8705dae6b5e4cab41222341)) - clara.bayley
