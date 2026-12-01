@@ -77,12 +77,12 @@ class NullDataset {
   explicit NullDataset(Store& store) {}
 
   /**
-   * @brief Does nothing and always returns 0.
+   * @brief Does nothing and always returns 1.
    *
    * @param dimname Unused.
-   * @return Always 0.
+   * @return Always 1.
    */
-  size_t get_dimension(const std::string& dimname) const { return 0; }
+  size_t get_dimension(const std::string& dimname) const { return 1; }
 
   /**
    * @brief Does nothing.
