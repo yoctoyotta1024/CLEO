@@ -39,14 +39,18 @@
  * array 'dim1size', function returns the largest possible chunk shape that has the length of its
  * inner dimension = dim1size.
  *
- * dim1size must also be <= maxchunk and to ensure good chunking, dim1size should itself be
- * completely divisible by the final length of the inner dimension of the 2-D array.
+ * dim1size must be <= maxchunk, otherwise an error is thrown. To ensure good chunking, dim1size
+ * should itself be completely divisible by the final length of the inner dimension of the 2-D
+ * array.
  *
  * @param maxchunk The maximum chunk size (maximum number of elements in chunk).
  * @param dim1size The length of (number of elements along) the inner dimension of one chunk.
  * @return std::vector<size_t> The largest possible 2-D chunk shape.
  */
 inline std::vector<size_t> good2Dchunkshape(const size_t maxchunk, const size_t dim1size) {
+  if (dim1size > maxchunk) {
+    throw std::runtime_error("cannot chunk array: inner dimension size exceeds maximum chunk size");
+  }
   const auto shape0 = size_t{maxchunk / dim1size};  // same as floor for +ve integers
   return {shape0, dim1size};
 }
