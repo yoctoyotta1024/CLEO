@@ -83,8 +83,8 @@ echo "KOKKOS_DEVICE_PARALLELISM: ${kokkosdevice}"
 echo "KOKKOS_HOST_PARALLELISM: ${kokkoshost}"
 echo "CMAKE_CXX_FLAGS: ${CMAKE_CXX_FLAGS}"
 
-# delete any existing "test" executable
-rm ${path2build}/roughpaper/scratch/test
+# delete any existing "scratch_main" executable
+rm ${path2build}/roughpaper/scratch/scratch_main
 
 # build then compile in parallel
 if [[ ${dobuild} == "build" ]];
@@ -95,14 +95,14 @@ then
       -DCMAKE_BUILD_TYPE=Release \
       -S ${path2CLEO} -B ${path2build} \
       ${kokkosflags} ${kokkosdevice} ${kokkoshost} && \
-      cmake --build ${path2build} --target test --parallel
+      cmake --build ${path2build} --target scratch_main --parallel
 else
-  cd ${path2build} && make -j 64 test
+  cd ${path2build} && make -j 64 scratch_main
 fi
 
 # good settings for Kokkos OpenMP at runtime
 export OMP_PROC_BIND=spread
 export OMP_PLACES=threads
 
-${path2CLEO}/roughpaper/scratch/build/roughpaper/scratch/test
+${path2CLEO}/roughpaper/scratch/build/roughpaper/scratch/scratch_main
 ### ---------------------------------------------------- ###
