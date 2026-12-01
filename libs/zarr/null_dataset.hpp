@@ -146,19 +146,6 @@ class NullDataset {
     fail("create_ragged_array");
   }
 
-  /**
-   * @brief Always throws: creating a raggedcount array means using the dataset for output.
-   *
-   * @tparam T The data type of the array.
-   */
-  template <typename T>
-  XarrayZarrArray<Store, T> create_raggedcount_array(const VariableMetadata& meta,
-                                                     const std::vector<size_t>& chunkshape,
-                                                     const std::vector<std::string>& dimnames,
-                                                     const std::string_view sampledimname) const {
-    fail("create_raggedcount_array");
-  }
-
   /** @brief Always throws: writing an array's shape means using the dataset for output. */
   template <typename T>
   void write_arrayshape(XarrayZarrArray<Store, T>& xzarr) const {
