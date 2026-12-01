@@ -280,7 +280,6 @@ class RunCLEO {
    * @param t_end End time for timestepping.
    * @param gbxs DualView of gridboxes.
    * @param allsupers View of all (inside and outside of domain) superdroplets.
-   * @return Size of the next timestep.
    */
   void at_last_step(const unsigned int t_mdl, const unsigned int t_end, dualview_gbx gbxs,
                     const SupersInDomain& allsupers) const {

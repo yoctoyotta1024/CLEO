@@ -31,25 +31,21 @@
 /**
  * @brief Overloaded operator >> to combine two CollectDataForDataset instances into a new one.
  *
- * @param a First CollectDataForDataset with Dataset=NullDataset<FSStore>.
- * @param b Second CollectDataForDataset with Dataset=NullDataset<FSStore>.
- * @return CombinedCollectDataForDataset<Obs1, Obs2> Combined CollectDataForDataset.
- */
-template <CollectDataForDataset<NullDataset<FSStore>> CollectData1,
-          CollectDataForDataset<NullDataset<FSStore>> CollectData2>
-auto operator>>(const CollectData1 a, const CollectData2 b) {
-  return CombinedCollectDataForDataset<CollectData1, CollectData2>(a, b);
-}
-
-/**
- * @brief Overloaded operator >> to combine two CollectDataForDataset instances into a new one.
- *
  * @param a First CollectDataForDataset with Dataset=NullDataset<NullStore>.
  * @param b Second CollectDataForDataset with Dataset=NullDataset<NullStore>.
  * @return CombinedCollectDataForDataset<Obs1, Obs2> Combined CollectDataForDataset.
  */
 template <CollectDataForDataset<NullDataset<NullStore>> CollectData1,
           CollectDataForDataset<NullDataset<NullStore>> CollectData2>
+auto operator>>(const CollectData1 a, const CollectData2 b) {
+  return CombinedCollectDataForDataset<CollectData1, CollectData2>(a, b);
+}
+
+/**
+ * @overload
+ */
+template <CollectDataForDataset<NullDataset<FSStore>> CollectData1,
+          CollectDataForDataset<NullDataset<FSStore>> CollectData2>
 auto operator>>(const CollectData1 a, const CollectData2 b) {
   return CombinedCollectDataForDataset<CollectData1, CollectData2>(a, b);
 }
