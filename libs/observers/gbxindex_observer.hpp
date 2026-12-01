@@ -99,8 +99,8 @@ class GbxindexObserver {
   GbxindexObserver(Dataset& dataset, Store& store, const size_t maxchunk, const size_t ngbxs)
       : dataset(dataset),
         xzarr_ptr(std::make_shared<XarrayZarrArray<Store, uint32_t>>(
-            dataset.template create_coordinate_array<uint32_t>(cleo_metadata::gbxindex, maxchunk,
-                                                               ngbxs))) {}
+            dataset.template create_coordinate_array<uint32_t>(
+                cleo_metadata::gbxindex, good1Dchunkshape(maxchunk, ngbxs).at(0), ngbxs))) {}
 
   ~GbxindexObserver() { dataset.write_arrayshape(xzarr_ptr); }
 
