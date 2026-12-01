@@ -97,7 +97,8 @@ class XarrayZarrArray {
   ZarrArray<Store, T> zarr;          /**< zarr array in store */
   std::vector<std::string> dimnames; /**< ordered list of names of each dimenion of array */
   std::vector<size_t> arrayshape;    /**< current size of the array along each of its dimensions */
-  MPI_Comm comm; /**< (YAC compatible) communicator for MPI domain decomposition */
+  size_t last_totnchunks; /**< Number of chunks of array since ragged arrayshape last written */
+  MPI_Comm comm;          /**< (YAC compatible) communicator for MPI domain decomposition */
 
   /**
    * @brief Sets shape of array along each dimension to be the same size as each of its dimensions
@@ -156,7 +157,8 @@ class XarrayZarrArray {
       : zarr(store, meta.name, chunkshape, true,
              reduced_arrayshape_from_dims(datasetdims, dimnames)),
         dimnames(dimnames),
-        arrayshape(dimnames.size(), 0) {
+        arrayshape(dimnames.size(), 0),
+        last_totnchunks(0) {
     if (chunkshape.size() != dimnames.size()) {
       throw std::runtime_error(
           "number of named dimensions of array must match number dimensions of chunks");
@@ -188,7 +190,8 @@ class XarrayZarrArray {
       : zarr(store, meta.name, chunkshape, true,
              reduced_arrayshape_from_dims(datasetdims, dimnames)),
         dimnames(dimnames),
-        arrayshape(dimnames.size(), 0) {
+        arrayshape(dimnames.size(), 0),
+        last_totnchunks(0) {
     if (chunkshape.size() != dimnames.size()) {
       throw std::runtime_error(
           "number of named dimensions of array must match number dimensions of chunks");
@@ -271,15 +274,20 @@ class XarrayZarrArray {
    *
    * Expected shape is 1-D array with size of the total number of elements written to a zarr array.
    *
-   * If the shape of the array has changed, then function also overwrites the .zarray json file with
-   * metadata containing the new shape of the array.
+   * If chunks have been written since last writing of the arrayshape, and the shape of the array
+   * has changed, then function also overwrites the .zarray json file with metadata containing the
+   * new shape of the array. (Data only reaches the store when a whole chunk is written, so
+   * rewriting the .zarray json file more often would add I/O without protecting any more data in
+   * the case of a crash.) The final shape of the array, including any data still in the buffer, is
+   * always written by the destructor.
    *
    */
   void write_ragged_arrayshape() {
     auto ischange = set_ragged_arrayshape();
 
-    if (ischange) {
+    if (last_totnchunks != zarr.get_totnchunks() && ischange) {
       zarr.write_arrayshape(arrayshape);
+      last_totnchunks = zarr.get_totnchunks();
     }
   }
 };
