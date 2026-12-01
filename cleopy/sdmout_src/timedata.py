@@ -37,7 +37,9 @@ class Time:
 
         if isinstance(dataset, (str, Path)):
             print("time from dataset: ", dataset)
-            timeds = xr.open_dataset(dataset, engine="zarr", consolidated=False)["time"]
+            timeds = xr.open_zarr(
+                dataset, consolidated=False, use_zarr_fill_value_as_mask=False
+            )["time"]
         else:
             timeds = dataset["time"]
 

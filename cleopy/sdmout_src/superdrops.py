@@ -179,7 +179,9 @@ class Superdrops(SuperdropProperties):
     def tryopen_dataset(self, dataset: Path):
         if isinstance(dataset, (str, Path)):
             print("supers dataset: ", dataset)
-            return xr.open_dataset(dataset, engine="zarr", consolidated=False)
+            return xr.open_zarr(
+                dataset, consolidated=False, use_zarr_fill_value_as_mask=False
+            )
         else:
             return dataset
 
@@ -189,7 +191,7 @@ class Superdrops(SuperdropProperties):
         for a variable "var" in xarray dataset 'ds'.
         If attempt fails, returns empty array instead"""
         try:
-            return ak.unflatten(ds[var].values, raggedcount.values.astype("uint32"))
+            return ak.unflatten(ds[var].values, raggedcount.values)
         except KeyError:
             return ak.Array([])
 

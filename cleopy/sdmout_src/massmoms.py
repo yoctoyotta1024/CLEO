@@ -54,7 +54,9 @@ class MassMoms:
     def tryopen_dataset(self, dataset):
         if isinstance(dataset, (str, Path)):
             print("mass moments dataset: ", dataset)
-            return xr.open_dataset(dataset, engine="zarr", consolidated=False)
+            return xr.open_zarr(
+                dataset, consolidated=False, use_zarr_fill_value_as_mask=False
+            )
         else:
             return dataset
 

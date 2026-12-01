@@ -27,7 +27,9 @@ from . import thermoeqns
 def thermotryopen_dataset(dataset):
     if isinstance(dataset, (str, Path)):
         print("thermodynamic fields dataset: ", dataset)
-        return xr.open_dataset(dataset, engine="zarr", consolidated=False)
+        return xr.open_zarr(
+            dataset, consolidated=False, use_zarr_fill_value_as_mask=False
+        )
     else:
         return dataset
 
