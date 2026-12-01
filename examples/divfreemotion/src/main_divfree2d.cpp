@@ -98,15 +98,14 @@ inline MicrophysicalProcess auto create_microphysics(const Config& config,
 
 template <typename Dataset, typename Store>
 inline Observer auto create_superdrops_observer(const unsigned int interval, Dataset& dataset,
-                                                Store& store, const int maxchunk,
-                                                const size_t maxnsupers, const unsigned int t_end) {
+                                                Store& store, const int maxchunk) {
   CollectDataForDataset<Dataset> auto sdid = CollectSdId(dataset, maxchunk);
   CollectDataForDataset<Dataset> auto sdgbxindex = CollectSdgbxindex(dataset, maxchunk);
   CollectDataForDataset<Dataset> auto coord3 = CollectCoord3(dataset, maxchunk);
   CollectDataForDataset<Dataset> auto coord1 = CollectCoord1(dataset, maxchunk);
 
   const auto collect_sddata = coord1 >> coord3 >> sdgbxindex >> sdid;
-  return SuperdropsObserver(interval, dataset, store, maxchunk, maxnsupers, t_end, collect_sddata);
+  return SuperdropsObserver(interval, dataset, store, maxchunk, collect_sddata);
 }
 
 template <typename Dataset, typename Store>
@@ -114,7 +113,6 @@ inline Observer auto create_observer(const Config& config, const Timesteps& tste
                                      Dataset& dataset, Store& store) {
   const auto obsstep = tsteps.get_obsstep();
   const auto maxchunk = config.get_maxchunk();
-  const auto maxnsupers = config.get_maxnsupers();
   const auto t_end = tsteps.get_t_end();
 
   const Observer auto obs0 = StreamOutObserver(obsstep, &step2realtime);
@@ -122,8 +120,7 @@ inline Observer auto create_observer(const Config& config, const Timesteps& tste
   const Observer auto obs1 =
       TimeObserver(obsstep, dataset, store, maxchunk, &step2dimlesstime, t_end);
 
-  const Observer auto obssd =
-      create_superdrops_observer(obsstep, dataset, store, maxchunk, maxnsupers, t_end);
+  const Observer auto obssd = create_superdrops_observer(obsstep, dataset, store, maxchunk);
 
   return obssd >> obs1 >> obs0;
 }

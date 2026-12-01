@@ -216,13 +216,9 @@ class ParallelWriteSupers {
    * @param collect_data Object for collecting data satsifying the CollectDataForDataset concept.
    * @param ragged_count Object for writing the ragged count variable in the dataset satisfying the
    * CollectRaggedCount concept.
-   * @param nsuperdroplets The (upper-bound) number of elements to set for the initial 1-D ragged
-   * array shape.
    */
-  ParallelWriteSupers(const Dataset& dataset, CollectData collect_data, RaggedCount ragged_count,
-                      const size_t nsuperdroplets)
+  ParallelWriteSupers(const Dataset& dataset, CollectData collect_data, RaggedCount ragged_count)
       : dataset(dataset), collect_data(collect_data), ragged_count(ragged_count) {
-    collect_data.write_ragged_arrayshapes(dataset, nsuperdroplets);
     ragged_count.write_arrayshape(dataset);
   }
 

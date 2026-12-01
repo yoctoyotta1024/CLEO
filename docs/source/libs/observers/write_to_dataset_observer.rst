@@ -17,5 +17,5 @@ Header file: ``<libs/observers/write_to_dataset_observer.hpp>``
 .. doxygenfunction:: WriteToDatasetObserver(const unsigned int, const Dataset&, CollectData)
    :project: observers
 
-.. doxygenfunction:: WriteToDatasetObserver(const unsigned int, const Dataset&, CollectData, RaggedCount, const size_t)
+.. doxygenfunction:: WriteToDatasetObserver(const unsigned int, const Dataset&, CollectData, RaggedCount)
    :project: observers

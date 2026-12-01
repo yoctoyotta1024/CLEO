@@ -178,8 +178,7 @@ itself builds one observer out of several smaller "data-collector" pieces:
 
     template <typename Dataset, typename Store>
     inline Observer auto create_superdrops_observer(const unsigned int interval, Dataset& dataset,
-                                                    Store& store, const int maxchunk,
-                                                    const size_t maxnsupers, const unsigned int t_end) {
+                                                    Store& store, const int maxchunk) {
       // each of these collects one super-droplet attribute into the output dataset
       CollectDataForDataset<Dataset> auto sdid       = CollectSdId(dataset, maxchunk);
       CollectDataForDataset<Dataset> auto sdgbxindex = CollectSdgbxindex(dataset, maxchunk);
@@ -190,17 +189,16 @@ itself builds one observer out of several smaller "data-collector" pieces:
 
       // combined into one "collect everything" object, then wrapped in an Observer
       const auto collect_sddata = coord3 >> msol >> radius >> xi >> sdgbxindex >> sdid;
-      return SuperdropsObserver(interval, dataset, store, maxchunk, maxnsupers, t_end, collect_sddata);
+      return SuperdropsObserver(interval, dataset, store, maxchunk, collect_sddata);
     }
 
     template <typename Dataset, typename Store>
     inline Observer auto create_observer(const Config& config, const Timesteps& tsteps,
                                          Dataset& dataset, Store& store) {
-      const auto obsstep    = tsteps.get_obsstep();
-      const auto maxchunk   = config.get_maxchunk();
-      const auto maxnsupers = config.get_maxnsupers();
-      const auto ngbxs      = config.get_ngbxs();
-      const auto t_end      = tsteps.get_t_end();
+      const auto obsstep  = tsteps.get_obsstep();
+      const auto maxchunk = config.get_maxchunk();
+      const auto ngbxs    = config.get_ngbxs();
+      const auto t_end    = tsteps.get_t_end();
 
       const Observer auto obs0 = StreamOutObserver(obsstep * 10, &step2realtime);       // progress to stdout
       const Observer auto obs1 =
@@ -208,8 +206,7 @@ itself builds one observer out of several smaller "data-collector" pieces:
       const Observer auto obs2 = GbxindexObserver(dataset, store, maxchunk, ngbxs);
       const Observer auto obs3 = NsupersObserver(obsstep, dataset, maxchunk, ngbxs);
       const Observer auto obs4 = MassMomentsObserver(obsstep, dataset, store, maxchunk, ngbxs);
-      const Observer auto obssd =
-          create_superdrops_observer(obsstep, dataset, store, maxchunk, maxnsupers, t_end);
+      const Observer auto obssd = create_superdrops_observer(obsstep, dataset, store, maxchunk);
 
       return obssd >> obs4 >> obs3 >> obs2 >> obs1 >> obs0;
     }

@@ -361,7 +361,7 @@ class CollectiveDataset {
   }
 
   /**
-   * @brief Calls array's shape function to write the shape of the array for a 1-D ragged array.
+   * @brief Calls array's shape function to write the shape of the array for a ragged array.
    *
    * @tparam T The data type of the array.
    * @param xzarr An instance of XarrayZarrArray representing the array.
@@ -369,20 +369,6 @@ class CollectiveDataset {
   template <typename T>
   void write_ragged_arrayshape(XarrayZarrArray<Store, T>& xzarr) const {
     if (my_rank == 0) xzarr.write_ragged_arrayshape();
-  }
-
-  /**
-   * @brief Calls array's shape function to set the shape of a 1-D ragged array to
-   * ``nsuperdroplets``.
-   *
-   * @tparam T The data type of the array.
-   * @param xzarr An instance of XarrayZarrArray representing the array.
-   * @param nsuperdroplets The (upper-bound) number of elements for the 1-D ragged array dimension.
-   */
-  template <typename T>
-  void write_ragged_arrayshape(XarrayZarrArray<Store, T>& xzarr,
-                               const size_t nsuperdroplets) const {
-    if (my_rank == 0) xzarr.write_ragged_arrayshape(nsuperdroplets);
   }
 
   /**

@@ -282,24 +282,6 @@ class XarrayZarrArray {
       zarr.write_arrayshape(arrayshape);
     }
   }
-
-  /**
-   * @brief Sets and writes the shape of a 1-D raggedarray to ``nsuperdroplets``.
-   *
-   * This is instead of using a data-derived shape when set_ragged_arrayshape returns true
-   * (as done by calling ``write_ragged_arrayshape()`` above.
-   *
-   * Intended to be called once, straight after construction, so a crash mid-timestepping still
-   * leaves a correctly (if generously) shaped array on disk instead of one stuck at its initial,
-   * empty [0] shape. A clean shutdown still overwrites this with the true final shape via the
-   * call to write_ragged_arrayshape() above.
-   *
-   * @param nsuperdroplets The (upper-bound) number of elements for the 1-D ragged array dimension.
-   */
-  void write_ragged_arrayshape(const size_t nsuperdroplets) {
-    arrayshape = {nsuperdroplets};
-    zarr.write_arrayshape(arrayshape);
-  }
 };
 
 #endif  // LIBS_ZARR_XARRAY_ZARR_ARRAY_HPP_

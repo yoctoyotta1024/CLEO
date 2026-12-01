@@ -205,8 +205,7 @@ inline MicrophysicalProcess auto create_microphysics(const Config& config,
 
 template <typename Dataset, typename Store>
 inline Observer auto create_superdrops_observer(const unsigned int interval, Dataset& dataset,
-                                                Store& store, const size_t maxchunk,
-                                                const size_t maxnsupers, const unsigned int t_end) {
+                                                Store& store, const size_t maxchunk) {
   CollectDataForDataset<Dataset> auto sdid = CollectSdId(dataset, maxchunk);
   CollectDataForDataset<Dataset> auto sdgbxindex = CollectSdgbxindex(dataset, maxchunk);
   CollectDataForDataset<Dataset> auto xi = CollectXi(dataset, maxchunk);
@@ -218,7 +217,7 @@ inline Observer auto create_superdrops_observer(const unsigned int interval, Dat
 
   const auto collect_sddata =
       coord1 >> coord2 >> coord3 >> msol >> radius >> xi >> sdgbxindex >> sdid;
-  return SuperdropsObserver(interval, dataset, store, maxchunk, maxnsupers, t_end, collect_sddata);
+  return SuperdropsObserver(interval, dataset, store, maxchunk, collect_sddata);
 }
 
 template <typename Dataset>
@@ -256,7 +255,6 @@ inline Observer auto create_observer(const Config& config, const Timesteps& tste
                                      Dataset& dataset, Store& store) {
   const auto obsstep = tsteps.get_obsstep();
   const auto maxchunk = config.get_maxchunk();
-  const auto maxnsupers = config.get_maxnsupers();
   const auto ngbxs = config.get_ngbxs();
   const auto t_end = tsteps.get_t_end();
 
@@ -275,8 +273,7 @@ inline Observer auto create_observer(const Config& config, const Timesteps& tste
 
   const Observer auto obsgbx = create_gridboxes_observer(obsstep, dataset, maxchunk, ngbxs);
 
-  const Observer auto obssd =
-      create_superdrops_observer(obsstep, dataset, store, maxchunk, maxnsupers, t_end);
+  const Observer auto obssd = create_superdrops_observer(obsstep, dataset, store, maxchunk);
 
   const Observer auto obsm = create_sdmmonitor_observer(obsstep, dataset, store, maxchunk, ngbxs);
 

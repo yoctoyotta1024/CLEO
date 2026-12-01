@@ -65,8 +65,6 @@ inline Observer auto create_superdrops_observer(const Config& config, const Time
                                                 Dataset& dataset, Store& store) {
   const auto obsstep = tsteps.get_obsstep();
   const auto maxchunk = config.get_maxchunk();
-  const auto maxnsupers = config.get_maxnsupers();
-  const auto t_end = tsteps.get_t_end();
 
   CollectDataForDataset<Dataset> auto sdid = CollectSdId(dataset, maxchunk);
   CollectDataForDataset<Dataset> auto sdgbxindex = CollectSdgbxindex(dataset, maxchunk);
@@ -79,7 +77,7 @@ inline Observer auto create_superdrops_observer(const Config& config, const Time
 
   const auto collect_data =
       coord1 >> coord2 >> coord3 >> msol >> radius >> xi >> sdgbxindex >> sdid;
-  return SuperdropsObserver(obsstep, dataset, store, maxchunk, maxnsupers, t_end, collect_data);
+  return SuperdropsObserver(obsstep, dataset, store, maxchunk, collect_data);
 }
 
 template <typename Dataset>

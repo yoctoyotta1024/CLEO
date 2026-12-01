@@ -101,15 +101,14 @@ inline auto create_movement(const unsigned int motionstep, const CartesianMaps& 
 
 template <typename Dataset, typename Store>
 inline Observer auto create_superdrops_observer(const unsigned int interval, Dataset& dataset,
-                                                Store& store, const int maxchunk,
-                                                const size_t maxnsupers, const unsigned int t_end) {
+                                                Store& store, const int maxchunk) {
   CollectDataForDataset<Dataset> auto sdid = CollectSdId(dataset, maxchunk);
   CollectDataForDataset<Dataset> auto coord3 = CollectCoord3(dataset, maxchunk);
   CollectDataForDataset<Dataset> auto coord1 = CollectCoord1(dataset, maxchunk);
   CollectDataForDataset<Dataset> auto coord2 = CollectCoord2(dataset, maxchunk);
 
   const auto collect_sddata = sdid >> coord3 >> coord1 >> coord2;
-  return SuperdropsObserver(interval, dataset, store, maxchunk, maxnsupers, t_end, collect_sddata);
+  return SuperdropsObserver(interval, dataset, store, maxchunk, collect_sddata);
 }
 
 template <typename Dataset, typename Store>
@@ -117,7 +116,6 @@ inline Observer auto create_observer(const Config& config, const Timesteps& tste
                                      Dataset& dataset, Store& store, const CartesianMaps& gbxmaps) {
   const auto obsstep = tsteps.get_obsstep();
   const auto maxchunk = config.get_maxchunk();
-  const auto maxnsupers = config.get_maxnsupers();
   const auto ngbxs = gbxmaps.get_total_global_ngridboxes();
   const auto t_end = tsteps.get_t_end();
 
@@ -130,8 +128,7 @@ inline Observer auto create_observer(const Config& config, const Timesteps& tste
 
   const Observer auto obs3 = StateObserver(obsstep, dataset, maxchunk, ngbxs);
 
-  const Observer auto obssd =
-      create_superdrops_observer(obsstep, dataset, store, maxchunk, maxnsupers, t_end);
+  const Observer auto obssd = create_superdrops_observer(obsstep, dataset, store, maxchunk);
 
   return obssd >> obs3 >> obs2 >> obs1 >> obs0;
 }

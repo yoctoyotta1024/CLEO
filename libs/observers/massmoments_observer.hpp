@@ -350,15 +350,6 @@ struct CollectMassMoments {
   /**
    * @brief Null function to satisfy CollectDataForDataset concept.
    *
-   * @param dataset The dataset to write data to.
-   * @param nsuperdroplets The (upper-bound) number of elements for the 1-D ragged array dimension.
-   */
-  template <typename Dataset>
-  void write_ragged_arrayshapes(const Dataset& dataset, const size_t nsuperdroplets) const {}
-
-  /**
-   * @brief Null function to satisfy CollectDataForDataset concept.
-   *
    * @param sz The size for reallocation of a view.
    */
   void reallocate_views(const size_t sz) const {}

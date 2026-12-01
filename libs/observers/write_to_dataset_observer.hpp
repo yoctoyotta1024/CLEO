@@ -123,17 +123,13 @@ inline Observer auto WriteToDatasetObserver(const unsigned int interval, const D
  * @param dataset Dataset to write data to.
  * @param collect_data Function to collect data from superdroplets.
  * @param ragged_count Function to collect ragged count for superdroplet data arrays(s).
- * @param nsuperdroplets The (upper-bound) number of elements to set for the initial 1-D ragged
- * array shape.
  * @return Constructed observer.
  */
 template <typename Dataset, CollectDataForDataset<Dataset> CollectData,
           CollectRaggedCount<Dataset> RaggedCount>
 inline Observer auto WriteToDatasetObserver(const unsigned int interval, const Dataset& dataset,
-                                            CollectData collect_data, RaggedCount ragged_count,
-                                            const size_t nsuperdroplets) {
-  const auto parallel_write =
-      ParallelWriteSupers(dataset, collect_data, ragged_count, nsuperdroplets);
+                                            CollectData collect_data, RaggedCount ragged_count) {
+  const auto parallel_write = ParallelWriteSupers(dataset, collect_data, ragged_count);
   return ConstTstepObserver(interval, DoWriteToDataset(parallel_write));
 }
 
