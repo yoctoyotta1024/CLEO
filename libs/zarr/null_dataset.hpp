@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 MPI-M, Clara Bayley
+ * Copyright (c) 2026 MPI-M, Clara Bayley
  *
  *
  * ----- CLEO -----
