@@ -62,8 +62,8 @@ struct RaggedCount {
    */
   RaggedCount(const Dataset& dataset, Store& store, const size_t maxchunk)
       : xzarr_ptr(std::make_shared<XarrayZarrArray<Store, uint32_t>>(
-            dataset.template create_raggedcount_array<uint32_t>(
-                cleo_metadata::raggedcount, {maxchunk}, {"time"}, "superdroplets"))) {}
+            dataset.template create_ragged_array<uint32_t>(cleo_metadata::raggedcount, {maxchunk},
+                                                           {"time"}, "superdroplets"))) {}
 
   /**
    * @brief Writes the total number of super-droplets to the ragged count array in the dataset.
@@ -111,9 +111,9 @@ struct RaggedCount {
  */
 template <typename Dataset, typename T, typename FunctorFunc>
 CollectDataForDataset<Dataset> auto CollectSuperdropVariable(const Dataset& dataset,
-                                                              const FunctorFunc ffunc,
-                                                              const VariableMetadata& meta,
-                                                              const size_t maxchunk) {
+                                                             const FunctorFunc ffunc,
+                                                             const VariableMetadata& meta,
+                                                             const size_t maxchunk) {
   const auto chunkshape = std::vector<size_t>{maxchunk};
   const auto dimnames = std::vector<std::string>{"superdroplets"};
   const auto sampledimname = std::string_view("superdroplets");
@@ -207,7 +207,7 @@ struct SdIdFunc {
 template <typename Dataset>
 CollectDataForDataset<Dataset> auto CollectSdId(const Dataset& dataset, const size_t maxchunk) {
   return CollectSuperdropVariable<Dataset, uint32_t, SdIdFunc>(dataset, SdIdFunc{},
-                                                                cleo_metadata::sdId, maxchunk);
+                                                               cleo_metadata::sdId, maxchunk);
 }
 
 /**

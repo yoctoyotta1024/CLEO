@@ -337,26 +337,6 @@ class CollectiveDataset {
   }
 
   /**
-   * @brief Creates a new raggedcount array in the dataset.
-   *
-   * @tparam T The data type of the array.
-   * @param meta The variable's metadata (name, units, scale_factor, long_name, standard_name,
-   * description).
-   * @param chunkshape The shape of the chunks of the array.
-   * @param dimnames The names of each dimension of the array.
-   * @param sampledimname The names of the sample dimension of the array.
-   * @return An instance of XarrayZarrArray representing the newly created raggedcount array.
-   */
-  template <typename T>
-  XarrayZarrArray<Store, T> create_raggedcount_array(const VariableMetadata& meta,
-                                                     const std::vector<size_t>& chunkshape,
-                                                     const std::vector<std::string>& dimnames,
-                                                     const std::string_view sampledimname) const {
-    return XarrayZarrArray<Store, T>(group.store, datasetdims, meta, chunkshape, dimnames,
-                                     sampledimname);
-  }
-
-  /**
    * @brief Calls array's shape function to ensure the shape of the array matches
    * the dimensions of the dataset.
    *
