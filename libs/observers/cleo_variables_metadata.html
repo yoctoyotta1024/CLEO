@@ -401,6 +401,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../zarr/buffer.html">Buffer</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../zarr/chunks.html">Chunks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../zarr/dataset.html">Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../zarr/dataset_attrs.html">Dataset Attributes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../zarr/fsstore.html">FSStore</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../zarr/store_accessor.html">StoreAccessor</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../zarr/variable_metadata.html">Variable Metadata</a></li>
@@ -618,8 +619,8 @@ Each entry is a <a class="reference internal" href="../zarr/variable_metadata.ht
 <span class="w">    </span><span class="mf">1.0</span><span class="p">,</span>
 <span class="w">    </span><span class="s">"0th mass moment of raindrops"</span><span class="p">,</span>
 <span class="w">    </span><span class="s">""</span><span class="p">,</span>
-<span class="w">    </span><span class="s">"0th mass moment of the raindrop (&gt;= 40micron) mass distribution in each gridbox "</span>
-<span class="w">    </span><span class="s">"(i.e. the number of droplets &gt;= 40micron)"</span><span class="p">};</span>
+<span class="w">    </span><span class="s">"0th mass moment of the raindrop (&gt;= RAINDROP_RADIUS) mass distribution in each gridbox "</span>
+<span class="w">    </span><span class="s">"(i.e. the number of droplets &gt;= RAINDROP_RADIUS)"</span><span class="p">};</span>
 
 <span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">VariableMetadata</span><span class="w"> </span><span class="n">massmom1</span><span class="p">{</span>
 <span class="w">    </span><span class="s">"massmom1"</span><span class="p">,</span>
@@ -635,8 +636,8 @@ Each entry is a <a class="reference internal" href="../zarr/variable_metadata.ht
 <span class="w">    </span><span class="n">dlc</span><span class="o">::</span><span class="n">MASS0grams</span><span class="p">,</span>
 <span class="w">    </span><span class="s">"1st mass moment of raindrops"</span><span class="p">,</span>
 <span class="w">    </span><span class="s">""</span><span class="p">,</span>
-<span class="w">    </span><span class="s">"1st mass moment of the raindrop (&gt;= 40micron) mass distribution "</span>
-<span class="w">    </span><span class="s">"in each gridbox (i.e. total droplet mass of droplets &gt;= 40micron)"</span><span class="p">};</span>
+<span class="w">    </span><span class="s">"1st mass moment of the raindrop (&gt;= RAINDROP_RADIUS) mass distribution "</span>
+<span class="w">    </span><span class="s">"in each gridbox (i.e. total droplet mass of droplets &gt;= RAINDROP_RADIUS)"</span><span class="p">};</span>
 
 <span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">VariableMetadata</span><span class="w"> </span><span class="n">massmom2</span><span class="p">{</span>
 <span class="w">    </span><span class="s">"massmom2"</span><span class="p">,</span>
@@ -652,9 +653,9 @@ Each entry is a <a class="reference internal" href="../zarr/variable_metadata.ht
 <span class="w">    </span><span class="n">dlc</span><span class="o">::</span><span class="n">MASS0grams</span><span class="o">*</span><span class="w"> </span><span class="n">dlc</span><span class="o">::</span><span class="n">MASS0grams</span><span class="p">,</span>
 <span class="w">    </span><span class="s">"2nd mass moment of raindrops"</span><span class="p">,</span>
 <span class="w">    </span><span class="s">""</span><span class="p">,</span>
-<span class="w">    </span><span class="s">"2nd mass moment of the raindrop (&gt;= 40micron) mass distribution in each gridbox "</span>
+<span class="w">    </span><span class="s">"2nd mass moment of the raindrop (&gt;= RAINDROP_RADIUS) mass distribution in each gridbox "</span>
 <span class="w">    </span><span class="s">"(proportional to radar reflectivity in Rayleigh regime but "</span>
-<span class="w">    </span><span class="s">"accounting for only droplets &gt;= 40micron)"</span><span class="p">};</span>
+<span class="w">    </span><span class="s">"accounting for only droplets &gt;= RAINDROP_RADIUS)"</span><span class="p">};</span>
 
 <span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">VariableMetadata</span><span class="w"> </span><span class="n">delta_massmom0_microphys</span><span class="p">{</span>
 <span class="w">    </span><span class="s">"delta_massmom0_microphys"</span><span class="p">,</span>
@@ -706,7 +707,7 @@ Each entry is a <a class="reference internal" href="../zarr/variable_metadata.ht
 <span class="w">    </span><span class="mf">1.0</span><span class="p">,</span>
 <span class="w">    </span><span class="s">"change in 0th mass moment of raindrops from microphysics"</span><span class="p">,</span>
 <span class="w">    </span><span class="s">""</span><span class="p">,</span>
-<span class="w">    </span><span class="s">"change in the 0th mass moment of the raindrop (&gt;= 40micron) distribution "</span>
+<span class="w">    </span><span class="s">"change in the 0th mass moment of the raindrop (&gt;= RAINDROP_RADIUS) distribution "</span>
 <span class="w">    </span><span class="s">"due to microphysics"</span><span class="p">};</span>
 <span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">VariableMetadata</span><span class="w"> </span><span class="n">delta_massmom1_raindrops_microphys</span><span class="p">{</span>
 <span class="w">    </span><span class="s">"delta_massmom1_raindrops_microphys"</span><span class="p">,</span>
@@ -714,7 +715,7 @@ Each entry is a <a class="reference internal" href="../zarr/variable_metadata.ht
 <span class="w">    </span><span class="n">dlc</span><span class="o">::</span><span class="n">MASS0grams</span><span class="p">,</span>
 <span class="w">    </span><span class="s">"change in 1st mass moment of raindrops from microphysics"</span><span class="p">,</span>
 <span class="w">    </span><span class="s">""</span><span class="p">,</span>
-<span class="w">    </span><span class="s">"change in the 1st mass moment of the raindrop (&gt;= 40micron) distribution "</span>
+<span class="w">    </span><span class="s">"change in the 1st mass moment of the raindrop (&gt;= RAINDROP_RADIUS) distribution "</span>
 <span class="w">    </span><span class="s">"due to microphysics"</span><span class="p">};</span>
 <span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">VariableMetadata</span><span class="w"> </span><span class="n">delta_massmom2_raindrops_microphys</span><span class="p">{</span>
 <span class="w">    </span><span class="s">"delta_massmom2_raindrops_microphys"</span><span class="p">,</span>
@@ -722,7 +723,7 @@ Each entry is a <a class="reference internal" href="../zarr/variable_metadata.ht
 <span class="w">    </span><span class="n">dlc</span><span class="o">::</span><span class="n">MASS0grams</span><span class="o">*</span><span class="w"> </span><span class="n">dlc</span><span class="o">::</span><span class="n">MASS0grams</span><span class="p">,</span>
 <span class="w">    </span><span class="s">"change in 2nd mass moment of raindrops from microphysics"</span><span class="p">,</span>
 <span class="w">    </span><span class="s">""</span><span class="p">,</span>
-<span class="w">    </span><span class="s">"change in the 2nd mass moment of the raindrop (&gt;= 40micron) distribution "</span>
+<span class="w">    </span><span class="s">"change in the 2nd mass moment of the raindrop (&gt;= RAINDROP_RADIUS) distribution "</span>
 <span class="w">    </span><span class="s">"due to microphysics in each gridbox"</span><span class="p">};</span>
 
 <span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">VariableMetadata</span><span class="w"> </span><span class="n">delta_massmom0_raindrops_motion</span><span class="p">{</span>
@@ -731,7 +732,7 @@ Each entry is a <a class="reference internal" href="../zarr/variable_metadata.ht
 <span class="w">    </span><span class="mf">1.0</span><span class="p">,</span>
 <span class="w">    </span><span class="s">"change in 0th mass moment of raindrops from motion"</span><span class="p">,</span>
 <span class="w">    </span><span class="s">""</span><span class="p">,</span>
-<span class="w">    </span><span class="s">"change in the 0th mass moment of the raindrop (&gt;= 40micron) distribution "</span>
+<span class="w">    </span><span class="s">"change in the 0th mass moment of the raindrop (&gt;= RAINDROP_RADIUS) distribution "</span>
 <span class="w">    </span><span class="s">"due to superdroplet motion"</span><span class="p">};</span>
 <span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">VariableMetadata</span><span class="w"> </span><span class="n">delta_massmom1_raindrops_motion</span><span class="p">{</span>
 <span class="w">    </span><span class="s">"delta_massmom1_raindrops_motion"</span><span class="p">,</span>
@@ -739,7 +740,7 @@ Each entry is a <a class="reference internal" href="../zarr/variable_metadata.ht
 <span class="w">    </span><span class="n">dlc</span><span class="o">::</span><span class="n">MASS0grams</span><span class="p">,</span>
 <span class="w">    </span><span class="s">"change in 1st mass moment of raindrops from motion"</span><span class="p">,</span>
 <span class="w">    </span><span class="s">""</span><span class="p">,</span>
-<span class="w">    </span><span class="s">"change in the 1st mass moment of the raindrop (&gt;= 40micron) distribution "</span>
+<span class="w">    </span><span class="s">"change in the 1st mass moment of the raindrop (&gt;= RAINDROP_RADIUS) distribution "</span>
 <span class="w">    </span><span class="s">"due to superdroplet motion in each gridbox"</span><span class="p">};</span>
 <span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">VariableMetadata</span><span class="w"> </span><span class="n">delta_massmom2_raindrops_motion</span><span class="p">{</span>
 <span class="w">    </span><span class="s">"delta_massmom2_raindrops_motion"</span><span class="p">,</span>
@@ -747,7 +748,7 @@ Each entry is a <a class="reference internal" href="../zarr/variable_metadata.ht
 <span class="w">    </span><span class="n">dlc</span><span class="o">::</span><span class="n">MASS0grams</span><span class="o">*</span><span class="w"> </span><span class="n">dlc</span><span class="o">::</span><span class="n">MASS0grams</span><span class="p">,</span>
 <span class="w">    </span><span class="s">"change in 2nd mass moment of raindrops from motion"</span><span class="p">,</span>
 <span class="w">    </span><span class="s">""</span><span class="p">,</span>
-<span class="w">    </span><span class="s">"change in the 2nd mass moment of the raindrop (&gt;= 40micron) distribution "</span>
+<span class="w">    </span><span class="s">"change in the 2nd mass moment of the raindrop (&gt;= RAINDROP_RADIUS) distribution "</span>
 <span class="w">    </span><span class="s">"due to superdroplet motion in each gridbox"</span><span class="p">};</span>
 
 <span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">VariableMetadata</span><span class="w"> </span><span class="n">massdelta_cond</span><span class="p">{</span>
@@ -844,7 +845,7 @@ Each entry is a <a class="reference internal" href="../zarr/variable_metadata.ht
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 30 November 2026</div>
+              Last updated on 01 December 2026</div>
           </div>
           <div class="right-details">
             

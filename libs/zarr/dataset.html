@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="FSStore" href="fsstore.html"><link rel="prev" title="Chunks" href="chunks.html">
+<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="Dataset Attributes" href="dataset_attrs.html"><link rel="prev" title="Chunks" href="chunks.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>Dataset - Cleo 0.X.Y documentation</title>
@@ -401,6 +401,7 @@
 <li class="toctree-l3"><a class="reference internal" href="buffer.html">Buffer</a></li>
 <li class="toctree-l3"><a class="reference internal" href="chunks.html">Chunks</a></li>
 <li class="toctree-l3 current current-page"><a class="current reference internal" href="#">Dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dataset_attrs.html">Dataset Attributes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fsstore.html">FSStore</a></li>
 <li class="toctree-l3"><a class="reference internal" href="store_accessor.html">StoreAccessor</a></li>
 <li class="toctree-l3"><a class="reference internal" href="variable_metadata.html">Variable Metadata</a></li>
@@ -500,6 +501,9 @@
         <article role="main" id="furo-main-content">
           <section id="dataset">
 <h1>Dataset<a class="headerlink" href="#dataset" title="Link to this heading">¶</a></h1>
+<p>Both <code class="docutils literal notranslate"><span class="pre">SimpleDataset</span></code> and <code class="docutils literal notranslate"><span class="pre">CollectiveDataset</span></code> write the dataset’s global attributes
+(<code class="docutils literal notranslate"><span class="pre">.zattrs</span></code>) when they are constructed. See <a class="reference internal" href="dataset_attrs.html"><span class="doc">Dataset Attributes</span></a> for what is written
+and how configuration values are converted.</p>
 <p>Header file: <code class="docutils literal notranslate"><span class="pre">&lt;libs/zarr/simple_dataset.hpp&gt;</span></code>
 <a class="reference external" href="https://github.com/yoctoyotta1024/CLEO/blob/main/libs/zarr/simple_dataset.hpp">[simple dataset source]</a></p>
 <p><code class="docutils literal notranslate"><span class="pre">SimpleDataset</span></code> is the Zarr dataset implementation used for a run with a single MPI process
@@ -509,7 +513,7 @@ collective/parallel I/O.</p>
 <dt class="sig sig-object cpp" id="_CPPv4I0E13SimpleDataset">
 <span id="_CPPv3I0E13SimpleDataset"></span><span id="_CPPv2I0E13SimpleDataset"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Store</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classSimpleDataset"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SimpleDataset</span></span></span><a class="headerlink" href="#_CPPv4I0E13SimpleDataset" title="Link to this definition">¶</a><br /></dt>
 <dd><p>A class representing a dataset made from a Zarr group (i.e. collection of Zarr arrays) in a storage system. </p>
-<p>This class provides functionality to create a dataset as a group of arrays obeying the Zarr storage specification version 2 (<a class="reference external" href="https://zarr.readthedocs.io/en/stable/spec/v2.html">https://zarr.readthedocs.io/en/stable/spec/v2.html</a>) that is also compatible with Xarray and NetCDF.</p>
+<p>This class provides functionality to create a dataset as a group of arrays obeying the Zarr storage specification version 2 (<a class="reference external" href="https://zarr.readthedocs.io/en/stable/spec/v2.html">https://zarr.readthedocs.io/en/stable/spec/v2.html</a>) that is also compatible with Xarray and NetCDF4.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>Store</strong> – The type of the store object used by the dataset. </p>
@@ -518,13 +522,16 @@ collective/parallel I/O.</p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N13SimpleDataset13SimpleDatasetER5Store">
-<span id="_CPPv3N13SimpleDataset13SimpleDatasetER5Store"></span><span id="_CPPv2N13SimpleDataset13SimpleDatasetER5Store"></span><span id="SimpleDataset::SimpleDataset__StoreR"></span><span class="target" id="classSimpleDataset_1ab87479e33104281e217a48cc5e8e4c61"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SimpleDataset</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0E13SimpleDataset" title="SimpleDataset::Store"><span class="n"><span class="pre">Store</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">store</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N13SimpleDataset13SimpleDatasetER5Store" title="Link to this definition">¶</a><br /></dt>
-<dd><p>Constructs a Dataset with the specified store object. </p>
-<p>This constructor initializes a Dataset with the provided store object by initialising a <a class="reference internal" href="zarr_group.html#structZarrGroup"><span class="std std-ref">ZarrGroup</span></a> and writing some additional metatdata for Xarray and NetCDF.</p>
+<dt class="sig sig-object cpp" id="_CPPv4N13SimpleDataset13SimpleDatasetEKNSt10filesystem4pathER5Store">
+<span id="_CPPv3N13SimpleDataset13SimpleDatasetEKNSt10filesystem4pathER5Store"></span><span id="_CPPv2N13SimpleDataset13SimpleDatasetEKNSt10filesystem4pathER5Store"></span><span id="SimpleDataset::SimpleDataset__std::filesystem::pathC.StoreR"></span><span class="target" id="classSimpleDataset_1a658cbd6b4129dd995c659a4d39bb0d1a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SimpleDataset</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">filesystem</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">path</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">config_filename</span></span>, <a class="reference internal" href="#_CPPv4I0E13SimpleDataset" title="SimpleDataset::Store"><span class="n"><span class="pre">Store</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">store</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N13SimpleDataset13SimpleDatasetEKNSt10filesystem4pathER5Store" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Constructs a Dataset with the specified store object, recording the setup in its attributes. </p>
+<p>This constructor initializes a Dataset with the provided store object by initialising a <a class="reference internal" href="zarr_group.html#structZarrGroup"><span class="std std-ref">ZarrGroup</span></a> and writing the dataset’s attributes (see <code class="docutils literal notranslate"><span class="pre">dataset_attributes_json(...)</span></code>), i.e. some metadata for Xarray and NetCDF, as well as information about the run setup, e.g. the time the dataset was created, the contents of the configuration file, and Cleo’s constants (cleoconstants.hpp).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>store</strong> – The store object associated with the Dataset. </p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>config_filename</strong> – The name of the YAML configuration file. </p></li>
+<li><p><strong>store</strong> – The store object associated with the Dataset. </p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -796,7 +803,7 @@ gridboxes/super-droplets it owns, coordinated as a single collective write.</p>
 <dt class="sig sig-object cpp" id="_CPPv4I00E17CollectiveDataset">
 <span id="_CPPv3I00E17CollectiveDataset"></span><span id="_CPPv2I00E17CollectiveDataset"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Store</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Decomposition</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classCollectiveDataset"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CollectiveDataset</span></span></span><a class="headerlink" href="#_CPPv4I00E17CollectiveDataset" title="Link to this definition">¶</a><br /></dt>
 <dd><p>A class representing a dataset made from a Zarr group (i.e. collection of Zarr arrays) in a storage system. </p>
-<p>This class provides functionality to create a dataset as a group of arrays obeying the Zarr storage specification version 2 (<a class="reference external" href="https://zarr.readthedocs.io/en/stable/spec/v2.html">https://zarr.readthedocs.io/en/stable/spec/v2.html</a>) that is also compatible with Xarray and NetCDF.</p>
+<p>This class provides functionality to create a dataset as a group of arrays obeying the Zarr storage specification version 2 (<a class="reference external" href="https://zarr.readthedocs.io/en/stable/spec/v2.html">https://zarr.readthedocs.io/en/stable/spec/v2.html</a>) that is also compatible with Xarray and NetCDF4.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>Store</strong> – The type of the store object used by the dataset. </p>
@@ -805,13 +812,16 @@ gridboxes/super-droplets it owns, coordinated as a single collective write.</p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N17CollectiveDataset17CollectiveDatasetER5Store">
-<span id="_CPPv3N17CollectiveDataset17CollectiveDatasetER5Store"></span><span id="_CPPv2N17CollectiveDataset17CollectiveDatasetER5Store"></span><span id="CollectiveDataset::CollectiveDataset__StoreR"></span><span class="target" id="classCollectiveDataset_1a81628fdc947804c8fb6b7aa9cd000f3a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CollectiveDataset</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I00E17CollectiveDataset" title="CollectiveDataset::Store"><span class="n"><span class="pre">Store</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">store</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17CollectiveDataset17CollectiveDatasetER5Store" title="Link to this definition">¶</a><br /></dt>
-<dd><p>Constructs a Dataset with the specified store object. </p>
-<p>This constructor initializes a Dataset with the provided store object by initialising a <a class="reference internal" href="zarr_group.html#structZarrGroup"><span class="std std-ref">ZarrGroup</span></a> and writing some additional metatdata for Xarray and NetCDF.</p>
+<dt class="sig sig-object cpp" id="_CPPv4N17CollectiveDataset17CollectiveDatasetEKNSt10filesystem4pathER5Store">
+<span id="_CPPv3N17CollectiveDataset17CollectiveDatasetEKNSt10filesystem4pathER5Store"></span><span id="_CPPv2N17CollectiveDataset17CollectiveDatasetEKNSt10filesystem4pathER5Store"></span><span id="CollectiveDataset::CollectiveDataset__std::filesystem::pathC.StoreR"></span><span class="target" id="classCollectiveDataset_1a95b7e1378228b2bc7088ee09472c9e77"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CollectiveDataset</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">filesystem</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">path</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">config_filename</span></span>, <a class="reference internal" href="#_CPPv4I00E17CollectiveDataset" title="CollectiveDataset::Store"><span class="n"><span class="pre">Store</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">store</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17CollectiveDataset17CollectiveDatasetEKNSt10filesystem4pathER5Store" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Constructs a Dataset with the specified store object, recording the setup in its attributes. </p>
+<p>This constructor initializes a Dataset with the provided store object by initialising a <a class="reference internal" href="zarr_group.html#structZarrGroup"><span class="std std-ref">ZarrGroup</span></a> and writing the dataset’s attributes (see <code class="docutils literal notranslate"><span class="pre">dataset_attributes_json(...)</span></code>), i.e. some metadata for Xarray and NetCDF, as well as information about the run setup, e.g. the time the dataset was created, the contents of the configuration file, and Cleo’s constants (cleoconstants.hpp).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>store</strong> – The store object associated with the Dataset. </p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>config_filename</strong> – The name of the YAML configuration file. </p></li>
+<li><p><strong>store</strong> – The store object associated with the Dataset. </p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -1192,12 +1202,12 @@ gridboxes/super-droplets it owns, coordinated as a single collective write.</p>
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="fsstore.html">
+          <a class="next-page" href="dataset_attrs.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">FSStore</div>
+                <div class="title">Dataset Attributes</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -1222,7 +1232,7 @@ gridboxes/super-droplets it owns, coordinated as a single collective write.</p>
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 30 November 2026</div>
+              Last updated on 01 December 2026</div>
           </div>
           <div class="right-details">
             
@@ -1245,7 +1255,7 @@ gridboxes/super-droplets it owns, coordinated as a single collective write.</p>
             <ul>
 <li><a class="reference internal" href="#">Dataset</a><ul>
 <li><a class="reference internal" href="#_CPPv4I0E13SimpleDataset"><code class="docutils literal notranslate"><span class="pre">SimpleDataset</span></code></a><ul>
-<li><a class="reference internal" href="#_CPPv4N13SimpleDataset13SimpleDatasetER5Store"><code class="docutils literal notranslate"><span class="pre">SimpleDataset()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N13SimpleDataset13SimpleDatasetEKNSt10filesystem4pathER5Store"><code class="docutils literal notranslate"><span class="pre">SimpleDataset()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK13SimpleDataset13get_dimensionERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">get_dimension()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N13SimpleDataset13set_dimensionERKNSt4pairINSt6stringE6size_tEE"><code class="docutils literal notranslate"><span class="pre">set_dimension()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4I0ENK13SimpleDataset12create_arrayE15XarrayZarrArrayI5Store1TERK16VariableMetadataRKNSt6vectorI6size_tEERKNSt6vectorINSt6stringEEE"><code class="docutils literal notranslate"><span class="pre">create_array()</span></code></a></li>
@@ -1265,7 +1275,7 @@ gridboxes/super-droplets it owns, coordinated as a single collective write.</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#_CPPv4I00E17CollectiveDataset"><code class="docutils literal notranslate"><span class="pre">CollectiveDataset</span></code></a><ul>
-<li><a class="reference internal" href="#_CPPv4N17CollectiveDataset17CollectiveDatasetER5Store"><code class="docutils literal notranslate"><span class="pre">CollectiveDataset()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17CollectiveDataset17CollectiveDatasetEKNSt10filesystem4pathER5Store"><code class="docutils literal notranslate"><span class="pre">CollectiveDataset()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK17CollectiveDataset13get_dimensionERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">get_dimension()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N17CollectiveDataset13set_dimensionERKNSt4pairINSt6stringE6size_tEE"><code class="docutils literal notranslate"><span class="pre">set_dimension()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N17CollectiveDataset17set_decompositionE13Decomposition"><code class="docutils literal notranslate"><span class="pre">set_decomposition()</span></code></a></li>

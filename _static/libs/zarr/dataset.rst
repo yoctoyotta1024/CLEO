@@ -1,6 +1,10 @@
 Dataset
 =======
 
+Both ``SimpleDataset`` and ``CollectiveDataset`` write the dataset's global attributes
+(``.zattrs``) when they are constructed. See :doc:`dataset_attrs` for what is written
+and how configuration values are converted.
+
 Header file: ``<libs/zarr/simple_dataset.hpp>``
 `[simple dataset source] <https://github.com/yoctoyotta1024/CLEO/blob/main/libs/zarr/simple_dataset.hpp>`_
 
