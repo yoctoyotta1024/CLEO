@@ -641,13 +641,13 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">mpv_format</span> <span class="o">=</span> <span class="s2">"IIIccd"</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mpv_format</span> <span class="o">=</span> <span class="s2">"QIIccd"</span>  <span class="c1"># 64-bit start position allows files &gt; 4 GB</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">mpv_bytesize</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">format_size</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mpv_format</span><span class="p">)</span>
 
 <div class="viewcode-block" id="MetadataPerVariable.varmetadata">
 <a class="viewcode-back" href="../../cleopy/writebinary.html#cleopy.writebinary.MetadataPerVariable.varmetadata">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">varmetadata</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">datap0</span><span class="p">,</span> <span class="n">ndata</span><span class="p">,</span> <span class="n">datatype</span><span class="p">,</span> <span class="n">unit</span><span class="p">,</span> <span class="n">scale_factor</span><span class="p">):</span>
-        <span class="n">bytespos0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">uintc</span><span class="p">(</span><span class="n">datap0</span><span class="p">)</span>  <span class="c1"># position of first datapoint of var</span>
+        <span class="n">bytespos0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">(</span><span class="n">datap0</span><span class="p">)</span>  <span class="c1"># position of first datapoint of var</span>
         <span class="n">varsz</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dtype2bytesize</span><span class="p">(</span><span class="n">datatype</span><span class="p">)</span>  <span class="c1"># size in bytes of 1 datapoint of var</span>
         <span class="n">nvar</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">uintc</span><span class="p">(</span><span class="n">ndata</span><span class="p">)</span>  <span class="c1"># number of datapoints of var</span>
         <span class="n">vartype</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">d2binaryf</span><span class="p">[</span><span class="n">datatype</span><span class="p">]</span>  <span class="c1"># binary char symbolising datatype of var</span>
@@ -656,7 +656,7 @@
 
         <span class="n">metapervar</span> <span class="o">=</span> <span class="p">[</span><span class="n">bytespos0</span><span class="p">,</span> <span class="n">varsz</span><span class="p">,</span> <span class="n">nvar</span><span class="p">,</span> <span class="n">vartype</span><span class="p">,</span> <span class="n">varunts</span><span class="p">,</span> <span class="n">varsf</span><span class="p">]</span>
 
-        <span class="n">varbytes</span> <span class="o">=</span> <span class="n">varsz</span> <span class="o">*</span> <span class="n">nvar</span>
+        <span class="n">varbytes</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">varsz</span><span class="p">)</span> <span class="o">*</span> <span class="nb">int</span><span class="p">(</span><span class="n">nvar</span><span class="p">)</span>  <span class="c1"># python int, cannot overflow</span>
 
         <span class="k">return</span> <span class="n">metapervar</span><span class="p">,</span> <span class="n">varbytes</span></div>
 </div>
@@ -681,8 +681,8 @@
             <span class="o">+</span> <span class="s2">" 2. no. bytes of (this) global metadata string, 3. no. bytes"</span>
             <span class="o">+</span> <span class="s2">" per variable specific metadata, 4. no. of variables in data]."</span>
             <span class="o">+</span> <span class="s2">" After this global metadata string comes variable specific"</span>
-            <span class="o">+</span> <span class="s2">" metadata. For each variable, this is 3 unsigned ints, 2 chars"</span>
-            <span class="o">+</span> <span class="s2">" and then a double; it states: [1. position of first databyte,"</span>
+            <span class="o">+</span> <span class="s2">" metadata. For each variable, this is 1 unsigned 64-bit int, 2 unsigned"</span>
+            <span class="o">+</span> <span class="s2">" ints, 2 chars and then a double; it states: [1. position of first databyte,"</span>
             <span class="o">+</span> <span class="s2">" 2. size (in bytes) of one datapoint, 3. no. of datapoints,"</span>
             <span class="o">+</span> <span class="s2">" 4. char to indicate python struct type, 5. char to indicate"</span>
             <span class="o">+</span> <span class="s2">" the units once multiplied by, 6. the scale factor]. "</span>
@@ -694,7 +694,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">get_metadata</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">gblmeta</span><span class="p">,</span> <span class="n">gblmeta_format</span><span class="p">,</span> <span class="n">gblmeta_bytes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">metastr_to_chars</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">gblmetastr</span><span class="p">)</span>
 
-        <span class="n">datap0</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">datap0</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">format_size</span><span class="p">(</span><span class="s2">"IIII"</span><span class="p">)</span> <span class="o">+</span> <span class="n">gblmeta_bytes</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">mpv_bytesize</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">nvars</span>
         <span class="p">)</span>
         <span class="n">metapvars</span><span class="p">,</span> <span class="n">metapvars_format</span><span class="p">,</span> <span class="n">metapv_bytes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">variables_metadata</span><span class="p">(</span><span class="n">datap0</span><span class="p">)</span>
