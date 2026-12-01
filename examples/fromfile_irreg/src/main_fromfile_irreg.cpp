@@ -118,7 +118,7 @@ inline Observer auto create_observer(const Config& config, const Timesteps& tste
   const auto obsstep = tsteps.get_obsstep();
   const auto maxchunk = config.get_maxchunk();
   const auto maxnsupers = config.get_maxnsupers();
-  const auto ngbxs = gbxmaps.get_local_ngridboxes();
+  const auto ngbxs = gbxmaps.get_total_global_ngridboxes();
   const auto t_end = tsteps.get_t_end();
 
   const Observer auto obs0 = StreamOutObserver(obsstep, &step2realtime);
@@ -128,8 +128,7 @@ inline Observer auto create_observer(const Config& config, const Timesteps& tste
 
   const Observer auto obs2 = GbxindexObserver(dataset, store, maxchunk, ngbxs);
 
-  const Observer auto obs3 =
-      StateObserver(obsstep, dataset, maxchunk, gbxmaps.get_total_global_ngridboxes());
+  const Observer auto obs3 = StateObserver(obsstep, dataset, maxchunk, ngbxs);
 
   const Observer auto obssd =
       create_superdrops_observer(obsstep, dataset, store, maxchunk, maxnsupers, t_end);
