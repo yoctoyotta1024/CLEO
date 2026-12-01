@@ -53,6 +53,7 @@ pyobserver::obs create_observer(const Config& config, const Timesteps& tsteps,
   const auto obsstep = tsteps.get_obsstep();
   const auto maxchunk = config.get_maxchunk();
   const auto ngbxs = config.get_ngbxs();
+  const auto t_end = tsteps.get_t_end();
 
   if (!enable_observers.gbxindex) {
     throw std::invalid_argument("gbxindex observer cannot be turned off");
@@ -64,7 +65,7 @@ pyobserver::obs create_observer(const Config& config, const Timesteps& tsteps,
     time_interval = obsstep;
   }
   const Observer auto obs1 =
-      TimeObserver(time_interval, dataset, store, maxchunk, &step2dimlesstime);
+      TimeObserver(time_interval, dataset, store, maxchunk, &step2dimlesstime, t_end);
 
   auto totnsupers_interval = LIMITVALUES::uintmax;
   if (enable_observers.totnsupers) {
