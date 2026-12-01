@@ -154,8 +154,23 @@ In short, all your commits must be structured as follows:
 
 Unit Tests
 ----------
+We use `GoogleTest <https://google.github.io/googletest/>`_ for Cleo's C++ unit tests. The tests
+are in ``tests/cpp/`` and are only built if you configure Cleo with ``-DCLEO_BUILD_TESTS=ON``
+(GoogleTest is then downloaded automatically by CMake). All tests are compiled into one
+executable, ``cleo_unit_tests``, whose ``main.cpp`` initialises and finalises Kokkos once
+for all the tests.
 
-More on this comming soon! (Last updated: Nov. 2026.)
+To build and run the tests, add ``-DCLEO_BUILD_TESTS=ON`` to your usual CMake configuration, e.g.
+
+.. code-block:: console
+
+  $ cmake -S ./ -B ./build [your usual flags] -DCLEO_BUILD_TESTS=ON
+  $ cmake --build ./build --target cleo_unit_tests
+  $ ctest --test-dir ./build --output-on-failure
+
+To add a new test, write a ``TEST(...)`` in a new ``test_xxx.cpp`` file in ``tests/cpp/`` and add
+the file to ``cleo_unit_tests`` in ``tests/cpp/CMakeLists.txt``. Python tests are in ``tests/``
+and are run with ``pytest``, e.g. ``uv run pytest tests/``.
 
 
 .. _contrib_our_docs:
