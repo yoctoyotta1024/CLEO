@@ -43,8 +43,8 @@
 #include "initialise/initgbxsnull.hpp"
 #include "initialise/initialconditions.hpp"
 #include "initialise/timesteps.hpp"
-// #include "observers/collect_data_for_simple_dataset.hpp"
-#include "observers/collect_data_for_null_dataset.hpp"
+// #include "observers/collect_data_for_null_dataset.hpp"
+#include "observers/collect_data_for_simple_dataset.hpp"
 #include "observers/gbxindex_observer.hpp"
 #include "observers/mass_mixing_ratio_observers.hpp"
 #include "observers/massmoments_observer.hpp"
@@ -256,10 +256,12 @@ inline Observer auto create_observer(const Config& config, const Timesteps& tste
   const auto obsstep = tsteps.get_obsstep();
   const auto maxchunk = config.get_maxchunk();
   const auto ngbxs = config.get_ngbxs();
+  const auto t_end = tsteps.get_t_end();
 
   const Observer auto obs0 = StreamOutObserver(obsstep, &step2realtime);
 
-  const Observer auto obs1 = TimeObserver(obsstep, dataset, store, maxchunk, &step2dimlesstime);
+  const Observer auto obs1 =
+      TimeObserver(obsstep, dataset, store, maxchunk, &step2dimlesstime, t_end);
 
   const Observer auto obs2 = GbxindexObserver(dataset, store, maxchunk, ngbxs);
 

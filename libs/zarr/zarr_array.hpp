@@ -39,16 +39,40 @@
  * array 'dim1size', function returns the largest possible chunk shape that has the length of its
  * inner dimension = dim1size.
  *
- * dim1size must also be <= maxchunk and to ensure good chunking, dim1size should itself be
- * completely divisible by the final length of the inner dimension of the 2-D array.
+ * dim1size must be <= maxchunk, otherwise an error is thrown. To ensure good chunking, dim1size
+ * should itself be completely divisible by the final length of the inner dimension of the 2-D
+ * array.
  *
  * @param maxchunk The maximum chunk size (maximum number of elements in chunk).
  * @param dim1size The length of (number of elements along) the inner dimension of one chunk.
  * @return std::vector<size_t> The largest possible 2-D chunk shape.
  */
 inline std::vector<size_t> good2Dchunkshape(const size_t maxchunk, const size_t dim1size) {
+  if (dim1size > maxchunk) {
+    throw std::runtime_error("cannot chunk array: inner dimension size exceeds maximum chunk size");
+  }
   const auto shape0 = size_t{maxchunk / dim1size};  // same as floor for +ve integers
   return {shape0, dim1size};
+}
+
+/**
+ * @brief Given maximum chunk size 'maxchunk' and the size of the dimension 'dimsize', function
+ * returns a 1-D chunk shape that is <= maxchunk by splitting the dimension as evenly as possible
+ * across the smallest number of chunks that respects maxchunk.
+ *
+ * The smallest number of chunks is nchunks = ceil(dimsize / maxchunk), and the chunk size
+ * returned is ceil(dimsize / nchunks). This is never larger than maxchunk, and the dimension
+ * is covered by exactly nchunks chunks, of which only the last may be smaller (by fewer than
+ * nchunks elements).
+ *
+ * @param maxchunk The maximum chunk size (maximum number of elements in chunk).
+ * @param dimsize The length of (number of elements along) the dimension of the array.
+ * @return std::vector<size_t> The 1-D chunk shape.
+ */
+inline std::vector<size_t> good1Dchunkshape(const size_t maxchunk, const size_t dimsize) {
+  const auto nchunks = size_t{(dimsize - 1) / maxchunk + 1};  // ceil(dimsize / maxchunk)
+  const auto shape0 = size_t{(dimsize - 1) / nchunks + 1};    // ceil(dimsize / nchunks)
+  return {shape0};
 }
 
 /**

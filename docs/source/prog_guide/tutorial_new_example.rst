@@ -547,6 +547,52 @@ available through ``PyPI``, but it can easily be installed locally (see
 :doc:`../usage/examples/examples`). Exploring how the ``_plotting.py`` scripts handle and plot
 Cleo's output may help you work with your dataset yourself.
 
+.. _if_your_run_crashed:
+
+If Your Run Crashed
+~~~~~~~~~~~~~~~~~~~~~
+
+If your run crashes partway through timestepping, the Zarr dataset it was writing to is still
+fully readable, e.g. with ``xarray`` — although it will only contain valid data up to
+when the buffer for each of your output variables was last written to disk, not necessarily
+up until the moment the run crashed. That means that a dataset from a crashed run may be partially
+incomplete, for example missing some gridbox-indexes and later output timesteps, because any
+variables which were not yet written to disk (e.g. left in a buffer or not yet reached in the
+timestepping routine) will be filled with a placeholder "fill value" instead. The fill values
+are ``NaN`` for floating-point variables, and the data type's maximum value for unsigned-integer
+variables.
+
+That means a dataset from a crashed run needs a little trimming before you treat it like a normal,
+complete one, for example you can do:
+
+.. code-block:: python
+
+    import awkward as ak
+    import xarray as xr
+
+    ds = xr.open_zarr("/path/to/your/crashed/dataset.zarr")
+
+    # cut out invalid times: any step the run never reached or wrote to disk is still NaN
+    ds = ds.isel(time=ds.time.notnull())
+
+    # cut out invalid superdroplets: raggedcount's sum tells you how many entries along the
+    # "superdroplets" dimension are actually real data
+    ds = ds.isel(superdroplets=slice(0, int(ds.raggedcount.sum())))
+
+    # (optional:) raggedcount is stored as uint32, but xarray's default decoding
+    # promotes it to float64, cast it back to uint32. Or, to avoid this entirely, open your dataset
+    # with ``xr.open_zarr(path, use_zarr_fill_value_as_mask=False)`` instead, which keeps every variable's native
+    # dtype and shows un-written entries as their raw value rather than ``NaN``.
+    ds["raggedcount"] = ds["raggedcount"].astype("uint32")
+
+    print(ds) # you can now treat this dataset like a somewhat normal one
+
+.. note::
+    If your ``maxchunk`` setting (see your YAML configuration file) is very large, you may
+    find that no data was written to disk before the run crashed. In that case, you can try
+    reducing the maxchunk and re-running the simulation. A smaller maxchunk will
+    slow down your simulation (more frequent writes to disk), but it will also reduce
+    the amount of data lost if the run crashes.
 
 Some Common Errors
 --------------------
@@ -596,6 +642,10 @@ Some Common Errors
      - Missing or empty output variables usually mean the corresponding observer wasn't included
        in your ``create_observer`` combination (:doc:`microphysics_and_observers`) — check the
        ``>>``-chain includes it.
+   * - Output
+     - A crashed run's dataset opens but shows ``NaN`` (or implausibly large integers)
+       for times or superdroplets — this is expected; see :ref:`if_your_run_crashed` above
+       for how to trim the dataset down to its real data.
 
 ----
 

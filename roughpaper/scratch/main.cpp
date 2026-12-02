@@ -110,8 +110,10 @@ inline Observer auto create_observer2(const Config& config, const Timesteps& tst
   const auto obsstep = tsteps.get_obsstep();
   const auto maxchunk = config.get_maxchunk();
   const auto ngbxs = config.get_ngbxs();
+  const auto t_end = tsteps.get_t_end();
 
-  const Observer auto obs0 = TimeObserver(obsstep, dataset, store, maxchunk, &step2dimlesstime);
+  const Observer auto obs0 =
+      TimeObserver(obsstep, dataset, store, maxchunk, &step2dimlesstime, t_end);
   const Observer auto obs1 = GbxindexObserver(dataset, store, maxchunk, ngbxs);
   const Observer auto obs2 = MassMomentsObserver(obsstep, dataset, store, maxchunk, ngbxs);
   const Observer auto obs3 = MassMomentsRaindropsObserver(obsstep, dataset, store, maxchunk, ngbxs);

@@ -146,25 +146,26 @@ inline Observer auto create_observer(const Config& config, const Timesteps& tste
                                      Dataset& dataset, Store& store, const CartesianMaps& gbxmaps) {
   const auto obsstep = tsteps.get_obsstep();
   const auto maxchunk = config.get_maxchunk();
-  const auto ngbxs = gbxmaps.get_local_ngridboxes();
+  const auto global_ngbxs = gbxmaps.get_total_global_ngridboxes();
+  const auto local_ngbxs = gbxmaps.get_local_ngridboxes();
+  const auto t_end = tsteps.get_t_end();
 
   const Observer auto obs0 = StreamOutObserver(obsstep, &step2realtime);
 
-  const Observer auto obs1 = TimeObserver(obsstep, dataset, store, maxchunk, &step2dimlesstime);
+  const Observer auto obs1 =
+      TimeObserver(obsstep, dataset, store, maxchunk, &step2dimlesstime, t_end);
 
-  const Observer auto obs2 = GbxindexObserver(dataset, store, maxchunk, ngbxs);
+  const Observer auto obs2 = GbxindexObserver(dataset, store, maxchunk, global_ngbxs, local_ngbxs);
 
-  const Observer auto obs3 =
-      StateObserver(obsstep, dataset, maxchunk, gbxmaps.get_total_global_ngridboxes());
+  const Observer auto obs3 = StateObserver(obsstep, dataset, maxchunk, global_ngbxs);
 
-  const Observer auto obs4 =
-      MassMomentsObserver(obsstep, dataset, store, maxchunk, gbxmaps.get_total_global_ngridboxes());
+  const Observer auto obs4 = MassMomentsObserver(obsstep, dataset, store, maxchunk, global_ngbxs);
 
-  const Observer auto obs5 = MassMomentsRaindropsObserver(obsstep, dataset, store, maxchunk,
-                                                          gbxmaps.get_total_global_ngridboxes());
+  const Observer auto obs5 =
+      MassMomentsRaindropsObserver(obsstep, dataset, store, maxchunk, global_ngbxs);
 
   // const Observer auto obs6 = MonitorPrecipitationObserver(obsstep, dataset, store, maxchunk,
-  //                                                         gbxmaps.get_total_global_ngridboxes());
+  //                                                         global_ngbxs);
 
   const Observer auto obs7 = TotNsupersObserver(obsstep, dataset, store, maxchunk);
 

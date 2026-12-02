@@ -130,10 +130,12 @@ inline Observer auto create_observer(const Config& config, const Timesteps& tste
   const auto obsstep = tsteps.get_obsstep();
   const auto maxchunk = config.get_maxchunk();
   const auto ngbxs = config.get_ngbxs();
+  const auto t_end = tsteps.get_t_end();
 
   const Observer auto obs0 = StreamOutObserver(obsstep * 10, &step2realtime);
 
-  const Observer auto obs1 = TimeObserver(obsstep, dataset, store, maxchunk, &step2dimlesstime);
+  const Observer auto obs1 =
+      TimeObserver(obsstep, dataset, store, maxchunk, &step2dimlesstime, t_end);
 
   const Observer auto obs2 = GbxindexObserver(dataset, store, maxchunk, ngbxs);
 

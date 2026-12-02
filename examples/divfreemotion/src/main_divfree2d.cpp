@@ -113,10 +113,12 @@ inline Observer auto create_observer(const Config& config, const Timesteps& tste
                                      Dataset& dataset, Store& store) {
   const auto obsstep = tsteps.get_obsstep();
   const auto maxchunk = config.get_maxchunk();
+  const auto t_end = tsteps.get_t_end();
 
   const Observer auto obs0 = StreamOutObserver(obsstep, &step2realtime);
 
-  const Observer auto obs1 = TimeObserver(obsstep, dataset, store, maxchunk, &step2dimlesstime);
+  const Observer auto obs1 =
+      TimeObserver(obsstep, dataset, store, maxchunk, &step2dimlesstime, t_end);
 
   const Observer auto obssd = create_superdrops_observer(obsstep, dataset, store, maxchunk);
 

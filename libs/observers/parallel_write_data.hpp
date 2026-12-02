@@ -221,8 +221,7 @@ class ParallelWriteSupers {
       : dataset(dataset), collect_data(collect_data), ragged_count(ragged_count) {}
 
   /**
-   * @brief Destructor for the ParallelWriteSupers class.
-   *
+   * @brief Destructor writes the final shapes of the ragged arrays and the ragged count array.
    */
   ~ParallelWriteSupers() {
     collect_data.write_ragged_arrayshapes(dataset);

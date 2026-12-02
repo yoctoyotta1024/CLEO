@@ -59,10 +59,12 @@ struct RaggedCount {
    * @param dataset The dataset to collect data from.
    * @param store The store the dataset writes to.
    * @param maxchunk The maximum chunk size (number of elements).
+   * @param ntimes The number of observations times in the simulation.
    */
-  RaggedCount(const Dataset& dataset, Store& store, const size_t maxchunk)
+  RaggedCount(const Dataset& dataset, Store& store, const size_t maxchunk, const size_t ntimes)
       : xzarr_ptr(std::make_shared<XarrayZarrArray<Store, uint32_t>>(
-            dataset.template create_ragged_array<uint32_t>(cleo_metadata::raggedcount, {maxchunk},
+            dataset.template create_ragged_array<uint32_t>(cleo_metadata::raggedcount,
+                                                           good1Dchunkshape(maxchunk, ntimes),
                                                            {"time"}, "superdroplets"))) {}
 
   /**
@@ -475,18 +477,20 @@ CollectDataForDataset<Dataset> auto CollectCoord2(const Dataset& dataset, const 
  * @tparam Dataset Type of dataset.
  * @tparam Store Type of store for dataset.
  * @param interval Observation timestep.
- * @param dataset Dataset to write time data to.
+ * @param dataset Dataset to write superdroplet data to.
  * @param store The store the dataset writes to.
  * @param maxchunk Maximum number of elements in a chunk (1-D vector size).
  * @param collect_data Object satisfying CollectDataForDataset for given Store to write superdroplet
  * data, such as their attributes, to ragged arrays.
- * @return Observer An observer instance for writing thermodynamic variables from each gridbox.
+ * @return Observer An observer instance for writing variables from each superdroplet in a gridbox.
  */
 template <typename Dataset, typename Store>
 inline Observer auto SuperdropsObserver(const unsigned int interval, const Dataset& dataset,
                                         Store& store, const size_t maxchunk,
                                         CollectDataForDataset<Dataset> auto collect_data) {
-  const CollectRaggedCount<Dataset> auto ragged_count = RaggedCount(dataset, store, maxchunk);
+  const auto ntimes = dataset.get_dimension("time");
+  const CollectRaggedCount<Dataset> auto ragged_count =
+      RaggedCount(dataset, store, maxchunk, ntimes);
   return WriteToDatasetObserver(interval, dataset, collect_data, ragged_count);
 }
 

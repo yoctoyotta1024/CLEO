@@ -20,6 +20,7 @@
 #define LIBS_ZARR_ZARR_METADATA_HPP_
 
 #include <cstdint>
+#include <limits>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -45,10 +46,12 @@ std::string vec_to_string(const std::vector<size_t>& vals);
  *
  * @param chunkshape The shape of individual data chunks along each dimension.
  * @param dtype The data type stored in the arrays (e.g., "<f8").
+ * @param fill_value The value to fill in for data from a missing chunk's elements (e.g. "NaN" for
+ * floating-point dtypes, or the dtype's max value), written as a JSON token.
  * @return A string view containing the partial metadata for the Zarr array.
  */
 std::string make_part_zarrmetadata(const std::vector<size_t>& chunkshape,
-                                   const std::string_view dtype);
+                                   const std::string_view dtype, const std::string_view fill_value);
 
 /**
  * @brief Class for generating metadata required for a Zarr array.
@@ -71,9 +74,12 @@ class ZarrMetadata {
    *
    * @param chunkshape The shape of the chunks used to store array data.
    * @param dtype The data type of the array's elements in Zarr format (e.g., "<f8" for double).
+   * @param fill_value The value to fill in for data from a missing chunk's elements (e.g. "NaN" for
+   * floating-point dtypes, or the dtype's max value), written as a JSON token.
    */
-  ZarrMetadata(const std::vector<size_t>& chunkshape, const std::string_view dtype)
-      : part_zarrmetadata(make_part_zarrmetadata(chunkshape, dtype)) {}
+  ZarrMetadata(const std::vector<size_t>& chunkshape, const std::string_view dtype,
+               const std::string_view fill_value)
+      : part_zarrmetadata(make_part_zarrmetadata(chunkshape, dtype, fill_value)) {}
 
   /**
    * @brief Generates metadata for the Zarr array.
@@ -99,7 +105,8 @@ class ZarrMetadata<uint64_t> : public ZarrMetadata<void> {
 
  public:
   explicit ZarrMetadata(const std::vector<size_t>& chunkshape)
-      : ZarrMetadata<void>(chunkshape, dtype) {}
+      : ZarrMetadata<void>(chunkshape, dtype,
+                           std::to_string(std::numeric_limits<uint64_t>::max())) {}
 };
 
 template <>
@@ -108,7 +115,8 @@ class ZarrMetadata<uint32_t> : public ZarrMetadata<void> {
 
  public:
   explicit ZarrMetadata(const std::vector<size_t>& chunkshape)
-      : ZarrMetadata<void>(chunkshape, dtype) {}
+      : ZarrMetadata<void>(chunkshape, dtype,
+                           std::to_string(std::numeric_limits<uint32_t>::max())) {}
 };
 
 template <>
@@ -117,7 +125,7 @@ class ZarrMetadata<double> : public ZarrMetadata<void> {
 
  public:
   explicit ZarrMetadata(const std::vector<size_t>& chunkshape)
-      : ZarrMetadata<void>(chunkshape, dtype) {}
+      : ZarrMetadata<void>(chunkshape, dtype, "\"NaN\"") {}
 };
 
 template <>
@@ -126,7 +134,7 @@ class ZarrMetadata<float> : public ZarrMetadata<void> {
 
  public:
   explicit ZarrMetadata(const std::vector<size_t>& chunkshape)
-      : ZarrMetadata<void>(chunkshape, dtype) {}
+      : ZarrMetadata<void>(chunkshape, dtype, "\"NaN\"") {}
 };
 
 #endif  // LIBS_ZARR_ZARR_METADATA_HPP_

@@ -97,8 +97,8 @@ class XarrayZarrArray {
   ZarrArray<Store, T> zarr;          /**< zarr array in store */
   std::vector<std::string> dimnames; /**< ordered list of names of each dimenion of array */
   std::vector<size_t> arrayshape;    /**< current size of the array along each of its dimensions */
-  size_t last_totnchunks;            /**< Number of chunks of array since arrayshape last written */
-  MPI_Comm comm; /**< (YAC compatible) communicator for MPI domain decomposition */
+  size_t last_totnchunks;            /**< Number of chunks in store when arrayshape last written */
+  MPI_Comm comm;                     /**< (YAC compatible) communicator for MPI domain decomp */
 
   /**
    * @brief Sets shape of array along each dimension to be the same size as each of its dimensions
@@ -125,10 +125,10 @@ class XarrayZarrArray {
   }
 
   /**
-   * @brief Sets shape of array along each dimension to be the same as shape according to zarr.
+   * @brief Sets shape of 1-D array to be the same as shape according to zarr data length.
    *
-   * Useful when writing a ragged arrray in a dataset (meaning length of dimensions if not length of
-   * array)
+   * Useful when writing a ragged array in a dataset (meaning length of dimensions is
+   * not length of array)
    *
    */
   bool set_ragged_arrayshape() {
@@ -143,6 +143,9 @@ class XarrayZarrArray {
  public:
   /**
    * @brief Constructs a new XarrayZarrArray object.
+   *
+   * Writes metadata to .zarray on creation including the array's full shape
+   * (according to datasetdims), which it also sets.
    *
    * @param store The store where the array will be stored.
    * @param datasetdims Dictionary like object for the dimensions of the dataset.
@@ -167,14 +170,20 @@ class XarrayZarrArray {
     my_rank = init_communicator::get_comm_rank();
 
     if (my_rank == 0) {
-      write_arrayshape(datasetdims);
+      set_arrayshape(datasetdims);
+      zarr.write_arrayshape(arrayshape);
       write_zattrs_json(store, meta.name, xarray_metadata<T>(meta, dimnames));
     }
   }
 
   /**
    * @brief Constructs a new XarrayZarrArray object with additional variable called
-   * "sample_dimension" in the metadata .zattrs json and initially no set arrayshape.
+   * "sample_dimension" in the metadata .zattrs json.
+   *
+   * Writes metadata to .zarray on creation. If the array dimensions do not include its
+   * sample dimension (e.g. a ragged count array), its full shape is set and
+   * written on creation according to datasetdims. Arrays with dimensions including their
+   * sample dimension start with shape 0.
    *
    * @param store The store where the array will be stored.
    * @param datasetdims Dictionary like object for the dimensions of the dataset.
@@ -199,10 +208,21 @@ class XarrayZarrArray {
     int my_rank;
     my_rank = init_communicator::get_comm_rank();
     if (my_rank == 0) {
+      const auto is_along_sampledim =
+          std::find(dimnames.begin(), dimnames.end(), sampledimname) !=
+          dimnames.end();  // true if array's own dimensions include the sample dimension
+      if (!is_along_sampledim) {
+        set_arrayshape(datasetdims);
+        zarr.write_arrayshape(arrayshape);
+      }
       write_zattrs_json(store, meta.name, xarray_metadata<T>(meta, dimnames, sampledimname));
     }
   }
 
+  /**
+   * @brief Destructor writes the final shape of the array, including any data still in
+   * the buffer (which ZarrArray's destructor then writes to the store), to .zarray.
+   */
   ~XarrayZarrArray() {
     int my_rank;
     my_rank = init_communicator::get_comm_rank();
@@ -254,10 +274,11 @@ class XarrayZarrArray {
    *
    * The order of the dimensions in the array's shape is the order of dimensions in dimnames
    * (outermost -> innermost). Setting the shape to be conistent with the size of the dataset's
-   * dimensions makes zarr array also consistent with Xarray and NetCDF conventions. If chunks have
-   * been written since last writing of the arrayshape, and the shape of the array has changed, then
-   * function also overwrites the .zarray json file with metadata containing the new shape of the
-   * array.
+   * dimensions makes zarr array also consistent with Xarray and NetCDF conventions.
+   *
+   * If chunks have been written since last writing of the arrayshape, and the shape of the array
+   * has changed, then function also overwrites the .zarray json file with metadata containing the
+   * new shape of the array.
    *
    * @param datasetdims Dictionary like object for the dimensions of the dataset.
    */
@@ -271,13 +292,14 @@ class XarrayZarrArray {
   }
 
   /**
-   * @brief Sets shape of array along each dimension to be the same a expected for a 1-D ragged
+   * @brief Sets shape of array along each dimension to be the same as expected for a 1-D ragged
    * array.
    *
    * Expected shape is 1-D array with size of the total number of elements written to a zarr array.
    *
-   * If chunks have been written since last writing of the arrayshape, then function also overwrites
-   * the .zarray json file with metadata containing the new shape of the array.
+   * If chunks have been written since last writing of the arrayshape, and the shape of the array
+   * has changed, then function also overwrites the .zarray json file with metadata containing the
+   * new shape of the array.
    *
    */
   void write_ragged_arrayshape() {

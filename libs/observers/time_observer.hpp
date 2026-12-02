@@ -53,8 +53,7 @@ class DoTimeObs {
       step2dimlesstime; /**< Function to convert timesteps to real time [assumed seconds]. */
 
   /**
-   * @brief Increment size of time dimension in dataset and write out current time of model (assumed
-   * seconds) to the array in the dataset.
+   * @brief Write out current time of model (assumed seconds) to the array in the dataset.
    *
    * _Note:_ conversion of time from double precision (8 bytes double) to single precision (4 bytes
    * float) in output.
@@ -62,10 +61,6 @@ class DoTimeObs {
    * @param t_mdl Current model time.
    */
   void at_start_step(const unsigned int t_mdl) const {
-    const auto ntimes = size_t{dataset.get_dimension("time") + 1};
-    const auto timedim = std::pair<std::string, size_t>({"time", ntimes});
-    dataset.set_dimension(timedim);
-
     const auto time = static_cast<float>(step2dimlesstime(t_mdl));
     dataset.write_to_array(xzarr_ptr, time);
   }
@@ -77,12 +72,14 @@ class DoTimeObs {
    * @param store Store which dataset writes to.
    * @param maxchunk Maximum number of elements in a chunk (1-D vector size).
    * @param step2dimlesstime Function to convert model timesteps to a real time [assumed seconds].
+   * @param ntimes Number of observation times.
    */
   DoTimeObs(Dataset& dataset, Store& store, const size_t maxchunk,
-            const std::function<double(unsigned int)> step2dimlesstime)
+            const std::function<double(unsigned int)> step2dimlesstime, const size_t ntimes)
       : dataset(dataset),
         xzarr_ptr(std::make_shared<XarrayZarrArray<Store, float>>(
-            dataset.template create_coordinate_array<float>(cleo_metadata::time, maxchunk, 0))),
+            dataset.template create_coordinate_array<float>(
+                cleo_metadata::time, good1Dchunkshape(maxchunk, ntimes).at(0), ntimes))),
         step2dimlesstime(step2dimlesstime) {}
 
   /**
@@ -136,13 +133,17 @@ class DoTimeObs {
  * @param store Store which dataset writes to.
  * @param maxchunk Maximum number of elements in a chunk (1-D vector size).
  * @param step2dimlesstime Function to convert model timesteps to real time (assumed seconds).
+ * @param t_end Final timestep of the run (used to pre-allocate the "time" dimension's final size).
  * @return Constructed type satisfying observer concept.
  */
 template <typename Dataset, typename Store>
 inline Observer auto TimeObserver(const unsigned int interval, Dataset& dataset, Store& store,
                                   const size_t maxchunk,
-                                  const std::function<double(unsigned int)> step2dimlesstime) {
-  return ConstTstepObserver(interval, DoTimeObs(dataset, store, maxchunk, step2dimlesstime));
+                                  const std::function<double(unsigned int)> step2dimlesstime,
+                                  const unsigned int t_end) {
+  const auto ntimes = size_t{t_end / interval + 1};
+  return ConstTstepObserver(interval,
+                            DoTimeObs(dataset, store, maxchunk, step2dimlesstime, ntimes));
 }
 
 #endif  // LIBS_OBSERVERS_TIME_OBSERVER_HPP_
