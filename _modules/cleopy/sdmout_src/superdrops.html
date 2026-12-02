@@ -254,6 +254,7 @@
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../cleopy/sdmout_src/sdmout_src.html">SDMOut</a><input aria-label="Toggle navigation of SDMOut" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../cleopy/sdmout_src/pyzarr.html">pyzarr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cleopy/sdmout_src/open_cleo_zarr.html">open_cleo_zarr</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cleopy/sdmout_src/pysetuptxt.html">pysetuptxt</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cleopy/sdmout_src/pygbxsdat.html">pygbxsdat</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cleopy/sdmout_src/timedata.html">timedata</a></li>
@@ -520,6 +521,8 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">open_cleo_zarr</span> <span class="k">as</span> <span class="n">ocz</span>
+
 
 <div class="viewcode-block" id="SuperdropProperties">
 <a class="viewcode-back" href="../../../cleopy/sdmout_src/superdrops.html#cleopy.sdmout_src.superdrops.SuperdropProperties">[docs]</a>
@@ -711,7 +714,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">tryopen_dataset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dataset</span><span class="p">:</span> <span class="n">Path</span><span class="p">):</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">)):</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">"supers dataset: "</span><span class="p">,</span> <span class="n">dataset</span><span class="p">)</span>
-            <span class="k">return</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="s2">"zarr"</span><span class="p">,</span> <span class="n">consolidated</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">ocz</span><span class="o">.</span><span class="n">open_cleo_zarr</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">dataset</span></div>
 
@@ -1080,7 +1083,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 01 December 2026</div>
+              Last updated on 02 December 2026</div>
           </div>
           <div class="right-details">
             

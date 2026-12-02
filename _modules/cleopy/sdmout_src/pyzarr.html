@@ -254,6 +254,7 @@
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../cleopy/sdmout_src/sdmout_src.html">SDMOut</a><input aria-label="Toggle navigation of SDMOut" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../cleopy/sdmout_src/pyzarr.html">pyzarr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cleopy/sdmout_src/open_cleo_zarr.html">open_cleo_zarr</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cleopy/sdmout_src/pysetuptxt.html">pysetuptxt</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cleopy/sdmout_src/pygbxsdat.html">pygbxsdat</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cleopy/sdmout_src/timedata.html">timedata</a></li>
@@ -516,15 +517,15 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">awkward</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ak</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">massmoms</span><span class="p">,</span> <span class="n">superdrops</span><span class="p">,</span> <span class="n">thermodata</span><span class="p">,</span> <span class="n">timedata</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">open_cleo_zarr</span> <span class="k">as</span> <span class="n">ocz</span>
 
 
 <div class="viewcode-block" id="get_rawdataset">
 <a class="viewcode-back" href="../../../cleopy/sdmout_src/pyzarr.html#cleopy.sdmout_src.pyzarr.get_rawdataset">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_rawdataset</span><span class="p">(</span><span class="n">dataset</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="s2">"zarr"</span><span class="p">,</span> <span class="n">consolidated</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">ocz</span><span class="o">.</span><span class="n">open_cleo_zarr</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span></div>
 
 
 
@@ -551,7 +552,7 @@
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">)):</span>
         <span class="n">ds</span> <span class="o">=</span> <span class="n">get_rawdataset</span><span class="p">(</span><span class="n">ds</span><span class="p">)</span>
 
-    <span class="k">return</span> <span class="n">ak</span><span class="o">.</span><span class="n">unflatten</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">raggedcount</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">ak</span><span class="o">.</span><span class="n">unflatten</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">raggedcount</span><span class="p">))</span></div>
 
 
 
@@ -711,7 +712,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 01 December 2026</div>
+              Last updated on 02 December 2026</div>
           </div>
           <div class="right-details">
             
