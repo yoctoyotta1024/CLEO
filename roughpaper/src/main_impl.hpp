@@ -43,7 +43,8 @@
 #include "initialise/initgbxsnull.hpp"
 #include "initialise/initialconditions.hpp"
 #include "initialise/timesteps.hpp"
-#include "observers/collect_data_for_simple_dataset.hpp"
+// #include "observers/collect_data_for_simple_dataset.hpp"
+#include "observers/collect_data_for_null_dataset.hpp"
 #include "observers/gbxindex_observer.hpp"
 #include "observers/mass_mixing_ratio_observers.hpp"
 #include "observers/massmoments_observer.hpp"
@@ -75,6 +76,8 @@
 #include "superdrops/motion.hpp"
 #include "superdrops/terminalvelocity.hpp"
 #include "zarr/fsstore.hpp"
+#include "zarr/null_dataset.hpp"
+#include "zarr/nullstore.hpp"
 #include "zarr/simple_dataset.hpp"
 
 inline CoupledDynamics auto create_coupldyn(const Config& config, const CartesianMaps& gbxmaps,
