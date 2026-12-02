@@ -2,6 +2,25 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.78.1](https://github.com/yoctoyotta1024/CLEO/compare/860ee57492172bd30c9a4aa1a48435d3a095fdc6..v0.78.1) - 2026-12-02
+#### Bug Fixes
+- creating coordinate array of collective dataset requires local number of gridboxes - ([29ada5e](https://github.com/yoctoyotta1024/CLEO/commit/29ada5efb64169a828fa1b53c1512c26a3ef7e83)) - clara.bayley
+- match examples with updated time observer - ([6c134ec](https://github.com/yoctoyotta1024/CLEO/commit/6c134ec3b834b909934ad14033b9aecf5e4ecc20)) - clara.bayley
+#### Documentation
+- update note on mpi4py installation on HPC difficulties - ([481af7c](https://github.com/yoctoyotta1024/CLEO/commit/481af7cec1c0f2a0c32c4f78ecdfbf9ea332f338)) - clara.bayley
+- match updated time obsever signature and include info about reading a crash run's dataset - ([e3710ac](https://github.com/yoctoyotta1024/CLEO/commit/e3710ac73742326e6c6a0379cbb32c3867adfaa5)) - clara.bayley
+#### Refactoring
+- use updated time observer in roughpaper and turn back on simple dataset to filestore - ([5a633c2](https://github.com/yoctoyotta1024/CLEO/commit/5a633c2fb703d4ede73690dccc7ced5e32c8fd75)) - clara.bayley
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) write arrayshape on construction of XarrayZarrArray unless it is a ragged array - ([dd11e83](https://github.com/yoctoyotta1024/CLEO/commit/dd11e83891db06d4297b0585076aea6809157bfc)) - clara.bayley
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) set time dimension to fill length upon creation of observer - ([3ba15ee](https://github.com/yoctoyotta1024/CLEO/commit/3ba15ee48e0315f315550a39a5ace7a772cd8eb9)) - clara.bayley
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) choose chunk shape for 1-D ararys with function good1dchunkshape - ([0904b13](https://github.com/yoctoyotta1024/CLEO/commit/0904b137d765550797d3a20848a98d13110fca2d)) - clara.bayley
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) change from null to nan/max-int fill value - ([66535f7](https://github.com/yoctoyotta1024/CLEO/commit/66535f757cdeb3f0b03baafaa57c877fc98930d3)) - clara.bayley
+#### Miscellaneous Chores
+- correct info in doctrings - ([3837f92](https://github.com/yoctoyotta1024/CLEO/commit/3837f9220584d93c0610586b745e9c556696664f)) - clara.bayley
+- delete redundant create_raggedcount_array function in null dataset - ([860ee57](https://github.com/yoctoyotta1024/CLEO/commit/860ee57492172bd30c9a4aa1a48435d3a095fdc6)) - clara.bayley
+
+- - -
+
 ## [v0.78.0](https://github.com/yoctoyotta1024/CLEO/compare/97220a0aa0eb1c39d9d1c66a1ee4e862389f195e..v0.78.0) - 2026-12-02
 #### Features
 - new empty dataset can be used to avoid any .zarr output when not desired - ([c58b2e3](https://github.com/yoctoyotta1024/CLEO/commit/c58b2e36835f15cc3abeec5811c47bc5cf3ba288)) - clara.bayley
