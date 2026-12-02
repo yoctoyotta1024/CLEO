@@ -123,6 +123,9 @@ class CleoSDM:
         assert cleo.realtime2step(timestep) == tsteps.get_couplstep(), (
             "timestep and SDM coupling not equal"
         )
+        assert tsteps.get_t_end() % tsteps.get_couplstep() == 0, (
+            "t_end must be a multiple of the coupling timestep for this example"
+        )
 
         self.t_sdm = cleo.realtime2step(
             t_start
