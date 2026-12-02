@@ -19,15 +19,15 @@ python class to handle thermodynamics and wind fields data from SDM zarr store i
 from pathlib import Path
 
 import numpy as np
-import xarray as xr
 
+from . import open_cleo_zarr as ocz
 from . import thermoeqns
 
 
 def thermotryopen_dataset(dataset):
     if isinstance(dataset, (str, Path)):
         print("thermodynamic fields dataset: ", dataset)
-        return xr.open_dataset(dataset, engine="zarr", consolidated=False)
+        return ocz.open_cleo_zarr(dataset)
     else:
         return dataset
 

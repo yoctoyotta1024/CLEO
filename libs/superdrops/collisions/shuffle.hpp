@@ -75,7 +75,6 @@ KOKKOS_INLINE_FUNCTION void device_swap(Superdrop& a, Superdrop& b) {
  * @param urbg The random number generator.
  * @param first iterator/pointer to first element in supers to shuffle
  * @param dist number of elements (including first) to shuffle
- * @return The shuffled view of super-droplets.
  */
 template <class DeviceType>
 KOKKOS_INLINE_FUNCTION void fisher_yates_shuffle(URBG<DeviceType> urbg, const auto first,

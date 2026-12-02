@@ -21,13 +21,13 @@ from pathlib import Path
 
 import awkward as ak
 import numpy as np
-import xarray as xr
 
 from . import massmoms, superdrops, thermodata, timedata
+from . import open_cleo_zarr as ocz
 
 
 def get_rawdataset(dataset):
-    return xr.open_dataset(dataset, engine="zarr", consolidated=False)
+    return ocz.open_cleo_zarr(dataset)
 
 
 def get_rawdata4key(dataset, key):
@@ -45,7 +45,7 @@ def raggedvar_fromzarr(ds, raggedcount, var):
     if isinstance(ds, (str, Path)):
         ds = get_rawdataset(ds)
 
-    return ak.unflatten(ds[var].values, raggedcount)
+    return ak.unflatten(ds[var].values, np.array(raggedcount))
 
 
 def var4d_fromzarr(ds, ntime, ndims, key):

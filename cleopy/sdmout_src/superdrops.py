@@ -25,6 +25,8 @@ import awkward as ak
 import numpy as np
 import xarray as xr
 
+from . import open_cleo_zarr as ocz
+
 
 class SuperdropProperties:
     """Contains attributes common to all superdroplets and functions
@@ -179,7 +181,7 @@ class Superdrops(SuperdropProperties):
     def tryopen_dataset(self, dataset: Path):
         if isinstance(dataset, (str, Path)):
             print("supers dataset: ", dataset)
-            return xr.open_dataset(dataset, engine="zarr", consolidated=False)
+            return ocz.open_cleo_zarr(dataset)
         else:
             return dataset
 
