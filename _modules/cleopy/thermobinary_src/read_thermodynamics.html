@@ -719,11 +719,16 @@
 
 
 
-<div class="viewcode-block" id="read_initial_pressure_into_dict">
-<a class="viewcode-back" href="../../../cleopy/thermobinary_src/read_thermodynamics.html#cleopy.thermobinary_src.read_thermodynamics.read_initial_pressure_into_dict">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">read_initial_pressure_into_dict</span><span class="p">(</span>
+<div class="viewcode-block" id="get_initial_relative_dry_density">
+<a class="viewcode-back" href="../../../cleopy/thermobinary_src/read_thermodynamics.html#cleopy.thermobinary_src.read_thermodynamics.get_initial_relative_dry_density">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_initial_relative_dry_density</span><span class="p">(</span>
     <span class="n">grid_filename</span><span class="p">,</span> <span class="n">thermofiles</span><span class="p">,</span> <span class="n">inputs</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">constants_filename</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">config_filename</span><span class="o">=</span><span class="s2">""</span>
 <span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    returns rho_dry / rho_dry_STP, the initial dry density in each gridbox</span>
+<span class="sd">    (as a dictionary with keys = gbxindexes) relative to the dry density in standard</span>
+<span class="sd">    T and P (101325 Pa, 288.15 K), rho_dry_STP = P_STP / (R_dry * T_STP) = 1.225 kg/m^3.</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">inputs</span><span class="p">:</span>
         <span class="n">inputs</span> <span class="o">=</span> <span class="n">thermoinputsdict</span><span class="p">(</span><span class="n">config_filename</span><span class="p">,</span> <span class="n">constants_filename</span><span class="p">)</span>
 
@@ -731,24 +736,40 @@
         <span class="n">grid_filename</span><span class="p">,</span> <span class="n">COORD0</span><span class="o">=</span><span class="n">inputs</span><span class="p">[</span><span class="s2">"COORD0"</span><span class="p">],</span> <span class="n">return_ndims</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">isprint</span><span class="o">=</span><span class="kc">False</span>
     <span class="p">)</span>
 
-    <span class="n">var</span> <span class="o">=</span> <span class="s2">"press"</span>
     <span class="n">datatype</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">double</span>
     <span class="n">cen</span> <span class="o">=</span> <span class="p">[</span>
         <span class="n">inputs</span><span class="p">[</span><span class="s2">"ntime"</span><span class="p">],</span>
         <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">ndims</span><span class="p">)),</span>
     <span class="p">]</span>  <span class="c1"># expected lengths of data defined on gridbox centres</span>
-    <span class="n">dimless_press</span> <span class="o">=</span> <span class="n">thermovar_from_binary</span><span class="p">(</span>
-        <span class="n">var</span><span class="p">,</span> <span class="n">thermofiles</span><span class="p">,</span> <span class="n">cen</span><span class="p">,</span> <span class="n">inputs</span><span class="p">[</span><span class="s2">"ntime"</span><span class="p">],</span> <span class="n">ndims</span><span class="p">,</span> <span class="n">datatype</span><span class="p">,</span> <span class="n">isprint</span><span class="o">=</span><span class="kc">False</span>
-    <span class="p">)</span>
-    <span class="n">initial_press</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">dimless_press</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:]</span> <span class="o">*</span> <span class="n">inputs</span><span class="p">[</span><span class="s2">"P0"</span><span class="p">]</span>
+    <span class="n">ipress</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">thermovar_from_binary</span><span class="p">(</span>
+            <span class="s2">"press"</span><span class="p">,</span> <span class="n">thermofiles</span><span class="p">,</span> <span class="n">cen</span><span class="p">,</span> <span class="n">inputs</span><span class="p">[</span><span class="s2">"ntime"</span><span class="p">],</span> <span class="n">ndims</span><span class="p">,</span> <span class="n">datatype</span><span class="p">,</span> <span class="n">isprint</span><span class="o">=</span><span class="kc">False</span>
+        <span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:]</span>
+        <span class="o">*</span> <span class="n">inputs</span><span class="p">[</span><span class="s2">"P0"</span><span class="p">]</span>
     <span class="p">)</span>  <span class="c1"># re-dimensionalise and take first time</span>
+    <span class="n">itemp</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">thermovar_from_binary</span><span class="p">(</span>
+            <span class="s2">"temp"</span><span class="p">,</span> <span class="n">thermofiles</span><span class="p">,</span> <span class="n">cen</span><span class="p">,</span> <span class="n">inputs</span><span class="p">[</span><span class="s2">"ntime"</span><span class="p">],</span> <span class="n">ndims</span><span class="p">,</span> <span class="n">datatype</span><span class="p">,</span> <span class="n">isprint</span><span class="o">=</span><span class="kc">False</span>
+        <span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:]</span>
+        <span class="o">*</span> <span class="n">inputs</span><span class="p">[</span><span class="s2">"TEMP0"</span><span class="p">]</span>
+    <span class="p">)</span>
+    <span class="n">iqvap</span> <span class="o">=</span> <span class="n">thermovar_from_binary</span><span class="p">(</span>
+        <span class="s2">"qvap"</span><span class="p">,</span> <span class="n">thermofiles</span><span class="p">,</span> <span class="n">cen</span><span class="p">,</span> <span class="n">inputs</span><span class="p">[</span><span class="s2">"ntime"</span><span class="p">],</span> <span class="n">ndims</span><span class="p">,</span> <span class="n">datatype</span><span class="p">,</span> <span class="n">isprint</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:]</span>
 
-    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">initial_press</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">gbxbounds</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span> <span class="p">(</span>
-        <span class="s2">"number of gbxindexes and number of initial pressure values are not equal"</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">ipress</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">itemp</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">iqvap</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">gbxbounds</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span> <span class="p">(</span>
+        <span class="s2">"number of gbxindexes and number of initial thermo values are not equal"</span>
     <span class="p">)</span>
 
-    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">gbxbounds</span><span class="o">.</span><span class="n">keys</span><span class="p">(),</span> <span class="n">initial_press</span><span class="p">))</span></div>
+    <span class="n">rho_STP</span> <span class="o">=</span> <span class="mf">101325.0</span> <span class="o">/</span> <span class="p">(</span>
+        <span class="n">inputs</span><span class="p">[</span><span class="s2">"RGAS_DRY"</span><span class="p">]</span> <span class="o">*</span> <span class="mf">288.15</span>
+    <span class="p">)</span>  <span class="c1"># [kg/m^3] dry density in standard T and P</span>
+    <span class="n">dry_air_density</span> <span class="o">=</span> <span class="n">ipress</span> <span class="o">/</span> <span class="p">(</span>
+        <span class="p">(</span><span class="n">inputs</span><span class="p">[</span><span class="s2">"RGAS_DRY"</span><span class="p">]</span> <span class="o">+</span> <span class="n">inputs</span><span class="p">[</span><span class="s2">"RGAS_V"</span><span class="p">]</span> <span class="o">*</span> <span class="n">iqvap</span><span class="p">)</span> <span class="o">*</span> <span class="n">itemp</span>
+    <span class="p">)</span>  <span class="c1"># [kg/m^3]</span>
+    <span class="n">relative_density</span> <span class="o">=</span> <span class="n">dry_air_density</span> <span class="o">/</span> <span class="n">rho_STP</span>  <span class="c1"># [-], = rho_d / rho_STP</span>
+
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">gbxbounds</span><span class="o">.</span><span class="n">keys</span><span class="p">(),</span> <span class="n">relative_density</span><span class="p">))</span></div>
 
 
 

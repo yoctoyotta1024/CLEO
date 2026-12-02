@@ -823,11 +823,12 @@ domain (see e.g. the <code class="docutils literal notranslate"><span class="pre
 </li>
 <li><dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">numconc</span></code> is the number concentration of droplets (m^-3) in each gridbox. currently it can only</dt><dd><p>be a single number (i.e. the same for all gridboxes), but there is also the option to pass
-<code class="docutils literal notranslate"><span class="pre">xi_by_pressure=True</span></code> into the creation of <code class="docutils literal notranslate"><span class="pre">initattrsgen</span></code> to allow the number concentration
-in each gridbox to be consistent with the change in air density with height in a domain
-(see e.g. the <code class="docutils literal notranslate"><span class="pre">constthermo2d</span></code> example). The optional setting <code class="docutils literal notranslate"><span class="pre">numconc_tolerance</span></code> can be used
-to allow the multiplicities of the superdroplets in each gridbox to not exactly add to the
-desired numconc*gridbox_volume; this allows you a bit of rounding error if necesary.</p>
+<code class="docutils literal notranslate"><span class="pre">xi_proportional={...}</span></code> into the creation of <code class="docutils literal notranslate"><span class="pre">initattrsgen</span></code> to allow the number concentration
+in each gridbox to be proportional to some quantity, e.g. to be proportional to the change in
+dry air density with height in a domain (see e.g. the <code class="docutils literal notranslate"><span class="pre">constthermo2d</span></code> example). The optional
+setting <code class="docutils literal notranslate"><span class="pre">numconc_tolerance</span></code> can be used to allow the multiplicities of the superdroplets
+in each gridbox to not exactly add to the desired numconc*gridbox_volume; this allows you
+a bit of rounding error if necesary.</p>
 </dd>
 </dl>
 </li>
