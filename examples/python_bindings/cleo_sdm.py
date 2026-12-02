@@ -186,3 +186,6 @@ class CleoSDM:
             f"t_sdm = {self.t_sdm} != t_end"
         )
         self.sdm.at_last_step(self.t_sdm, self.gbxs, self.allsupers)
+
+    def after_timestepping(self):
+        self.sdm.obs.after_timestepping()
