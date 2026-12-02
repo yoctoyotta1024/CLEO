@@ -305,7 +305,8 @@ class CollectiveDataset {
    * @param meta The coordinate's metadata (name, units, scale_factor, long_name, standard_name,
    * description).
    * @param chunksize The size of each 1-D chunk of the coordinate array.
-   * @param dimsize The initial size of the coordinate (number of elements along array).
+   * @param dimsize The initial size of the coordinate (number of elements along array), local to
+   * each process except for time dimension which is global (see `add_dimension(...)`).
    * @return An instance of XarrayZarrArray representing the newly created coordinate array.
    */
   template <typename T>

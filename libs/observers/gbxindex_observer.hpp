@@ -94,13 +94,26 @@ class GbxindexObserver {
    * @param dataset Dataset to write gridbox index data to.
    * @param store Store which dataset writes to.
    * @param maxchunk Maximum number of elements in a chunk (1-D vector size).
-   * @param ngbxs Number of gridboxes in final array.
+   * @param global_ngbxs Number of gridboxes in final array.
+   * @param local_ngbxs Number of gridboxes in local domain.
    */
-  GbxindexObserver(Dataset& dataset, Store& store, const size_t maxchunk, const size_t ngbxs)
+  GbxindexObserver(Dataset& dataset, Store& store, const size_t maxchunk, const size_t global_ngbxs,
+                   const size_t local_ngbxs)
       : dataset(dataset),
         xzarr_ptr(std::make_shared<XarrayZarrArray<Store, uint32_t>>(
             dataset.template create_coordinate_array<uint32_t>(
-                cleo_metadata::gbxindex, good1Dchunkshape(maxchunk, ngbxs).at(0), ngbxs))) {}
+                cleo_metadata::gbxindex, good1Dchunkshape(maxchunk, global_ngbxs).at(0),
+                local_ngbxs))) {}
+
+  /**
+   * @brief Constructor for GbxindexObserver.
+   * @param dataset Dataset to write gridbox index data to.
+   * @param store Store which dataset writes to.
+   * @param maxchunk Maximum number of elements in a chunk (1-D vector size).
+   * @param ngbxs Number of gridboxes in final array (local ngbxs == global ngbxs).
+   */
+  GbxindexObserver(Dataset& dataset, Store& store, const size_t maxchunk, const size_t ngbxs)
+      : GbxindexObserver(dataset, store, maxchunk, ngbxs, ngbxs) {}
 
   ~GbxindexObserver() { dataset.write_arrayshape(xzarr_ptr); }
 
