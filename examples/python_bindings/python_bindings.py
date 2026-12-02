@@ -202,7 +202,7 @@ def timestep_example(t_mdl, t_end, timestep, thermo, cleo_sdm):
     thermo.print_state()
     print("\n-----------------------------------------")
 
-    while t_mdl <= t_end:
+    while t_mdl < t_end:
         print(f"CLEO STATUS: t = {t_mdl}s")
 
         thermo.temp[0] += 10  # mock example of changing dynamics
@@ -212,6 +212,9 @@ def timestep_example(t_mdl, t_end, timestep, thermo, cleo_sdm):
         print("qvap[0:2]:", thermo.massmix_ratios[0][0:2])
 
         t_mdl += timestep
+    cleo_sdm.at_last_step(t_mdl)
+
+    cleo_sdm.after_timestepping()
 
     print(
         f"CLEO STATUS: completed timestepping SDM from {t_mdl}s to {t_end}s (timestep = {timestep}s)"

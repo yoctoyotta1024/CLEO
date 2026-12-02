@@ -21,9 +21,8 @@
 
 /* receive information from NumpyDynamics solver to CLEO SDM */
 template <typename GbxMaps, typename CD>
-KOKKOS_FUNCTION void NumpyComms::receive_dynamics(const GbxMaps& gbxmaps,
-                                                  const NumpyDynamics& numpydyn,
-                                                  const viewh_gbx h_gbxs) const {
+void NumpyComms::receive_dynamics(const GbxMaps& gbxmaps, const NumpyDynamics& numpydyn,
+                                  const viewh_gbx h_gbxs) const {
   const size_t ngbxs(h_gbxs.extent(0));
 
   Kokkos::parallel_for("receive_dynamics", Kokkos::RangePolicy<HostSpace>(0, ngbxs),
@@ -45,9 +44,8 @@ KOKKOS_FUNCTION void NumpyComms::receive_dynamics(const GbxMaps& gbxmaps,
 
 /* send information from Gridboxes' states to NumpyDynamics */
 template <typename GbxMaps, typename CD>
-KOKKOS_FUNCTION void NumpyComms::send_dynamics(const GbxMaps& gbxmaps, const dualview_constgbx gbxs,
-                                               const SupersInDomain& allsupers,
-                                               NumpyDynamics& numpydyn) const {
+void NumpyComms::send_dynamics(const GbxMaps& gbxmaps, const dualview_constgbx gbxs,
+                               const SupersInDomain& allsupers, NumpyDynamics& numpydyn) const {
   const viewh_constgbx h_gbxs = gbxs.view_host();
   const size_t ngbxs(h_gbxs.extent(0));
 
@@ -78,14 +76,18 @@ void pyNumpyComms(py::module& m) {
       .def(
           "receive_dynamics",
           [](const NumpyComms& self, const CartesianMaps& gbxmaps, const NumpyDynamics& numpydyn,
-             const dualview_gbx gbxs) {
+             dualview_gbx gbxs) {
+            gbxs.sync_host();
             self.receive_dynamics(gbxmaps, numpydyn, gbxs.view_host());
+            gbxs.modify_host();
           },
           py::arg("gbxmaps"), py::arg("numpydyn"), py::arg("gbxs"))
       .def(
           "send_dynamics",
-          [](const NumpyComms& self, const CartesianMaps& gbxmaps, const dualview_gbx gbxs,
-             const SupersInDomain& allsupers,
-             NumpyDynamics& numpydyn) { self.send_dynamics(gbxmaps, gbxs, allsupers, numpydyn); },
+          [](const NumpyComms& self, const CartesianMaps& gbxmaps, dualview_gbx gbxs,
+             const SupersInDomain& allsupers, NumpyDynamics& numpydyn) {
+            gbxs.sync_host();
+            self.send_dynamics(gbxmaps, gbxs, allsupers, numpydyn);
+          },
           py::arg("gbxmaps"), py::arg("gbxs"), py::arg("allsupers"), py::arg("numpydyn"));
 }

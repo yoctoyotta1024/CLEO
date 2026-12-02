@@ -32,13 +32,15 @@ pyobserver::superdrops create_superdrops_observer(const unsigned int interval,
 void pyNullObserver(py::module& m) {
   py::class_<pyca::obs_null>(m, "NullObserver")
       .def(py::init())
-      .def("next_obs", &pyca::obs_null::next_obs, py::arg("t_mdl"));
+      .def("next_obs", &pyca::obs_null::next_obs, py::arg("t_mdl"))
+      .def("after_timestepping", &pyca::obs_null::after_timestepping);
 }
 
 void pyObserver(py::module& m) {
   py::class_<pyobserver::obs>(m, "Observer")
       .def(py::init<pyobserver::obs0123456, pyobserver::obs7, pyobserver::mo01234567>())
-      .def("next_obs", &pyobserver::obs::next_obs, py::arg("t_mdl"));
+      .def("next_obs", &pyobserver::obs::next_obs, py::arg("t_mdl"))
+      .def("after_timestepping", &pyobserver::obs::after_timestepping);
 }
 
 void pycreate_observer(py::module& m) {

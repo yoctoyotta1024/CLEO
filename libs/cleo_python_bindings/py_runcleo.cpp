@@ -40,15 +40,31 @@ void pyCartesianNullSDMMethods(py::module& m) {
       .def("next_couplstep", &pyca::sdm_cart_null::next_couplstep, py::arg("t_mdl"))
       .def("prepare_to_timestep", &pyca::sdm_cart_null::prepare_to_timestep, py::arg("gbxs"),
            py::arg("allsupers"))
-      .def("at_start_step", &pyca::sdm_cart_null::at_start_step, py::arg("t_mdl"), py::arg("gbxs"),
-           py::arg("allsupers"))
+      .def(
+          "at_start_step",
+          [](const pyca::sdm_cart_null& self, const unsigned int t_mdl, dualview_gbx gbxs,
+             const SupersInDomain& allsupers) {
+            gbxs.sync_device();
+            self.at_start_step(t_mdl, gbxs, allsupers);
+          },
+          py::arg("t_mdl"), py::arg("gbxs"), py::arg("allsupers"))
       .def(
           "run_step",
           [](const pyca::sdm_cart_null& self, const unsigned int t_mdl,
-             const unsigned int t_mdl_next, const dualview_gbx gbxs, SupersInDomain& allsupers) {
+             const unsigned int t_mdl_next, dualview_gbx gbxs, SupersInDomain& allsupers) {
+            gbxs.sync_device();
             self.run_step(t_mdl, t_mdl_next, gbxs.view_device(), allsupers);
+            gbxs.modify_device();
           },
-          py::arg("t_mdl"), py::arg("t_mdl_next"), py::arg("gbxs"), py::arg("allsupers"));
+          py::arg("t_mdl"), py::arg("t_mdl_next"), py::arg("gbxs"), py::arg("allsupers"))
+      .def(
+          "at_last_step",
+          [](const pyca::sdm_cart_null& self, const unsigned int t_mdl, dualview_gbx gbxs,
+             const SupersInDomain& allsupers) {
+            gbxs.sync_device();
+            self.at_last_step(t_mdl, gbxs, allsupers);
+          },
+          py::arg("t_mdl"), py::arg("gbxs"), py::arg("allsupers"));
 }
 
 void pyCartesianSDMMethods(py::module& m) {
@@ -62,13 +78,29 @@ void pyCartesianSDMMethods(py::module& m) {
       .def("next_couplstep", &pyca::sdm_cart_all::next_couplstep, py::arg("t_mdl"))
       .def("prepare_to_timestep", &pyca::sdm_cart_all::prepare_to_timestep, py::arg("gbxs"),
            py::arg("allsupers"))
-      .def("at_start_step", &pyca::sdm_cart_all::at_start_step, py::arg("t_mdl"), py::arg("gbxs"),
-           py::arg("allsupers"))
+      .def(
+          "at_start_step",
+          [](const pyca::sdm_cart_all& self, const unsigned int t_mdl, dualview_gbx gbxs,
+             const SupersInDomain& allsupers) {
+            gbxs.sync_device();
+            self.at_start_step(t_mdl, gbxs, allsupers);
+          },
+          py::arg("t_mdl"), py::arg("gbxs"), py::arg("allsupers"))
       .def(
           "run_step",
           [](const pyca::sdm_cart_all& self, const unsigned int t_mdl,
-             const unsigned int t_mdl_next, const dualview_gbx gbxs, SupersInDomain& allsupers) {
+             const unsigned int t_mdl_next, dualview_gbx gbxs, SupersInDomain& allsupers) {
+            gbxs.sync_device();
             self.run_step(t_mdl, t_mdl_next, gbxs.view_device(), allsupers);
+            gbxs.modify_device();
           },
-          py::arg("t_mdl"), py::arg("t_mdl_next"), py::arg("gbxs"), py::arg("allsupers"));
+          py::arg("t_mdl"), py::arg("t_mdl_next"), py::arg("gbxs"), py::arg("allsupers"))
+      .def(
+          "at_last_step",
+          [](const pyca::sdm_cart_all& self, const unsigned int t_mdl, dualview_gbx gbxs,
+             const SupersInDomain& allsupers) {
+            gbxs.sync_device();
+            self.at_last_step(t_mdl, gbxs, allsupers);
+          },
+          py::arg("t_mdl"), py::arg("gbxs"), py::arg("allsupers"));
 }

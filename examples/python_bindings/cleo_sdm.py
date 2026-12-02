@@ -123,6 +123,9 @@ class CleoSDM:
         assert cleo.realtime2step(timestep) == tsteps.get_couplstep(), (
             "timestep and SDM coupling not equal"
         )
+        assert tsteps.get_t_end() % tsteps.get_couplstep() == 0, (
+            "t_end must be a multiple of the coupling timestep for this example"
+        )
 
         self.t_sdm = cleo.realtime2step(
             t_start
@@ -171,7 +174,7 @@ class CleoSDM:
 
             self.sdm.run_step(self.t_sdm, t_sdm_next, self.gbxs, self.allsupers)
 
-            if self.t_sdm % self.sdm.get_couplstep() == 0:
+            if t_sdm_next % self.sdm.get_couplstep() == 0:
                 self.comms.send_dynamics(
                     self.sdm.gbxmaps, self.gbxs, self.allsupers, self.coupldyn
                 )
@@ -179,3 +182,13 @@ class CleoSDM:
             self.t_sdm = t_sdm_next
         print(f"CLEO STATUS: end t_sdm = {self.t_sdm} [model timesteps]")
         return thermo
+
+    def at_last_step(self, t_end):
+        assert self.t_sdm == self.cleo.realtime2step(t_end), (
+            f"timestepping didn't reach the last timestep correctly: "
+            f"t_sdm = {self.t_sdm} != t_end"
+        )
+        self.sdm.at_last_step(self.t_sdm, self.gbxs, self.allsupers)
+
+    def after_timestepping(self):
+        self.sdm.obs.after_timestepping()

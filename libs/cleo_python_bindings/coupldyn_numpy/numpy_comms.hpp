@@ -33,14 +33,13 @@ void pyNumpyComms(py::module& m);
 struct NumpyComms {
   /* receive information from NumpyDynamics solver to CLEO SDM */
   template <typename GbxMaps, typename CD = NumpyComms>
-  KOKKOS_FUNCTION void receive_dynamics(const GbxMaps& gbxmaps, const NumpyDynamics& numpydyn,
-                                        const viewh_gbx h_gbxs) const;
+  void receive_dynamics(const GbxMaps& gbxmaps, const NumpyDynamics& numpydyn,
+                        const viewh_gbx h_gbxs) const;
 
   /* send information from Gridboxes' states to NumpyDynamics */
   template <typename GbxMaps, typename CD = NumpyComms>
-  KOKKOS_FUNCTION void send_dynamics(const GbxMaps& gbxmaps, const dualview_constgbx gbxs,
-                                     const SupersInDomain& allsupers,
-                                     NumpyDynamics& numpydyn) const;
+  void send_dynamics(const GbxMaps& gbxmaps, const dualview_constgbx gbxs,
+                     const SupersInDomain& allsupers, NumpyDynamics& numpydyn) const;
 };
 
 #endif  // LIBS_CLEO_PYTHON_BINDINGS_COUPLDYN_NUMPY_NUMPY_COMMS_HPP_
