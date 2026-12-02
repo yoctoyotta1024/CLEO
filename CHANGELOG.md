@@ -2,6 +2,17 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.78.2](https://github.com/yoctoyotta1024/CLEO/compare/a3fedfa18f49647ffe2f9bf20fab7ac6f4d3083d..v0.78.2) - 2026-12-02
+#### Bug Fixes
+- add device/host syncing to timestepping and remove wrong kokkos flags - ([5a0f6f4](https://github.com/yoctoyotta1024/CLEO/commit/5a0f6f4d2daeb01156ab339bd4104379af2e2856)) - clara.bayley
+#### Refactoring
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) coupling back to dynamics in python bindings example happens on t_next not t_mdl - ([1b63872](https://github.com/yoctoyotta1024/CLEO/commit/1b63872f7472a4df5e2ad592c04515fda0d888cd)) - clara.bayley
+- ensure python bindings example always ends on a multiple of coupling - ([3eba0cb](https://github.com/yoctoyotta1024/CLEO/commit/3eba0cb7e3a9bd47e421e574d49f4ab014a66351)) - clara.bayley
+- expose aftertimestepping of observers in cleo's python bindings - ([89febdf](https://github.com/yoctoyotta1024/CLEO/commit/89febdf1e5d38f58ec12a3aa2ab3acf58f9b690b)) - clara.bayley
+- expose at_last_step of SDM in cleo's python bindings - ([a3fedfa](https://github.com/yoctoyotta1024/CLEO/commit/a3fedfa18f49647ffe2f9bf20fab7ac6f4d3083d)) - clara.bayley
+
+- - -
+
 ## [v0.78.1](https://github.com/yoctoyotta1024/CLEO/compare/860ee57492172bd30c9a4aa1a48435d3a095fdc6..v0.78.1) - 2026-12-02
 #### Bug Fixes
 - creating coordinate array of collective dataset requires local number of gridboxes - ([29ada5e](https://github.com/yoctoyotta1024/CLEO/commit/29ada5efb64169a828fa1b53c1512c26a3ef7e83)) - clara.bayley
