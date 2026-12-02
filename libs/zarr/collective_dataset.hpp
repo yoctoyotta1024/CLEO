@@ -375,9 +375,10 @@ class CollectiveDataset {
    * @brief Writes data from Kokkos view in host memory to a Zarr array in the dataset and calls
    * function to ensure the shape of the array matches the dimensions of the dataset.
    *
-   * Function writes data to an array in the dataset and updates the metadata for the shape of
-   * the array to ensure the size of each dimension of the array is consistent with the
-   * dimensions of the dataset.
+   * Function writes data to an array in the dataset and updates the shape of the
+   * array to ensure the size of each dimension of the array is consistent with the
+   * dimensions of the dataset (the .zarray metadata is only rewritten if new chunks
+   * have been written, see XarrayZarrArray::write_arrayshape).
    *
    * @tparam T The data type of the array.
    * @param xzarr An instance of XarrayZarrArray representing the array.
@@ -397,9 +398,10 @@ class CollectiveDataset {
    * @brief Writes data from Kokkos view in host memory to a Zarr array in the dataset and calls
    * function to ensure the shape of the array matches the dimensions of the dataset.
    *
-   * Function writes data to an array in the dataset and updates the metadata for the shape of
-   * the array to ensure the size of each dimension of the array is consistent with the
-   * dimensions of the dataset.
+   * Function writes data to an array in the dataset and updates the shape of the
+   * array to ensure the size of each dimension of the array is consistent with the
+   * dimensions of the dataset (the .zarray metadata is only rewritten if new chunks
+   * have been written, see XarrayZarrArray::write_arrayshape).
    *
    * @tparam T The data type of the array.
    * @param xzarr_ptr A shared pointer to the instance of XarrayZarrArray representing the array.
@@ -419,9 +421,10 @@ class CollectiveDataset {
    * @brief Writes 1 data element to a Zarr array in the dataset and calls
    * function to ensure the shape of the array matches the dimensions of the dataset.
    *
-   * Function writes 1 data element to an array in the dataset and updates the metadata for the
-   * shape of the array to ensure the size of each dimension of the array is consistent with the
-   * dimensions of the dataset.
+   * Function writes 1 data element to an array in the dataset and updates the shape of the
+   * array to ensure the size of each dimension of the array is consistent with the
+   * dimensions of the dataset (the .zarray metadata is only rewritten if new chunks
+   * have been written, see XarrayZarrArray::write_arrayshape).
    *
    * @tparam T The data type of the array.
    * @param xzarr_ptr A shared pointer to the instance of XarrayZarrArray representing the array.
@@ -444,9 +447,9 @@ class CollectiveDataset {
    * @brief Writes data from Kokkos view in host memory to a Zarr array in the dataset and calls
    * function to ensure the shape of the array matches the dimensions of the dataset.
    *
-   * Function writes data to an array in the dataset and updates the metadata for the shape of
-   * the array to ensure the size of each dimension of the array is consistent with the
-   * dimensions of the dataset.
+   * Function writes data to a ragged array in the dataset and updates the shape of the array to
+   * the total number of elements written (the .zarray metadata is only rewritten if new chunks
+   * have been written, see XarrayZarrArray::write_ragged_arrayshape).
    *
    * @tparam T The data type of the array.
    * @param xzarr An instance of XarrayZarrArray representing the array.
