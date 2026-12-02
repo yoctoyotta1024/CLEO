@@ -196,9 +196,14 @@ def get_thermodynamics_from_thermofiles(
     return thermodata  # data with units in 4D arrays with dims [time, y, x, z]
 
 
-def read_initial_pressure_into_dict(
+def get_initial_relative_dry_density(
     grid_filename, thermofiles, inputs=False, constants_filename="", config_filename=""
 ):
+    """
+    returns rho_dry / rho_dry_STP, the initial dry density in each gridbox
+    (as a dictionary with keys = gbxindexes) relative to the dry density in standard
+    T and P (101325 Pa, 288.15 K), rho_dry_STP = P_STP / (R_dry * T_STP) = 1.225 kg/m^3.
+    """
     if not inputs:
         inputs = thermoinputsdict(config_filename, constants_filename)
 
@@ -206,24 +211,40 @@ def read_initial_pressure_into_dict(
         grid_filename, COORD0=inputs["COORD0"], return_ndims=True, isprint=False
     )
 
-    var = "press"
     datatype = np.double
     cen = [
         inputs["ntime"],
         int(np.prod(ndims)),
     ]  # expected lengths of data defined on gridbox centres
-    dimless_press = thermovar_from_binary(
-        var, thermofiles, cen, inputs["ntime"], ndims, datatype, isprint=False
-    )
-    initial_press = (
-        dimless_press[0, :] * inputs["P0"]
+    ipress = (
+        thermovar_from_binary(
+            "press", thermofiles, cen, inputs["ntime"], ndims, datatype, isprint=False
+        )[0, :]
+        * inputs["P0"]
     )  # re-dimensionalise and take first time
+    itemp = (
+        thermovar_from_binary(
+            "temp", thermofiles, cen, inputs["ntime"], ndims, datatype, isprint=False
+        )[0, :]
+        * inputs["TEMP0"]
+    )
+    iqvap = thermovar_from_binary(
+        "qvap", thermofiles, cen, inputs["ntime"], ndims, datatype, isprint=False
+    )[0, :]
 
-    assert len(initial_press) == len(gbxbounds.keys()), (
-        "number of gbxindexes and number of initial pressure values are not equal"
+    assert len(ipress) == len(itemp) == len(iqvap) == len(gbxbounds.keys()), (
+        "number of gbxindexes and number of initial thermo values are not equal"
     )
 
-    return dict(zip(gbxbounds.keys(), initial_press))
+    rho_STP = 101325.0 / (
+        inputs["RGAS_DRY"] * 288.15
+    )  # [kg/m^3] dry density in standard T and P
+    dry_air_density = ipress / (
+        (inputs["RGAS_DRY"] + inputs["RGAS_V"] * iqvap) * itemp
+    )  # [kg/m^3]
+    relative_density = dry_air_density / rho_STP  # [-], = rho_d / rho_STP
+
+    return dict(zip(gbxbounds.keys(), relative_density))
 
 
 def plot_thermodynamics(

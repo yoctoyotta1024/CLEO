@@ -102,7 +102,7 @@ def main(
     )
     from cleopy.thermobinary_src import thermodyngen, thermogen
     from cleopy.thermobinary_src.read_thermodynamics import (
-        read_initial_pressure_into_dict,
+        get_initial_relative_dry_density,
     )
 
     if path2CLEO == path2build:
@@ -217,7 +217,7 @@ def main(
         )  # randomly sample radii from rspan [m]
         dryradiigen = dryrgens.ScaledRadiiGen(1.0)
 
-        press = read_initial_pressure_into_dict(
+        relative_density = get_initial_relative_dry_density(
             grid_filename,
             thermofiles,
             constants_filename=constants_filename,
@@ -231,8 +231,7 @@ def main(
             coord3gen,
             coord1gen,
             coord2gen,
-            xi_by_pressure=True,
-            press=press,
+            xi_proportional=relative_density,
         )
         geninitconds.generate_initial_superdroplet_conditions(
             initattrsgen,
