@@ -2,6 +2,23 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.78.0](https://github.com/yoctoyotta1024/CLEO/compare/97220a0aa0eb1c39d9d1c66a1ee4e862389f195e..v0.78.0) - 2026-12-02
+#### Features
+- new empty dataset can be used to avoid any .zarr output when not desired - ([c58b2e3](https://github.com/yoctoyotta1024/CLEO/commit/c58b2e36835f15cc3abeec5811c47bc5cf3ba288)) - clara.bayley
+#### Performance Improvements
+- delete redundant create_raggedcount_array func - ([80bcf6f](https://github.com/yoctoyotta1024/CLEO/commit/80bcf6f3a992e33bbcc1ff94cd933448dfd15775)) - clara.bayley
+#### Continuous Integration
+- run parallel execution test in release not debug mode - ([97220a0](https://github.com/yoctoyotta1024/CLEO/commit/97220a0aa0eb1c39d9d1c66a1ee4e862389f195e)) - clara.bayley
+#### Refactoring
+- add dask as cleopy dependency - ([e4e2933](https://github.com/yoctoyotta1024/CLEO/commit/e4e29335aa592227dac3342e9b269c400ef352d8)) - clara.bayley
+- open zarr datasets with open_cleo_zarr - ([1686268](https://github.com/yoctoyotta1024/CLEO/commit/1686268996d035e011c9fb65356779c90488f90b)) - clara.bayley
+- use null dataset in roughpaper - ([36db186](https://github.com/yoctoyotta1024/CLEO/commit/36db186baa9fa4c82acf90fbf26c904db323253e)) - clara.bayley
+#### Miscellaneous Chores
+- delete accidentally readded files - ([6cf509e](https://github.com/yoctoyotta1024/CLEO/commit/6cf509e9746bdc38da4be987570e25cfe4b291ed)) - clara.bayley
+- correct void return in docstring - ([36bfe27](https://github.com/yoctoyotta1024/CLEO/commit/36bfe27543dab6f39f76e4526dabc8eddc3de370)) - clara.bayley
+
+- - -
+
 ## [v0.77.1](https://github.com/yoctoyotta1024/CLEO/compare/e8b0f5b6c542f8f8b648efadf40460fbcffd72e2..v0.77.1) - 2026-12-01
 #### Bug Fixes
 - use 64-bit start positions in binary input files - ([e8b0f5b](https://github.com/yoctoyotta1024/CLEO/commit/e8b0f5b6c542f8f8b648efadf40460fbcffd72e2)) - Harshada Balasubramanian, Claude Opus 5.5
