@@ -986,6 +986,49 @@ to plot Cleo’s output after it’s been post-processed using <code class="docu
 available through <code class="docutils literal notranslate"><span class="pre">PyPI</span></code>, but it can easily be installed locally (see
 <a class="reference internal" href="../usage/examples/examples.html"><span class="doc">Examples</span></a>). Exploring how the <code class="docutils literal notranslate"><span class="pre">_plotting.py</span></code> scripts handle and plot
 Cleo’s output may help you work with your dataset yourself.</p>
+<section id="if-your-run-crashed">
+<span id="id2"></span><h3>If Your Run Crashed<a class="headerlink" href="#if-your-run-crashed" title="Link to this heading">¶</a></h3>
+<p>If your run crashes partway through timestepping, the Zarr dataset it was writing to is still
+fully readable, e.g. with <code class="docutils literal notranslate"><span class="pre">xarray</span></code> — although it will only contain valid data up to
+when the buffer for each of your output variables was last written to disk, not necessarily
+up until the moment the run crashed. That means that a dataset from a crashed run may be partially
+incomplete, for example missing some gridbox-indexes and later output timesteps, because any
+variables which were not yet written to disk (e.g. left in a buffer or not yet reached in the
+timestepping routine) will be filled with a placeholder “fill value” instead. The fill values
+are <code class="docutils literal notranslate"><span class="pre">NaN</span></code> for floating-point variables, and the data type’s maximum value for unsigned-integer
+variables.</p>
+<p>That means a dataset from a crashed run needs a little trimming before you treat it like a normal,
+complete one, for example you can do:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">awkward</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ak</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
+
+<span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_zarr</span><span class="p">(</span><span class="s2">"/path/to/your/crashed/dataset.zarr"</span><span class="p">)</span>
+
+<span class="c1"># cut out invalid times: any step the run never reached or wrote to disk is still NaN</span>
+<span class="n">ds</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="n">ds</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">notnull</span><span class="p">())</span>
+
+<span class="c1"># cut out invalid superdroplets: raggedcount's sum tells you how many entries along the</span>
+<span class="c1"># "superdroplets" dimension are actually real data</span>
+<span class="n">ds</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">superdroplets</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">raggedcount</span><span class="o">.</span><span class="n">sum</span><span class="p">())))</span>
+
+<span class="c1"># (optional:) raggedcount is stored as uint32, but xarray's default decoding</span>
+<span class="c1"># promotes it to float64, cast it back to uint32. Or, to avoid this entirely, open your dataset</span>
+<span class="c1"># with ``xr.open_zarr(path, use_zarr_fill_value_as_mask=False)`` instead, which keeps every variable's native</span>
+<span class="c1"># dtype and shows un-written entries as their raw value rather than ``NaN``.</span>
+<span class="n">ds</span><span class="p">[</span><span class="s2">"raggedcount"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="s2">"raggedcount"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"uint32"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">ds</span><span class="p">)</span> <span class="c1"># you can now treat this dataset like a somewhat normal one</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If your <code class="docutils literal notranslate"><span class="pre">maxchunk</span></code> setting (see your YAML configuration file) is very large, you may
+find that no data was written to disk before the run crashed. In that case, you can try
+reducing the maxchunk and re-running the simulation. A smaller maxchunk will
+slow down your simulation (more frequent writes to disk), but it will also reduce
+the amount of data lost if the run crashes.</p>
+</div>
+</section>
 </section>
 <section id="some-common-errors">
 <h2>Some Common Errors<a class="headerlink" href="#some-common-errors" title="Link to this heading">¶</a></h2>
@@ -1046,6 +1089,11 @@ an error such as <code class="docutils literal notranslate"><span class="pre">No
 <td><p>Missing or empty output variables usually mean the corresponding observer wasn’t included
 in your <code class="docutils literal notranslate"><span class="pre">create_observer</span></code> combination (<a class="reference internal" href="microphysics_and_observers.html"><span class="doc">Combining Microphysics and Observers</span></a>) — check the
 <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code>-chain includes it.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Output</p></td>
+<td><p>A crashed run’s dataset opens but shows <code class="docutils literal notranslate"><span class="pre">NaN</span></code> (or implausibly large integers)
+for times or superdroplets — this is expected; see <a class="reference internal" href="#if-your-run-crashed"><span class="std std-ref">If Your Run Crashed</span></a> above
+for how to trim the dataset down to its real data.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1136,7 +1184,10 @@ spot anything wrong or out of date.</p>
 <li><a class="reference internal" href="#cleo-s-cmake-flags">Cleo’s CMake flags</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#step-6-post-process-plot-the-output">Step 6: Post-Process / Plot the Output</a></li>
+<li><a class="reference internal" href="#step-6-post-process-plot-the-output">Step 6: Post-Process / Plot the Output</a><ul>
+<li><a class="reference internal" href="#if-your-run-crashed">If Your Run Crashed</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#some-common-errors">Some Common Errors</a></li>
 </ul>
 </li>

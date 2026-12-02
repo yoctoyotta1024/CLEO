@@ -198,9 +198,11 @@ itself builds one observer out of several smaller "data-collector" pieces:
       const auto obsstep  = tsteps.get_obsstep();
       const auto maxchunk = config.get_maxchunk();
       const auto ngbxs    = config.get_ngbxs();
+      const auto t_end    = tsteps.get_t_end();
 
       const Observer auto obs0 = StreamOutObserver(obsstep * 10, &step2realtime);       // progress to stdout
-      const Observer auto obs1 = TimeObserver(obsstep, dataset, store, maxchunk, &step2dimlesstime);
+      const Observer auto obs1 =
+          TimeObserver(obsstep, dataset, store, maxchunk, &step2dimlesstime, t_end);
       const Observer auto obs2 = GbxindexObserver(dataset, store, maxchunk, ngbxs);
       const Observer auto obs3 = NsupersObserver(obsstep, dataset, maxchunk, ngbxs);
       const Observer auto obs4 = MassMomentsObserver(obsstep, dataset, store, maxchunk, ngbxs);

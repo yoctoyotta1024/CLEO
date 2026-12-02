@@ -955,8 +955,8 @@
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N11RaggedCount11RaggedCountERK7DatasetR5StoreK6size_t">
-<span id="_CPPv3N11RaggedCount11RaggedCountERK7DatasetR5StoreK6size_t"></span><span id="_CPPv2N11RaggedCount11RaggedCountERK7DatasetR5StoreK6size_t"></span><span id="RaggedCount::RaggedCount__DatasetCR.StoreR.sC"></span><span class="target" id="structRaggedCount_1a443f68ddd9be7f77e7fd7a6bc2a04f29"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">RaggedCount</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I00E11RaggedCount" title="RaggedCount::Dataset"><span class="n"><span class="pre">Dataset</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">dataset</span></span>, <a class="reference internal" href="#_CPPv4I00E11RaggedCount" title="RaggedCount::Store"><span class="n"><span class="pre">Store</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">store</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">maxchunk</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11RaggedCount11RaggedCountERK7DatasetR5StoreK6size_t" title="Link to this definition">¶</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N11RaggedCount11RaggedCountERK7DatasetR5StoreK6size_tK6size_t">
+<span id="_CPPv3N11RaggedCount11RaggedCountERK7DatasetR5StoreK6size_tK6size_t"></span><span id="_CPPv2N11RaggedCount11RaggedCountERK7DatasetR5StoreK6size_tK6size_t"></span><span id="RaggedCount::RaggedCount__DatasetCR.StoreR.sC.sC"></span><span class="target" id="structRaggedCount_1aeb2b6700d122410cc16f3463ed7a0c24"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">RaggedCount</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I00E11RaggedCount" title="RaggedCount::Dataset"><span class="n"><span class="pre">Dataset</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">dataset</span></span>, <a class="reference internal" href="#_CPPv4I00E11RaggedCount" title="RaggedCount::Store"><span class="n"><span class="pre">Store</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">store</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">maxchunk</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ntimes</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N11RaggedCount11RaggedCountERK7DatasetR5StoreK6size_tK6size_t" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Constructs a <a class="reference internal" href="#structRaggedCount"><span class="std std-ref">RaggedCount</span></a> object. </p>
 <p>Constructs a <a class="reference internal" href="#structRaggedCount"><span class="std std-ref">RaggedCount</span></a> object with the specified dataset and maximum chunk size.</p>
 <dl class="field-list simple">
@@ -965,6 +965,7 @@
 <li><p><strong>dataset</strong> – The dataset to collect data from. </p></li>
 <li><p><strong>store</strong> – The store the dataset writes to. </p></li>
 <li><p><strong>maxchunk</strong> – The maximum chunk size (number of elements). </p></li>
+<li><p><strong>ntimes</strong> – The number of observations times in the simulation. </p></li>
 </ul>
 </dd>
 </dl>
@@ -1023,14 +1024,14 @@
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
 <li><p><strong>interval</strong> – Observation timestep. </p></li>
-<li><p><strong>dataset</strong> – Dataset to write time data to. </p></li>
+<li><p><strong>dataset</strong> – Dataset to write superdroplet data to. </p></li>
 <li><p><strong>store</strong> – The store the dataset writes to. </p></li>
 <li><p><strong>maxchunk</strong> – Maximum number of elements in a chunk (1-D vector size). </p></li>
 <li><p><strong>collect_data</strong> – Object satisfying <a class="reference internal" href="collect_data_for_dataset.html#conceptCollectDataForDataset"><span class="std std-ref">CollectDataForDataset</span></a> for given Store to write superdroplet data, such as their attributes, to ragged arrays. </p></li>
 </ul>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="observers.html#conceptObserver"><span class="std std-ref">Observer</span></a> An observer instance for writing thermodynamic variables from each gridbox. </p>
+<dd class="field-odd"><p><a class="reference internal" href="observers.html#conceptObserver"><span class="std std-ref">Observer</span></a> An observer instance for writing variables from each superdroplet in a gridbox. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -1136,7 +1137,7 @@
 </li>
 <li><a class="reference internal" href="#_CPPv4I0E13CollectCoord221CollectDataForDatasetI7DatasetERK7DatasetK6size_t"><code class="docutils literal notranslate"><span class="pre">CollectCoord2()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4I00E11RaggedCount"><code class="docutils literal notranslate"><span class="pre">RaggedCount</span></code></a><ul>
-<li><a class="reference internal" href="#_CPPv4N11RaggedCount11RaggedCountERK7DatasetR5StoreK6size_t"><code class="docutils literal notranslate"><span class="pre">RaggedCount()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N11RaggedCount11RaggedCountERK7DatasetR5StoreK6size_tK6size_t"><code class="docutils literal notranslate"><span class="pre">RaggedCount()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK11RaggedCount14write_to_arrayERK7DatasetK20subviewd_constsupers"><code class="docutils literal notranslate"><span class="pre">write_to_array()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK11RaggedCount16write_arrayshapeERK7Dataset"><code class="docutils literal notranslate"><span class="pre">write_arrayshape()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N11RaggedCount9xzarr_ptrE"><code class="docutils literal notranslate"><span class="pre">xzarr_ptr</span></code></a></li>

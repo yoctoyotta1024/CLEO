@@ -560,6 +560,23 @@
 <dd><div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N16GbxindexObserver16GbxindexObserverER7DatasetR5StoreK6size_tK6size_tK6size_t">
+<span id="_CPPv3N16GbxindexObserver16GbxindexObserverER7DatasetR5StoreK6size_tK6size_tK6size_t"></span><span id="_CPPv2N16GbxindexObserver16GbxindexObserverER7DatasetR5StoreK6size_tK6size_tK6size_t"></span><span id="GbxindexObserver::GbxindexObserver__DatasetR.StoreR.sC.sC.sC"></span><span class="target" id="classGbxindexObserver_1a9eea0ecd9684e690b236b006b35b3fd4"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GbxindexObserver</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I00E16GbxindexObserver" title="GbxindexObserver::Dataset"><span class="n"><span class="pre">Dataset</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">dataset</span></span>, <a class="reference internal" href="#_CPPv4I00E16GbxindexObserver" title="GbxindexObserver::Store"><span class="n"><span class="pre">Store</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">store</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">maxchunk</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">global_ngbxs</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">local_ngbxs</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GbxindexObserver16GbxindexObserverER7DatasetR5StoreK6size_tK6size_tK6size_t" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Constructor for <a class="reference internal" href="#classGbxindexObserver"><span class="std std-ref">GbxindexObserver</span></a>. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dataset</strong> – Dataset to write gridbox index data to. </p></li>
+<li><p><strong>store</strong> – Store which dataset writes to. </p></li>
+<li><p><strong>maxchunk</strong> – Maximum number of elements in a chunk (1-D vector size). </p></li>
+<li><p><strong>global_ngbxs</strong> – Number of gridboxes in final array. </p></li>
+<li><p><strong>local_ngbxs</strong> – Number of gridboxes in local domain. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N16GbxindexObserver16GbxindexObserverER7DatasetR5StoreK6size_tK6size_t">
 <span id="_CPPv3N16GbxindexObserver16GbxindexObserverER7DatasetR5StoreK6size_tK6size_t"></span><span id="_CPPv2N16GbxindexObserver16GbxindexObserverER7DatasetR5StoreK6size_tK6size_t"></span><span id="GbxindexObserver::GbxindexObserver__DatasetR.StoreR.sC.sC"></span><span class="target" id="classGbxindexObserver_1a52daae705bcf0e27253c017d3fc49793"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GbxindexObserver</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I00E16GbxindexObserver" title="GbxindexObserver::Dataset"><span class="n"><span class="pre">Dataset</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">dataset</span></span>, <a class="reference internal" href="#_CPPv4I00E16GbxindexObserver" title="GbxindexObserver::Store"><span class="n"><span class="pre">Store</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">store</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">maxchunk</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ngbxs</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N16GbxindexObserver16GbxindexObserverER7DatasetR5StoreK6size_tK6size_t" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Constructor for <a class="reference internal" href="#classGbxindexObserver"><span class="std std-ref">GbxindexObserver</span></a>. </p>
@@ -569,7 +586,7 @@
 <li><p><strong>dataset</strong> – Dataset to write gridbox index data to. </p></li>
 <li><p><strong>store</strong> – Store which dataset writes to. </p></li>
 <li><p><strong>maxchunk</strong> – Maximum number of elements in a chunk (1-D vector size). </p></li>
-<li><p><strong>ngbxs</strong> – Number of gridboxes in final array. </p></li>
+<li><p><strong>ngbxs</strong> – Number of gridboxes in final array (local ngbxs == global ngbxs). </p></li>
 </ul>
 </dd>
 </dl>
@@ -759,6 +776,7 @@
 </ul>
 </li>
 <li><a class="reference internal" href="#_CPPv4I00E16GbxindexObserver"><code class="docutils literal notranslate"><span class="pre">GbxindexObserver</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N16GbxindexObserver16GbxindexObserverER7DatasetR5StoreK6size_tK6size_tK6size_t"><code class="docutils literal notranslate"><span class="pre">GbxindexObserver()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N16GbxindexObserver16GbxindexObserverER7DatasetR5StoreK6size_tK6size_t"><code class="docutils literal notranslate"><span class="pre">GbxindexObserver()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N16GbxindexObserverD0Ev"><code class="docutils literal notranslate"><span class="pre">~GbxindexObserver()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK16GbxindexObserver19before_timesteppingEK14viewd_constgbxK20subviewd_constsupers"><code class="docutils literal notranslate"><span class="pre">before_timestepping()</span></code></a></li>

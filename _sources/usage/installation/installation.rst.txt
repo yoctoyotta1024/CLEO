@@ -31,21 +31,30 @@ Alternatively, to only install the python dependencies required by Cleo's python
 
 .. admonition:: mpi4py on HPCs
 
-  On HPCs, including Levante, you may need to set the paths to your mpi wrapper/libraries before
-  installing mpi4py in order to be able to run MPI via mpi4py. On Levante if you want to use openMPI
-  from ``module load openmpi/4.1.2-gcc-11.2.0``, you will need to uninstall the default
-  ``mpi4py`` installation from ``uv sync [...]`` and re-install with the correct paths, e.g.
+  On HPCs, running python with MPI via a conda/mamba environment can create all sorts of issues
+  because you want to use the HPC's MPI installation, but conda/mamba installs it's own
+  (see e.g. https://conda-forge.org/docs/user/tipsandtricks/#using-external-message-passing-interface-mpi-libraries).
+  On Levante, we have found that installing conda's mpi wrapper, de- and re-installing mpi4py and then
+  deleting any mpi libraries installed by mamba/conda seems to do the trick via this sequence of
+  commands:
 
   .. code-block:: console
 
+    $ module load python3 gcc/11.2.0-gcc-11.2.0 openmpi/4.1.2-gcc-11.2.0
     $ uv pip uninstall mpi4py
     $ export MPI4PY_BUILD_MPICC=/sw/spack-levante/openmpi-4.1.2-mnmady/bin/mpicc  # mpicc wrapper
     $ export MPI4PY_BUILD_MPILD=/sw/spack-levante/openmpi-4.1.2-mnmady/lib  # path to mpi libraries (libmpi.so)
     $ uv pip install --no-cache-dir --no-binary=mpi4py mpi4py
     $ uv run python -c 'from mpi4py import MPI; print(f"MPI version: {MPI.Get_version()}")'  # check installation
 
+  (*still not working?* If this still doesn't work: try creating a ``cleodev`` environment from a clone of
+  another environment that does work with MPI, then install mpi4py, and afterwards
+  install the other requirements (``uv sync``). Delete any ``libmpi.so`` and ``libmpi.so.40``
+  libraries created in the process by ``uv`` or ``mamba``, e.g.
+  ``rm  ./.venv/lib/libmpi.so.40`` and ``rm ./.venv/lib/libmpi.so``.)
+
   See the `mpi4py documentation <https://mpi4py.readthedocs.io/en/stable/install.html#build-backends>`_
-  for more information
+  for more information.
 
 For advanced users/developers, even if you already have ``uv`` installed elsewhere you may
 want to install Cleo's non-python dependencies sourced from conda-forge via our ``environment.yml``,

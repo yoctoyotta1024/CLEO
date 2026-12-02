@@ -11,11 +11,11 @@ Header file: ``<libs/observers/write_to_dataset_observer.hpp>``
    :members:
    :undoc-members:
 
-.. doxygenfunction:: WriteToDatasetObserver(const unsigned int interval, ParallelWriteData parallel_write)
+.. doxygenfunction:: WriteToDatasetObserver(const unsigned int, ParallelWriteData)
    :project: observers
 
-.. doxygenfunction:: WriteToDatasetObserver(const unsigned int interval, const Dataset &dataset, CollectData collect_data)
+.. doxygenfunction:: WriteToDatasetObserver(const unsigned int, const Dataset&, CollectData)
    :project: observers
 
-.. doxygenfunction:: WriteToDatasetObserver(const unsigned int interval, const Dataset &dataset, CollectData collect_data, RaggedCount ragged_count)
+.. doxygenfunction:: WriteToDatasetObserver(const unsigned int, const Dataset&, CollectData, RaggedCount)
    :project: observers

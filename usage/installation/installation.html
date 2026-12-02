@@ -522,19 +522,27 @@ e.g. <code class="docutils literal notranslate"><span class="pre">mamba</span> <
 <code class="docutils literal notranslate"><span class="pre">cleopy</span></code>, you can just do <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span> <span class="pre">--no-dev</span></code>.</p>
 <div class="admonition-mpi4py-on-hpcs admonition">
 <p class="admonition-title">mpi4py on HPCs</p>
-<p>On HPCs, including Levante, you may need to set the paths to your mpi wrapper/libraries before
-installing mpi4py in order to be able to run MPI via mpi4py. On Levante if you want to use openMPI
-from <code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">load</span> <span class="pre">openmpi/4.1.2-gcc-11.2.0</span></code>, you will need to uninstall the default
-<code class="docutils literal notranslate"><span class="pre">mpi4py</span></code> installation from <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span> <span class="pre">[...]</span></code> and re-install with the correct paths, e.g.</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>pip<span class="w"> </span>uninstall<span class="w"> </span>mpi4py
+<p>On HPCs, running python with MPI via a conda/mamba environment can create all sorts of issues
+because you want to use the HPC’s MPI installation, but conda/mamba installs it’s own
+(see e.g. <a class="reference external" href="https://conda-forge.org/docs/user/tipsandtricks/#using-external-message-passing-interface-mpi-libraries">https://conda-forge.org/docs/user/tipsandtricks/#using-external-message-passing-interface-mpi-libraries</a>).
+On Levante, we have found that installing conda’s mpi wrapper, de- and re-installing mpi4py and then
+deleting any mpi libraries installed by mamba/conda seems to do the trick via this sequence of
+commands:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>module<span class="w"> </span>load<span class="w"> </span>python3<span class="w"> </span>gcc/11.2.0-gcc-11.2.0<span class="w"> </span>openmpi/4.1.2-gcc-11.2.0
+<span class="gp">$ </span>uv<span class="w"> </span>pip<span class="w"> </span>uninstall<span class="w"> </span>mpi4py
 <span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">MPI4PY_BUILD_MPICC</span><span class="o">=</span>/sw/spack-levante/openmpi-4.1.2-mnmady/bin/mpicc<span class="w">  </span><span class="c1"># mpicc wrapper</span>
 <span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">MPI4PY_BUILD_MPILD</span><span class="o">=</span>/sw/spack-levante/openmpi-4.1.2-mnmady/lib<span class="w">  </span><span class="c1"># path to mpi libraries (libmpi.so)</span>
 <span class="gp">$ </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--no-cache-dir<span class="w"> </span>--no-binary<span class="o">=</span>mpi4py<span class="w"> </span>mpi4py
 <span class="gp">$ </span>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'from mpi4py import MPI; print(f"MPI version: {MPI.Get_version()}")'</span><span class="w">  </span><span class="c1"># check installation</span>
 </pre></div>
 </div>
+<p>(<em>still not working?</em> If this still doesn’t work: try creating a <code class="docutils literal notranslate"><span class="pre">cleodev</span></code> environment from a clone of
+another environment that does work with MPI, then install mpi4py, and afterwards
+install the other requirements (<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code>). Delete any <code class="docutils literal notranslate"><span class="pre">libmpi.so</span></code> and <code class="docutils literal notranslate"><span class="pre">libmpi.so.40</span></code>
+libraries created in the process by <code class="docutils literal notranslate"><span class="pre">uv</span></code> or <code class="docutils literal notranslate"><span class="pre">mamba</span></code>, e.g.
+<code class="docutils literal notranslate"><span class="pre">rm</span>&#160; <span class="pre">./.venv/lib/libmpi.so.40</span></code> and <code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">./.venv/lib/libmpi.so</span></code>.)</p>
 <p>See the <a class="reference external" href="https://mpi4py.readthedocs.io/en/stable/install.html#build-backends">mpi4py documentation</a>
-for more information</p>
+for more information.</p>
 </div>
 <p>For advanced users/developers, even if you already have <code class="docutils literal notranslate"><span class="pre">uv</span></code> installed elsewhere you may
 want to install Cleo’s non-python dependencies sourced from conda-forge via our <code class="docutils literal notranslate"><span class="pre">environment.yml</span></code>,
