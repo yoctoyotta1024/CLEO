@@ -179,3 +179,10 @@ class CleoSDM:
             self.t_sdm = t_sdm_next
         print(f"CLEO STATUS: end t_sdm = {self.t_sdm} [model timesteps]")
         return thermo
+
+    def at_last_step(self, t_end):
+        assert self.t_sdm == self.cleo.realtime2step(t_end), (
+            f"timestepping didn't reach the last timestep correctly: "
+            f"t_sdm = {self.t_sdm} != t_end"
+        )
+        self.sdm.at_last_step(self.t_sdm, self.gbxs, self.allsupers)

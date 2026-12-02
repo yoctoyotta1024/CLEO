@@ -48,7 +48,15 @@ void pyCartesianNullSDMMethods(py::module& m) {
              const unsigned int t_mdl_next, const dualview_gbx gbxs, SupersInDomain& allsupers) {
             self.run_step(t_mdl, t_mdl_next, gbxs.view_device(), allsupers);
           },
-          py::arg("t_mdl"), py::arg("t_mdl_next"), py::arg("gbxs"), py::arg("allsupers"));
+          py::arg("t_mdl"), py::arg("t_mdl_next"), py::arg("gbxs"), py::arg("allsupers"))
+      .def(
+          "at_last_step",
+          [](const pyca::sdm_cart_null& self, const unsigned int t_mdl, dualview_gbx gbxs,
+             const SupersInDomain& allsupers) {
+            gbxs.sync_device();
+            self.at_last_step(t_mdl, gbxs, allsupers);
+          },
+          py::arg("t_mdl"), py::arg("gbxs"), py::arg("allsupers"));
 }
 
 void pyCartesianSDMMethods(py::module& m) {
@@ -70,5 +78,13 @@ void pyCartesianSDMMethods(py::module& m) {
              const unsigned int t_mdl_next, const dualview_gbx gbxs, SupersInDomain& allsupers) {
             self.run_step(t_mdl, t_mdl_next, gbxs.view_device(), allsupers);
           },
-          py::arg("t_mdl"), py::arg("t_mdl_next"), py::arg("gbxs"), py::arg("allsupers"));
+          py::arg("t_mdl"), py::arg("t_mdl_next"), py::arg("gbxs"), py::arg("allsupers"))
+      .def(
+          "at_last_step",
+          [](const pyca::sdm_cart_all& self, const unsigned int t_mdl, dualview_gbx gbxs,
+             const SupersInDomain& allsupers) {
+            gbxs.sync_device();
+            self.at_last_step(t_mdl, gbxs, allsupers);
+          },
+          py::arg("t_mdl"), py::arg("gbxs"), py::arg("allsupers"));
 }
