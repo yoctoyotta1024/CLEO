@@ -360,11 +360,12 @@ This function requires 3 key inputs ``initattrsgen``, ``nsupers`` and ``numconc`
     domain (see e.g. the ``rainshaft1d`` example).
 * ``numconc`` is the number concentration of droplets (m^-3) in each gridbox. currently it can only
     be a single number (i.e. the same for all gridboxes), but there is also the option to pass
-    ``xi_by_pressure=True`` into the creation of ``initattrsgen`` to allow the number concentration
-    in each gridbox to be consistent with the change in air density with height in a domain
-    (see e.g. the ``constthermo2d`` example). The optional setting ``numconc_tolerance`` can be used
-    to allow the multiplicities of the superdroplets in each gridbox to not exactly add to the
-    desired numconc*gridbox_volume; this allows you a bit of rounding error if necesary.
+    ``xi_proportional={...}`` into the creation of ``initattrsgen`` to allow the number concentration
+    in each gridbox to be proportional to some quantity, e.g. to be proportional to the change in
+    dry air density with height in a domain (see e.g. the ``constthermo2d`` example). The optional
+    setting ``numconc_tolerance`` can be used to allow the multiplicities of the superdroplets
+    in each gridbox to not exactly add to the desired numconc*gridbox_volume; this allows you
+    a bit of rounding error if necesary.
 
 
 III. Creating Thermodynamics Conditions for ``fromfile`` Dynamics
