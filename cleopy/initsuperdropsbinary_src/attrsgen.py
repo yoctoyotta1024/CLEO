@@ -35,9 +35,7 @@ class AttrsGenerator:
         coord3gen,
         coord1gen,
         coord2gen,
-        xi_by_pressure: bool | None = False,
-        press: dict | None = None,
-        press_ref: float | None = 0.0,
+        xi_proportional: dict | None = None,
     ):
         self.radiigen = radiigen  # generates radius (solute + water)
         self.dryradiigen = dryradiigen  # generates dry radius (-> solute mass)
@@ -49,17 +47,9 @@ class AttrsGenerator:
 
         self.ncoordsgen = sum(x is not None for x in [coord3gen, coord2gen, coord1gen])
 
-        self.xi_by_pressure = xi_by_pressure
-        if self.xi_by_pressure:
-            self.press = press
-            if press_ref == 0.0:
-                # take first value for pressure as reference value
-                self.press_ref = next(iter(self.press.values()))
-            else:
-                self.press_ref = press_ref
-        else:
-            self.press = None
-            self.press_ref = None
+        self.xi_proportional = (
+            xi_proportional  # dict of values to make multiplicities proportional to
+        )
 
     def mass_solutes(self, radii, RHO_SOL):
         """return the mass [Kg] of the solute in superdroplets given their
@@ -78,8 +68,8 @@ class AttrsGenerator:
         is about 'numconc'. Raise an error if any of the calculated
         mulitiplicities are zero"""
 
-        if self.xi_by_pressure:
-            gbxnumconc = NUMCONC * self.press[gbxindex] / self.press_ref  # [m^-3]
+        if self.xi_proportional is not None:
+            gbxnumconc = NUMCONC * self.xi_proportional[gbxindex]  # [m^-3]
         else:
             gbxnumconc = NUMCONC  # [m^-3]
 
