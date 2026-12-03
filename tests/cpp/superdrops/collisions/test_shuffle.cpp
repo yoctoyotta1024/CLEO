@@ -12,7 +12,7 @@
  * https://opensource.org/licenses/BSD-3-Clause
  * -----
  * File Description:
- * unit tests of the Fisher-Yates shuffle of super-droplets (shuffle_supers).
+ * unit tests of the shuffling of super-droplets (shuffle_supers).
  */
 
 #include <gtest/gtest.h>
@@ -49,6 +49,16 @@ viewd_supers make_supers(const size_t nsupers) {
   return supers;
 }
 
+/* returns the sdIds of supers in the order they are in supers */
+std::vector<size_t> get_ids(const viewd_supers supers) {
+  const auto h_supers = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace(), supers);
+  auto ids = std::vector<size_t>{};
+  for (const auto& superdrop : std::span(h_supers.data(), h_supers.extent(0))) {
+    ids.push_back(superdrop.sdId.get_value());
+  }
+  return ids;
+}
+
 TEST(ShuffleSupers, EmptyView) {
   const auto supers = make_supers(0);
   shuffle_once(supers, 1);
@@ -71,12 +81,24 @@ TEST(ShuffleSupers, NoNewOrLostDroplets) {
 
   shuffle_once(supers, 1);
 
-  const auto h_supers = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace(), supers);
-  auto ids = std::vector<size_t>{};
-  for (const auto& superdrop : std::span(h_supers.data(), nsupers)) {
-    ids.push_back(superdrop.sdId.get_value());
-  }
+  auto ids = get_ids(supers);
   std::ranges::sort(ids);
+
+  auto expected_ids = std::vector<size_t>(nsupers);
+  std::iota(expected_ids.begin(), expected_ids.end(), 0);
+  EXPECT_EQ(ids, expected_ids);
+}
+
+TEST(ShuffleSupers, SubviewOnlyShufflesItself) {
+  const auto nsupers = size_t{10};
+  const auto supers = make_supers(nsupers);
+  const auto subview = Kokkos::subview(supers, kkpair_size_t{3, 7});
+
+  shuffle_once(subview, 1);
+
+  /* after sorting only [3, 7), all sdIds must be back in order 0, 1, ..., 9 */
+  auto ids = get_ids(supers);
+  std::sort(ids.begin() + 3, ids.begin() + 7);
 
   auto expected_ids = std::vector<size_t>(nsupers);
   std::iota(expected_ids.begin(), expected_ids.end(), 0);
