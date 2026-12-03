@@ -19,6 +19,7 @@
 
 #include <Kokkos_Core.hpp>
 #include <algorithm>
+#include <map>
 #include <numeric>
 #include <span>
 #include <vector>
@@ -33,6 +34,21 @@ void shuffle_once(const viewd_supers supers, const uint64_t seed) {
       "shuffle_once", TeamPolicy(1, Kokkos::AUTO()),
       KOKKOS_LAMBDA(const TeamMember& team_member) {
         shuffle_supers(team_member, supers, genpool);
+      });
+  Kokkos::fence();
+}
+
+/* shuffles each block of block_size consecutive supers with its own Kokkos team, like
+DoCollisions does for each gridbox */
+void shuffle_blocks(const viewd_supers supers, const size_t block_size, const uint64_t seed) {
+  const auto genpool = GenRandomPool(seed);
+  const auto nblocks = supers.extent(0) / block_size;
+  Kokkos::parallel_for(
+      "shuffle_blocks", TeamPolicy(nblocks, Kokkos::AUTO()),
+      KOKKOS_LAMBDA(const TeamMember& team_member) {
+        const auto start = static_cast<size_t>(team_member.league_rank()) * block_size;
+        const auto block = Kokkos::subview(supers, kkpair_size_t{start, start + block_size});
+        shuffle_supers(team_member, block, genpool);
       });
   Kokkos::fence();
 }
@@ -103,4 +119,35 @@ TEST(ShuffleSupers, SubviewOnlyShufflesItself) {
   auto expected_ids = std::vector<size_t>(nsupers);
   std::iota(expected_ids.begin(), expected_ids.end(), 0);
   EXPECT_EQ(ids, expected_ids);
+}
+
+TEST(ShuffleStatistics, AllOrdersEquallyLikely) {
+  const auto nsupers = size_t{3};      // 3! = 6 possible orders
+  const auto norders = size_t{6};
+  const auto nshuffles = size_t{300};  // each order expected 50 times
+  const auto supers = make_supers(nsupers * nshuffles);
+
+  shuffle_blocks(supers, nsupers, 1);
+
+  /* count how often each order of the original positions (sdId % nsupers) occurs */
+  auto counts = std::map<std::vector<size_t>, size_t>{};
+  auto order = std::vector<size_t>{};
+  for (const auto id : get_ids(supers)) {
+    order.push_back(id % nsupers);
+    if (order.size() == nsupers) {
+      ++counts[order];
+      order.clear();
+    }
+  }
+  EXPECT_EQ(counts.size(), norders);
+
+  /* chi-square statistic of the observed counts compared to the expected count of each order */
+  const auto expected = static_cast<double>(nshuffles) / norders;
+  auto chi2 = 0.0;
+  for (const auto& [order, count] : counts) {
+    chi2 += (count - expected) * (count - expected) / expected;
+  }
+
+  /* critical value for 5 degrees of freedom and alpha = 0.001: scipy.stats.chi2.ppf(0.999, 5) */
+  EXPECT_LT(chi2, 20.52);
 }
