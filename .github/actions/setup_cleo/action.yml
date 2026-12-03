@@ -1,0 +1,58 @@
+name: setup CLEO
+description: install CLEO's software dependencies, and YAXT and YAC from cache (or build them)
+
+inputs:
+  extra_packages:
+    description: additional apt packages to install
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Install Software Dependencies
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y \
+        cmake libopenmpi-dev openmpi-bin \
+        libnetcdff-dev liblapack-dev libfyaml-dev \
+        python3-dev python3-numpy python3-mpi4py python3-pip curl ${{ inputs.extra_packages }}
+        apt list --installed
+
+    - name: Cache YAXT
+      id: cache_yaxt
+      uses: actions/cache@v6
+      with:
+        path: ${{ runner.temp }}/yaxt/
+        key: ${{ runner.os }}-yaxt-cache-v0.12.1
+
+    - name: Cache YAC
+      id: cache_yac
+      uses: actions/cache@v6
+      with:
+        path: ${{ runner.temp }}/yac/
+        key: ${{ runner.os }}-yac-cache-v3.20.2
+
+    - name: Build YAXT
+      if: steps.cache_yaxt.outputs.cache-hit != 'true'
+      shell: bash
+      working-directory: ${{ runner.temp }}
+      run: |
+        mkdir yaxt-0.12.1 && cd yaxt-0.12.1
+        curl -s -L "https://mpimet.files.academiccloud.de/s/NGgBGjDKkTyJonk/download?path=%2F&files=yaxt-gitlab-release-0.12.1.tar.gz" | tar xvz --strip-components=1
+        ./configure --without-regard-for-quality --without-example-programs \
+          --without-perf-programs --with-pic --prefix=${{ runner.temp }}/yaxt
+        make -j 4
+        make install
+
+    - name: Build YAC
+      if: steps.cache_yac.outputs.cache-hit != 'true'
+      shell: bash
+      working-directory: ${{ runner.temp }}
+      run: |
+        mkdir yac-v3.20.2 && cd yac-v3.20.2
+        curl -s -L "https://mpimet.files.academiccloud.de/s/NGgBGjDKkTyJonk/download?path=%2F&files=yac-v3.20.2.tar.gz" | tar xvz --strip-components=1
+        ./configure CFLAGS="-fPIC" CC=mpicc FC=mpif90 --disable-mpi-checks \
+          --with-yaxt-root=${{ runner.temp }}/yaxt --prefix=${{ runner.temp }}/yac
+        make -j 4
+        make install

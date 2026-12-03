@@ -1,0 +1,34 @@
+name: build CLEO
+description: configure CLEO with CMake and compile one target
+
+inputs:
+  target:
+    description: make target to compile
+    required: true
+  coupled_dynamics:
+    description: value of CLEO_COUPLED_DYNAMICS
+    default: all
+
+runs:
+  using: composite
+  steps:
+    - name: Build CLEO
+      shell: bash
+      run: |
+        mkdir build
+        cmake -S ./ -B ./build \
+        -DCMAKE_C_COMPILER=mpicc \
+        -DCMAKE_CXX_COMPILER=mpic++ \
+        -DCMAKE_CXX_FLAGS="-Werror -Wall -pedantic -O3" \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DKokkos_ENABLE_SERIAL=ON \
+        -DCLEO_COUPLED_DYNAMICS=${{ inputs.coupled_dynamics }} \
+        -DCLEO_DOMAIN=cartesian \
+        -DCLEO_FYAMLLIB=/usr/lib/x86_64-linux-gnu \
+        -DCLEO_YAXT_ROOT=${{ runner.temp }}/yaxt \
+        -DCLEO_YAC_ROOT=${{ runner.temp }}/yac \
+        -DCMAKE_MODULE_PATH=${PWD}/libs/configuration/cmake
+
+    - name: Compile Target
+      shell: bash
+      run: cd build && make ${{ inputs.target }}
