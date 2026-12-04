@@ -3,7 +3,8 @@ name: YAC cache
 on:
   push:
     branches: [main]
-  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"  # weekly, so the cache is never unused for 7 days
 
 permissions:
   contents: read
