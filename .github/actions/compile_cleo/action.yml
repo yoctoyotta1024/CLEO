@@ -8,6 +8,9 @@ inputs:
   coupled_dynamics:
     description: value of CLEO_COUPLED_DYNAMICS
     default: all
+  cmake_flags:
+    description: extra flags for cmake
+    default: ""
   upload:
     description: upload the executable for a later run job
     default: "false"
@@ -36,7 +39,8 @@ runs:
         -DCLEO_FYAMLLIB=/usr/lib/x86_64-linux-gnu \
         -DCLEO_YAXT_ROOT=${{ runner.temp }}/yaxt \
         -DCLEO_YAC_ROOT=${{ runner.temp }}/yac \
-        -DCMAKE_MODULE_PATH=${PWD}/libs/configuration/cmake
+        -DCMAKE_MODULE_PATH=${PWD}/libs/configuration/cmake \
+        ${{ inputs.cmake_flags }}
 
     - name: Compile Target
       shell: bash
