@@ -1,0 +1,34 @@
+name: setup CLEO
+description: install CLEO's software dependencies
+
+inputs:
+  extra_packages:
+    description: additional apt packages to install
+    default: ""
+  cleopy:
+    description: also install uv and cleopy's python environment
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Install Software Dependencies
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y \
+        cmake libopenmpi-dev openmpi-bin \
+        libnetcdff-dev liblapack-dev libfyaml-dev \
+        python3-dev python3-numpy python3-mpi4py python3-pip curl ${{ inputs.extra_packages }}
+        apt list --installed
+
+    - name: Install uv
+      if: inputs.cleopy == 'true'
+      uses: astral-sh/setup-uv@v7
+      with:
+        enable-cache: true
+
+    - name: Install cleopy
+      if: inputs.cleopy == 'true'
+      shell: bash
+      run: uv sync --locked

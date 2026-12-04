@@ -1,0 +1,12 @@
+name: rshaft1d
+
+on: workflow_call
+
+jobs:
+  build_x86_gnu:
+    name: build:x86:gnu
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/compile_cleo
+        with: { target: rshaft1d }

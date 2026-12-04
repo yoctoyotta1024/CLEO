@@ -1,0 +1,20 @@
+name: YAC cache
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 3 * * 1"  # weekly, so the cache is never unused for 7 days
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup YAC
+        uses: ./.github/actions/setup_yac
