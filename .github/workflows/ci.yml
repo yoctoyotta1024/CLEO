@@ -1,0 +1,23 @@
+name: CI
+
+on: pull_request
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup YAC
+        uses: ./.github/actions/setup_yac
+
+  build:
+    name: build and compilation
+    needs: setup
+    uses: ./.github/workflows/build_tests.yml
+
+  parallel:
+    name: parallelisation execution tests
+    needs: setup
+    uses: ./.github/workflows/parallel_tests.yml
