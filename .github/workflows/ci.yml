@@ -12,12 +12,173 @@ jobs:
       - name: Setup YAC
         uses: ./.github/actions/setup_yac
 
-  build:
-    name: build and compilation
+  build_all:
+    name: build:x86:gnu:all
     needs: setup
-    uses: ./.github/workflows/build_tests.yml
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/make_target
+        with: { target: all }
 
-  parallel:
-    name: parallelisation execution tests
+  build_adia0d:
+    name: build:x86:gnu:adia0d
     needs: setup
-    uses: ./.github/workflows/parallel_tests.yml
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/make_target
+        with: { target: adia0d }
+
+  build_constcoalcolls:
+    name: build:x86:gnu:constcoalcolls
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/make_target
+        with: { target: constcoalcolls }
+
+  build_golcolls:
+    name: build:x86:gnu:golcolls
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/make_target
+        with: { target: golcolls }
+
+  build_longcolls:
+    name: build:x86:gnu:longcolls
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/make_target
+        with: { target: longcolls }
+
+  build_lowlistcolls:
+    name: build:x86:gnu:lowlistcolls
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/make_target
+        with: { target: lowlistcolls }
+
+  build_straubcolls:
+    name: build:x86:gnu:straubcolls
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/make_target
+        with: { target: straubcolls }
+
+  build_szakallurbichcolls:
+    name: build:x86:gnu:szakallurbichcolls
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/make_target
+        with: { target: szakallurbichcolls }
+
+  build_testikstraubcolls:
+    name: build:x86:gnu:testikstraubcolls
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/make_target
+        with: { target: testikstraubcolls }
+
+  build_const2d:
+    name: build:x86:gnu:const2d
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/make_target
+        with: { target: const2d }
+
+  build_divfree2d:
+    name: build:x86:gnu:divfree2d
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/make_target
+        with: { target: divfree2d }
+
+  build_eurec4a1d:
+    name: build:x86:gnu:eurec4a1d
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/make_target
+        with: { target: eurec4a1d }
+
+  build_rshaft1d:
+    name: build:x86:gnu:rshaft1d
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/make_target
+        with: { target: rshaft1d }
+
+  build_bubble3d:
+    name: build:x86:gnu:bubble3d
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/make_target
+        with: { target: bubble3d }
+
+  build_fromfile:
+    name: build:x86:gnu:fromfile
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/make_target
+        with: { target: fromfile, coupled_dynamics: fromfile }
+
+  build_fromfile_irreg:
+    name: build:x86:gnu:fromfile_irreg
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/make_target
+        with: { target: fromfile_irreg, coupled_dynamics: fromfile }
+
+  build_cleo_python_bindings:
+    name: build:x86:gnu:cleo_python_bindings
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/make_target
+        with: { target: cleo_python_bindings }
+
+  run_fromfile:
+    name: run:x86:gnu:fromfile
+    needs: build_fromfile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/run_fromfile
+        with: { target: fromfile }
+
+  run_fromfile_irreg:
+    name: run:x86:gnu:fromfile_irreg
+    needs: build_fromfile_irreg
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/run_fromfile
+        with: { target: fromfile_irreg }

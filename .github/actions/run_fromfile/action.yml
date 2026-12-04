@@ -1,0 +1,47 @@
+name: run fromfile
+description: run a fromfile executable on 1, 2, 4 and 8 MPI ranks and check the outputs match
+
+inputs:
+  target:
+    description: fromfile executable to run
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Setup
+      uses: ./.github/actions/setup_cleo
+      with:
+        extra_packages: python3-zarr
+
+    - name: Restore YAC
+      uses: ./.github/actions/restore_yac
+
+    - name: Download Executable
+      uses: actions/download-artifact@v8
+      with:
+        name: ${{ inputs.target }}
+        path: build/examples
+
+    - name: Run
+      shell: bash
+      run: |
+        chmod +x ./build/examples/${{ inputs.target }}/src/${{ inputs.target }}
+        cd build
+        curl https://swift.dkrz.de/v1/dkrz_8f1b1e92-f07c-41c5-a4ae-8089ec495d87/CLEO/${{ inputs.target }}_share.tar.gz -o ${{ inputs.target }}_share.tar.gz
+        tar -zxvf ${{ inputs.target }}_share.tar.gz
+        cd .. && pwd
+        echo "mpirun --version && nproc"
+        mpiexec --version && nproc
+
+        mpiexec --oversubscribe --bind-to none -n 1 ./build/examples/${{ inputs.target }}/src/${{ inputs.target }} ./examples/${{ inputs.target }}/src/config/${{ inputs.target }}_config.yaml
+        ls ./build/bin
+        mv ./build/bin ./build/bin_1
+        mpiexec --oversubscribe --bind-to none -n 2 --host localhost:64 ./build/examples/${{ inputs.target }}/src/${{ inputs.target }} ./examples/${{ inputs.target }}/src/config/${{ inputs.target }}_config.yaml
+        mv ./build/bin ./build/bin_2
+        mpiexec --oversubscribe --bind-to none -n 4 --host localhost:64 ./build/examples/${{ inputs.target }}/src/${{ inputs.target }} ./examples/${{ inputs.target }}/src/config/${{ inputs.target }}_config.yaml
+        mv ./build/bin ./build/bin_4
+        mpiexec --oversubscribe --bind-to none -n 8 --host localhost:64 ./build/examples/${{ inputs.target }}/src/${{ inputs.target }} ./examples/${{ inputs.target }}/src/config/${{ inputs.target }}_config.yaml
+        mv ./build/bin ./build/bin_8
+        bash -l .github/compare_zarrs.sh ${{ inputs.target }}_sol.zarr
+        rm -rf ./build/bin_*

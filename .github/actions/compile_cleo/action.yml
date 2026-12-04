@@ -12,19 +12,8 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Restore YAXT Cache
-      uses: actions/cache/restore@v6
-      with:
-        path: ${{ runner.temp }}/yaxt/
-        key: ${{ runner.os }}-yaxt-cache-v0.12.1
-        fail-on-cache-miss: true
-
-    - name: Restore YAC Cache
-      uses: actions/cache/restore@v6
-      with:
-        path: ${{ runner.temp }}/yac/
-        key: ${{ runner.os }}-yac-cache-v3.20.2
-        fail-on-cache-miss: true
+    - name: Restore YAC
+      uses: ./.github/actions/restore_yac
 
     - name: Build CLEO
       shell: bash

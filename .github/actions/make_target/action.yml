@@ -1,0 +1,30 @@
+name: make target
+description: install dependencies, compile one CLEO target and upload its executable
+
+inputs:
+  target:
+    description: make target to compile
+    required: true
+  coupled_dynamics:
+    description: value of CLEO_COUPLED_DYNAMICS
+    default: all
+
+runs:
+  using: composite
+  steps:
+    - name: Setup
+      uses: ./.github/actions/setup_cleo
+
+    - name: Compile
+      uses: ./.github/actions/compile_cleo
+      with:
+        target: ${{ inputs.target }}
+        coupled_dynamics: ${{ inputs.coupled_dynamics }}
+
+    - name: Upload Executable
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ inputs.target }}
+        path: build/examples/*/src/${{ inputs.target }}
+        if-no-files-found: ignore
+        retention-days: 1
