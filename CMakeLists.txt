@@ -57,6 +57,11 @@ else()
   add_subdirectory(roughpaper EXCLUDE_FROM_ALL)
 endif()
 
+if(CLEO_BUILD_TESTS)
+  enable_testing()
+  add_subdirectory(tests/cpp)
+endif()
+
 # "make distclean" / "make dist-clean" target to perform `make clean`
 # and then remove generated build files and third-party build dirs
 add_custom_target(distclean
