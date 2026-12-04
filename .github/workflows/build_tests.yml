@@ -3,9 +3,19 @@ name: build and compilation
 on: pull_request
 
 jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup YAC
+        uses: ./.github/actions/setup_yac
+
   build_examples:
     name: ${{ matrix.target }}
     runs-on: ubuntu-latest
+    needs: setup
     strategy:
       matrix:
         target: [all, adia0d, constcoalcolls, golcolls, longcolls, lowlistcolls, straubcolls,
