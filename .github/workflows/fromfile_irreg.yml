@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/run_target
+      - uses: ./.github/actions/run_cleo
         with:
           target: fromfile_irreg
           config: examples/fromfile_irreg/src/config/fromfile_irreg_config.yaml

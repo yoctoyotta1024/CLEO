@@ -1,4 +1,4 @@
-name: run target
+name: run CLEO
 description: run a CLEO executable from its build job on each number of MPI ranks
 
 inputs:
