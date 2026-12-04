@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/make_target
-        with: { target: fromfile, coupled_dynamics: fromfile }
+        with: { target: fromfile, coupled_dynamics: fromfile, upload: true }
 
   run_x86_gnu:
     name: run:x86:gnu

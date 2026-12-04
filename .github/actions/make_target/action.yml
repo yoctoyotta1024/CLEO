@@ -1,5 +1,5 @@
 name: make target
-description: install dependencies, compile one CLEO target and upload its executable
+description: install dependencies, compile one CLEO target and optionally upload its executable
 
 inputs:
   target:
@@ -8,6 +8,9 @@ inputs:
   coupled_dynamics:
     description: value of CLEO_COUPLED_DYNAMICS
     default: all
+  upload:
+    description: upload the executable for a later run job
+    default: "false"
 
 runs:
   using: composite
@@ -22,9 +25,10 @@ runs:
         coupled_dynamics: ${{ inputs.coupled_dynamics }}
 
     - name: Upload Executable
+      if: inputs.upload == 'true'
       uses: actions/upload-artifact@v7
       with:
         name: ${{ inputs.target }}
         path: build/examples/*/src/${{ inputs.target }}
-        if-no-files-found: ignore
+        if-no-files-found: error
         retention-days: 1
