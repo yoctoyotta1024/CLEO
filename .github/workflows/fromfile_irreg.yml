@@ -1,0 +1,27 @@
+name: fromfile_irreg
+
+on: workflow_call
+
+jobs:
+  build_x86_gnu:
+    name: build:x86:gnu
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/make_target
+        with: { target: fromfile_irreg, coupled_dynamics: fromfile }
+
+  run_x86_gnu:
+    name: run:x86:gnu
+    needs: build_x86_gnu
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/run_target
+        with:
+          target: fromfile_irreg
+          config: examples/fromfile_irreg/src/config/fromfile_irreg_config.yaml
+          ranks: 1 2 4 8
+          extra_packages: python3-zarr
+          input_files: mkdir -p build && curl -sL https://swift.dkrz.de/v1/dkrz_8f1b1e92-f07c-41c5-a4ae-8089ec495d87/CLEO/fromfile_irreg_share.tar.gz | tar -xz -C build
+          check: bash -l .github/compare_zarrs.sh fromfile_irreg_sol.zarr

@@ -12,186 +12,66 @@ jobs:
       - name: Setup YAC
         uses: ./.github/actions/setup_yac
 
-  build_all:
-    name: build:x86:gnu:all
+  build:
     needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/make_target
-        with: { target: all }
+    uses: ./.github/workflows/build.yml
 
-  build_adia0d:
-    name: build:x86:gnu:adia0d
+  adia0d:
     needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/make_target
-        with: { target: adia0d }
+    uses: ./.github/workflows/adia0d.yml
 
-  build_constcoalcolls:
-    name: build:x86:gnu:constcoalcolls
+  constcoalcolls:
     needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/make_target
-        with: { target: constcoalcolls }
+    uses: ./.github/workflows/constcoalcolls.yml
 
-  build_golcolls:
-    name: build:x86:gnu:golcolls
+  golcolls:
     needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/make_target
-        with: { target: golcolls }
+    uses: ./.github/workflows/golcolls.yml
 
-  build_longcolls:
-    name: build:x86:gnu:longcolls
+  longcolls:
     needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/make_target
-        with: { target: longcolls }
+    uses: ./.github/workflows/longcolls.yml
 
-  build_lowlistcolls:
-    name: build:x86:gnu:lowlistcolls
+  lowlistcolls:
     needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/make_target
-        with: { target: lowlistcolls }
+    uses: ./.github/workflows/lowlistcolls.yml
 
-  build_straubcolls:
-    name: build:x86:gnu:straubcolls
+  straubcolls:
     needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/make_target
-        with: { target: straubcolls }
+    uses: ./.github/workflows/straubcolls.yml
 
-  build_szakallurbichcolls:
-    name: build:x86:gnu:szakallurbichcolls
+  szakallurbichcolls:
     needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/make_target
-        with: { target: szakallurbichcolls }
+    uses: ./.github/workflows/szakallurbichcolls.yml
 
-  build_testikstraubcolls:
-    name: build:x86:gnu:testikstraubcolls
+  testikstraubcolls:
     needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/make_target
-        with: { target: testikstraubcolls }
+    uses: ./.github/workflows/testikstraubcolls.yml
 
-  build_const2d:
-    name: build:x86:gnu:const2d
+  const2d:
     needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/make_target
-        with: { target: const2d }
+    uses: ./.github/workflows/const2d.yml
 
-  build_divfree2d:
-    name: build:x86:gnu:divfree2d
+  divfree2d:
     needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/make_target
-        with: { target: divfree2d }
+    uses: ./.github/workflows/divfree2d.yml
 
-  build_eurec4a1d:
-    name: build:x86:gnu:eurec4a1d
+  eurec4a1d:
     needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/make_target
-        with: { target: eurec4a1d }
+    uses: ./.github/workflows/eurec4a1d.yml
 
-  build_rshaft1d:
-    name: build:x86:gnu:rshaft1d
+  rshaft1d:
     needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/make_target
-        with: { target: rshaft1d }
+    uses: ./.github/workflows/rshaft1d.yml
 
-  build_bubble3d:
-    name: build:x86:gnu:bubble3d
+  bubble3d:
     needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/make_target
-        with: { target: bubble3d }
+    uses: ./.github/workflows/bubble3d.yml
 
-  build_fromfile:
-    name: build:x86:gnu:fromfile
+  fromfile:
     needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/make_target
-        with: { target: fromfile, coupled_dynamics: fromfile }
+    uses: ./.github/workflows/fromfile.yml
 
-  build_fromfile_irreg:
-    name: build:x86:gnu:fromfile_irreg
+  fromfile_irreg:
     needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/make_target
-        with: { target: fromfile_irreg, coupled_dynamics: fromfile }
-
-  build_cleo_python_bindings:
-    name: build:x86:gnu:cleo_python_bindings
-    needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/make_target
-        with: { target: cleo_python_bindings }
-
-
-  run_fromfile:
-    name: run:x86:gnu:fromfile
-    needs: build_fromfile
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/run_target
-        with:
-          target: fromfile
-          config: examples/fromfile/src/config/fromfile_config.yaml
-          ranks: 1 2 4 8
-          extra_packages: python3-zarr
-          input_files: mkdir -p build && curl -sL https://swift.dkrz.de/v1/dkrz_8f1b1e92-f07c-41c5-a4ae-8089ec495d87/CLEO/fromfile_share.tar.gz | tar -xz -C build
-          check: bash -l .github/compare_zarrs.sh fromfile_sol.zarr
-
-  run_fromfile_irreg:
-    name: run:x86:gnu:fromfile_irreg
-    needs: build_fromfile_irreg
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/run_target
-        with:
-          target: fromfile_irreg
-          config: examples/fromfile_irreg/src/config/fromfile_irreg_config.yaml
-          ranks: 1 2 4 8
-          extra_packages: python3-zarr
-          input_files: mkdir -p build && curl -sL https://swift.dkrz.de/v1/dkrz_8f1b1e92-f07c-41c5-a4ae-8089ec495d87/CLEO/fromfile_irreg_share.tar.gz | tar -xz -C build
-          check: bash -l .github/compare_zarrs.sh fromfile_irreg_sol.zarr
+    uses: ./.github/workflows/fromfile_irreg.yml
