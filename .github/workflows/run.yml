@@ -1,0 +1,68 @@
+name: run
+
+on:
+  workflow_call:
+    inputs:
+      target:
+        description: executable to run
+        required: true
+        type: string
+      config:
+        description: config file passed to the executable
+        required: true
+        type: string
+      ranks:
+        description: numbers of MPI ranks to run with, e.g. "1 2 4 8"
+        default: "1"
+        type: string
+      extra_packages:
+        description: additional apt packages to install
+        default: ""
+        type: string
+      input_files:
+        description: command that creates the input files
+        default: ""
+        type: string
+      check:
+        description: command that checks the output
+        default: ""
+        type: string
+
+jobs:
+  run:
+    name: run
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup
+        uses: ./.github/actions/setup_cleo
+        with:
+          extra_packages: ${{ inputs.extra_packages }}
+
+      - name: Restore YAC
+        uses: ./.github/actions/restore_yac
+
+      - name: Download Executable
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.target }}
+          path: build/examples
+
+      - name: Input Files
+        if: inputs.input_files != ''
+        run: ${{ inputs.input_files }}
+
+      - name: Run
+        run: |
+          exe=$(ls build/examples/*/src/${{ inputs.target }})
+          chmod +x $exe
+          for n in ${{ inputs.ranks }}; do
+            mpiexec --oversubscribe --bind-to none -n $n --host localhost:64 $exe ${{ inputs.config }}
+            mv build/bin build/bin_$n
+          done
+
+      - name: Check
+        if: inputs.check != ''
+        run: ${{ inputs.check }}

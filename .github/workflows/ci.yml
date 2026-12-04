@@ -165,20 +165,27 @@ jobs:
       - uses: ./.github/actions/make_target
         with: { target: cleo_python_bindings }
 
+
   run_fromfile:
     name: run:x86:gnu:fromfile
     needs: build_fromfile
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/run_fromfile
-        with: { target: fromfile }
+    uses: ./.github/workflows/run.yml
+    with:
+      target: fromfile
+      config: examples/fromfile/src/config/fromfile_config.yaml
+      ranks: 1 2 4 8
+      extra_packages: python3-zarr
+      input_files: mkdir -p build && curl -sL https://swift.dkrz.de/v1/dkrz_8f1b1e92-f07c-41c5-a4ae-8089ec495d87/CLEO/fromfile_share.tar.gz | tar -xz -C build
+      check: bash -l .github/compare_zarrs.sh fromfile_sol.zarr
 
   run_fromfile_irreg:
     name: run:x86:gnu:fromfile_irreg
     needs: build_fromfile_irreg
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/run_fromfile
-        with: { target: fromfile_irreg }
+    uses: ./.github/workflows/run.yml
+    with:
+      target: fromfile_irreg
+      config: examples/fromfile_irreg/src/config/fromfile_irreg_config.yaml
+      ranks: 1 2 4 8
+      extra_packages: python3-zarr
+      input_files: mkdir -p build && curl -sL https://swift.dkrz.de/v1/dkrz_8f1b1e92-f07c-41c5-a4ae-8089ec495d87/CLEO/fromfile_irreg_share.tar.gz | tar -xz -C build
+      check: bash -l .github/compare_zarrs.sh fromfile_irreg_sol.zarr
