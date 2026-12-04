@@ -17,6 +17,9 @@ inputs:
   cleopy:
     description: also install uv and cleopy's python environment
     default: "false"
+  nseeds:
+    description: number of runs, each with its own seed 1..nseeds (empty = one run, seed from config)
+    default: ""
   input_files:
     description: command that creates the input files
     default: ""
@@ -53,8 +56,16 @@ runs:
         exe=$(ls build/examples/*/src/${{ inputs.target }})
         chmod +x $exe
         for n in ${{ inputs.ranks }}; do
-          mpiexec --oversubscribe --bind-to none -n $n --host localhost:64 $exe ${{ inputs.config }}
-          mv build/bin build/bin_$n
+          if [ -z "${{ inputs.nseeds }}" ]; then
+            mpiexec --oversubscribe --bind-to none -n $n --host localhost:64 $exe ${{ inputs.config }}
+            mv build/bin build/bin_$n
+          else
+            for seed in $(seq 1 ${{ inputs.nseeds }}); do
+              sed -i "s/seed: [0-9]*/seed: $seed/" ${{ inputs.config }}
+              mpiexec --oversubscribe --bind-to none -n $n --host localhost:64 $exe ${{ inputs.config }}
+              mv build/bin build/bin_${n}_seed$seed
+            done
+          fi
         done
 
     - name: Check

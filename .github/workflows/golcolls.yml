@@ -22,6 +22,7 @@ jobs:
           target: golcolls
           config: build/tmp/shima2009_golovin_config.yaml
           cleopy: true
+          nseeds: 30
           input_files: >-
             uv run python examples/boxmodelcollisions/shima2009.py ${PWD} ${PWD}/build
             examples/boxmodelcollisions/src/config/shima2009_config.yaml
