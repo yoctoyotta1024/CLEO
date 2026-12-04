@@ -1,5 +1,5 @@
-name: build CLEO
-description: configure CLEO with CMake and compile one target
+name: compile CLEO
+description: install dependencies, compile one CLEO target and optionally upload its executable
 
 inputs:
   target:
@@ -8,10 +8,16 @@ inputs:
   coupled_dynamics:
     description: value of CLEO_COUPLED_DYNAMICS
     default: all
+  upload:
+    description: upload the executable for a later run job
+    default: "false"
 
 runs:
   using: composite
   steps:
+    - name: Setup
+      uses: ./.github/actions/setup_cleo
+
     - name: Restore YAC
       uses: ./.github/actions/restore_yac
 
@@ -35,3 +41,12 @@ runs:
     - name: Compile Target
       shell: bash
       run: cd build && make ${{ inputs.target }}
+
+    - name: Upload Executable
+      if: inputs.upload == 'true'
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ inputs.target }}
+        path: build/examples/*/src/${{ inputs.target }}
+        if-no-files-found: error
+        retention-days: 1

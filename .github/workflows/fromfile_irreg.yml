@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/make_target
+      - uses: ./.github/actions/compile_cleo
         with: { target: fromfile_irreg, coupled_dynamics: fromfile, upload: true }
 
   run_x86_gnu:

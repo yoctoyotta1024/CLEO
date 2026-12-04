@@ -8,5 +8,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/make_target
+      - uses: ./.github/actions/compile_cleo
         with: { target: testikstraubcolls }
