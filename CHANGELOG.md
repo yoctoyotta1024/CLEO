@@ -2,6 +2,19 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.79.1](https://github.com/yoctoyotta1024/CLEO/compare/5f5cceaa29a2ef5135ca51b32be5d70864f6c234..v0.79.1) - 2026-12-07
+#### Bug Fixes
+- pass URBG by reference so shuffle advances the RNG state - ([2cbcf73](https://github.com/yoctoyotta1024/CLEO/commit/2cbcf732418a37d9515188bbf0200ed84dd72617)) - Harshada Balasubramanian
+#### Tests
+- (**collisions**) unit tests of shuffle_supers for empty and single-element views - ([0753c7a](https://github.com/yoctoyotta1024/CLEO/commit/0753c7a5a314c6ba005446c02f06a8af037edb40)) - Harshada Balasubramanian
+- statistical test that all shuffle orders are equally likely - ([444c660](https://github.com/yoctoyotta1024/CLEO/commit/444c660ef94893fc24b8f73c49432a08e9768e2e)) - Harshada Balasubramanian
+- shuffle_supers keeps all droplets and stays within subview - ([a42726f](https://github.com/yoctoyotta1024/CLEO/commit/a42726f3a13ec395f02491f231d4726d03d335f0)) - Harshada Balasubramanian
+- add more unit tests part I - ([bc39ff2](https://github.com/yoctoyotta1024/CLEO/commit/bc39ff2bc0a79b46a1752c5366b4365721546e2f)) - Harshada Balasubramanian
+#### Miscellaneous Chores
+- update contributing guidelines - ([5f5ccea](https://github.com/yoctoyotta1024/CLEO/commit/5f5cceaa29a2ef5135ca51b32be5d70864f6c234)) - Harshada Balasubramanian
+
+- - -
+
 ## [v0.79.0](https://github.com/yoctoyotta1024/CLEO/compare/f8d39eecc717f7fa890860e64ca970f079436eca..v0.79.0) - 2026-12-07
 #### Features
 - googletest cmake + skeleton - ([d10f746](https://github.com/yoctoyotta1024/CLEO/commit/d10f746c4fb6c33b7973c8f3436bb396cb8f1056)) - Harshada Balasubramanian
