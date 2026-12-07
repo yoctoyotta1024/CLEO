@@ -2,6 +2,34 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.78.3](https://github.com/yoctoyotta1024/CLEO/compare/61f8ae51b6945e3a94f15284d319c2ae76c4fb51..v0.78.3) - 2026-12-07
+#### Bug Fixes
+- (**ci**) separate setup job, restore YAC cache in compile_cleo - ([b208846](https://github.com/yoctoyotta1024/CLEO/commit/b20884616faf4b56812fb4ad4593c3e21257de01)) - Harshada Balasubramanian
+#### Continuous Integration
+- refresh YAC cache weekly so it doesn't expire - ([d631ef2](https://github.com/yoctoyotta1024/CLEO/commit/d631ef2ebee2909d867dd8909eabee58f137a4e6)) - Harshada Balasubramanian
+- read-only token permissions - ([503b8f9](https://github.com/yoctoyotta1024/CLEO/commit/503b8f9d9e594bb98bfd655b02b6ccee1d623e80)) - Harshada Balasubramanian
+- fail clearly when fromfile input download fails - ([749d820](https://github.com/yoctoyotta1024/CLEO/commit/749d820988c948cde657157262eeaa0af99cb9e9)) - Harshada Balasubramanian
+- let dependabot update actions used in composite actions - ([8a199e6](https://github.com/yoctoyotta1024/CLEO/commit/8a199e696a4aefd1b54dc45d985fe803e89ec844)) - Harshada Balasubramanian
+- warm YAC cache on main and cancel superseded PR runs - ([7dc0ce8](https://github.com/yoctoyotta1024/CLEO/commit/7dc0ce8b2a421087b10e793a47db5695568250b7)) - Harshada Balasubramanian
+- rename run_target to run_cleo - ([5a53f4b](https://github.com/yoctoyotta1024/CLEO/commit/5a53f4bf34394c0f37316e60fdd02660d82422a6)) - Harshada Balasubramanian
+- fold make_target into compile_cleo - ([39c7f7a](https://github.com/yoctoyotta1024/CLEO/commit/39c7f7a9b88320bfa13fcbd612bb0209144dff87)) - Harshada Balasubramanian
+- only upload executables for builds that have a run job - ([2ca0992](https://github.com/yoctoyotta1024/CLEO/commit/2ca09923adc969c8327be433b7b22bb3bc889629)) - Harshada Balasubramanian
+- cleo_python_bindings as its own experiment, drop make all - ([cfa5db0](https://github.com/yoctoyotta1024/CLEO/commit/cfa5db0f635a0c94d18314360358669c29148e40)) - Harshada Balasubramanian
+- one workflow file per experiment - ([07c517b](https://github.com/yoctoyotta1024/CLEO/commit/07c517ba7cfe94e52b92f9535cf3f37e0f6ae7c1)) - Harshada Balasubramanian
+- run step as an action so checks have flat names - ([56c2a61](https://github.com/yoctoyotta1024/CLEO/commit/56c2a61ae41e2c244f6b6541047f09298765bab1)) - Harshada Balasubramanian
+- generic run workflow with MPI ranks, input and check commands - ([6617e8d](https://github.com/yoctoyotta1024/CLEO/commit/6617e8d07a8d13336fcfe4e771bca4c3c068832e)) - Harshada Balasubramanian
+- build each target in its own job and reuse the executables - ([01d3ce1](https://github.com/yoctoyotta1024/CLEO/commit/01d3ce1b4c21ac2807a5729b28316e22d409d601)) - Harshada Balasubramanian
+- one top-level CI workflow with a shared YAC setup job - ([b1b5c87](https://github.com/yoctoyotta1024/CLEO/commit/b1b5c8775230e1f241d0fb7fffe77902cede1c9a)) - Harshada Balasubramanian
+#### Refactoring
+- reusable setup and build actions, parallel tests in own workflow - ([558cbb9](https://github.com/yoctoyotta1024/CLEO/commit/558cbb93f8eb68391e5d01d61d772f9b278cdfbd)) - Harshada Balasubramanian
+- normalise number concentration in constthermo2d with density - ([ee8fd7c](https://github.com/yoctoyotta1024/CLEO/commit/ee8fd7c96ff7c07b03847ec2304076397ed0b1f6)) - clara.bayley
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) generalise xi_by_pressure to simply xi set proportional to some quantity - ([61f8ae5](https://github.com/yoctoyotta1024/CLEO/commit/61f8ae51b6945e3a94f15284d319c2ae76c4fb51)) - clara.bayley
+#### Miscellaneous Chores
+- (**deps**) bump cython - ([876b314](https://github.com/yoctoyotta1024/CLEO/commit/876b31456ee0a6d72b74690a47a49638701325d0)) - dependabot[bot]
+- (**deps**) bump https://github.com/astral-sh/uv-pre-commit - ([81e4c37](https://github.com/yoctoyotta1024/CLEO/commit/81e4c37c8ddae4b198ba3b98fa858b3d80c8a8ba)) - dependabot[bot]
+
+- - -
+
 ## [v0.78.2](https://github.com/yoctoyotta1024/CLEO/compare/a3fedfa18f49647ffe2f9bf20fab7ac6f4d3083d..v0.78.2) - 2026-12-02
 #### Bug Fixes
 - add device/host syncing to timestepping and remove wrong kokkos flags - ([5a0f6f4](https://github.com/yoctoyotta1024/CLEO/commit/5a0f6f4d2daeb01156ab339bd4104379af2e2856)) - clara.bayley
