@@ -50,7 +50,7 @@ jobs:
           input_artifact: golcolls_inputs
           run_artifact: golcolls_runs
           script: examples/boxmodelcollisions/shima2009_plotting.py
-          runs: build/bin_1_seed*
+          runs: build/bin_1_seed1
           args: >-
             --path2CLEO=${PWD} --kernel=golovin --savefigpath=$run
             --grid_filename=build/share/shima2009_dimlessGBxboundaries.dat
