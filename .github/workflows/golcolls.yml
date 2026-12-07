@@ -11,9 +11,22 @@ jobs:
       - uses: ./.github/actions/compile_cleo
         with: { target: golcolls, cmake_flags: -DCLEO_COUPLED_DYNAMICS=null -DCLEO_DOMAIN=cartesian, upload: true }
 
+  inputs:
+    name: inputs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/input_cleo
+        with:
+          name: golcolls_inputs
+          command: >-
+            uv run python examples/boxmodelcollisions/shima2009.py ${PWD} ${PWD}/build
+            examples/boxmodelcollisions/src/config/shima2009_config.yaml
+            --kernels golovin --do_inputfiles
+
   run_x86_gnu:
     name: run:x86:gnu
-    needs: build_x86_gnu
+    needs: [build_x86_gnu, inputs]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -21,9 +34,5 @@ jobs:
         with:
           target: golcolls
           config: build/tmp/shima2009_golovin_config.yaml
-          cleopy: true
+          input_artifact: golcolls_inputs
           nseeds: 30
-          input_files: >-
-            uv run python examples/boxmodelcollisions/shima2009.py ${PWD} ${PWD}/build
-            examples/boxmodelcollisions/src/config/shima2009_config.yaml
-            --kernels golovin --do_inputfiles

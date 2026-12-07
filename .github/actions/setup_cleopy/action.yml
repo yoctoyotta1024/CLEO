@@ -1,0 +1,14 @@
+name: setup cleopy
+description: install uv and cleopy's python environment
+
+runs:
+  using: composite
+  steps:
+    - name: Install uv
+      uses: astral-sh/setup-uv@v7
+      with:
+        enable-cache: true
+
+    - name: Install cleopy
+      shell: bash
+      run: uv sync --locked
