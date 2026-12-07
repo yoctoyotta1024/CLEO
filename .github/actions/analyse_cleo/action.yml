@@ -1,5 +1,5 @@
-name: plot CLEO
-description: download run outputs, run a plotting script once for each run folder, upload the plots
+name: analyse CLEO
+description: download run outputs, run an analysis command, upload the results
 
 inputs:
   name:
@@ -11,18 +11,12 @@ inputs:
   input_artifact:
     description: name of an artifact with input files, downloaded into build/
     default: ""
-  script:
-    description: plotting script, run with uv
+  command:
+    description: analysis command, e.g. a plotting script or a pytest
     required: true
-  args:
-    description: arguments for the script; $run is the current run folder
-    default: ""
-  runs:
-    description: run folders to plot, e.g. "build/bin_1_seed*"
-    default: build/bin_*
-  plots:
-    description: plot files to upload
-    default: build/bin_*/*.png
+  results:
+    description: files to upload
+    required: true
 
 runs:
   using: composite
@@ -43,18 +37,17 @@ runs:
         name: ${{ inputs.run_artifact }}
         path: build
 
-    - name: Plot
+    - name: Analyse
       shell: bash
       run: |
         export PYTHONPATH=examples/exampleplotting/plotcleo MPLBACKEND=Agg
-        for run in ${{ inputs.runs }}; do
-          uv run python ${{ inputs.script }} ${{ inputs.args }}
-        done
+        ${{ inputs.command }}
 
-    - name: Upload Plots
+    - name: Upload Results
+      if: ${{ !cancelled() }} # keep the results even when a test fails
       uses: actions/upload-artifact@v7
       with:
         name: ${{ inputs.name }}
-        path: ${{ inputs.plots }}
+        path: ${{ inputs.results }}
         if-no-files-found: error
         retention-days: 7

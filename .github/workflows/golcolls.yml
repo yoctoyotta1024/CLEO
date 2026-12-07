@@ -44,15 +44,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/plot_cleo
+      - uses: ./.github/actions/analyse_cleo
         with:
           name: plot_golcolls
           input_artifact: inputs_golcolls
           run_artifact: run_golcolls
-          script: examples/boxmodelcollisions/shima2009_plotting.py
-          runs: build/bin_1_seed1
-          args: >-
-            --path2CLEO=${PWD} --kernel=golovin --savefigpath=$run
+          command: >-
+            uv run python examples/boxmodelcollisions/shima2009_plotting.py
+            --path2CLEO=${PWD} --kernel=golovin --savefigpath=build/bin_1_seed1
             --grid_filename=build/share/shima2009_dimlessGBxboundaries.dat
-            --setupfile=$run/shima2009_golovin_setup.txt
-            --dataset=$run/shima2009_golovin_sol.zarr
+            --setupfile=build/bin_1_seed1/shima2009_golovin_setup.txt
+            --dataset=build/bin_1_seed1/shima2009_golovin_sol.zarr
+          results: build/bin_1_seed1/golovin_validation.png
+
+  analysis_rms:
+    name: analysis:rms
+    needs: run_x86_gnu
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/analyse_cleo
+        with:
+          name: rms_golcolls
+          input_artifact: inputs_golcolls
+          run_artifact: run_golcolls
+          command: CLEO_BUILD=build uv run pytest tests/examples/test_golovin.py -s
+          results: build/rms_golovin.md
