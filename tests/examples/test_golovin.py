@@ -86,7 +86,7 @@ def rms_errors(run):
 
 
 def write_table(runs, table):
-    """markdown table: one row per run, then mean ± std. Printed, saved, and put on the Summary page"""
+    """markdown table: one row per run, then mean ± std. Printed and saved"""
     lines = ["| run | " + " | ".join(f"t={t}s" for t in TIMES) + " |"]
     lines.append("|---" * (len(TIMES) + 1) + "|")
     for run, row in zip(runs, table):
@@ -101,10 +101,6 @@ def write_table(runs, table):
 
     print(text)
     (BUILD / "rms_golovin.md").write_text(text)
-    summary = os.environ.get("GITHUB_STEP_SUMMARY")  # only set in CI
-    if summary:
-        with open(summary, "a") as f:
-            f.write(text)
 
 
 @pytest.fixture(scope="module")
