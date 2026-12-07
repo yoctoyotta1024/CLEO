@@ -1,0 +1,59 @@
+name: run CLEO
+description: run a CLEO executable from its build job on each number of MPI ranks
+
+inputs:
+  target:
+    description: executable to run
+    required: true
+  config:
+    description: config file passed to the executable
+    required: true
+  ranks:
+    description: numbers of MPI ranks to run with, e.g. "1 2 4 8"
+    default: "1"
+  extra_packages:
+    description: additional apt packages to install
+    default: ""
+  input_files:
+    description: command that creates the input files
+    default: ""
+  check:
+    description: command that checks the output
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Setup
+      uses: ./.github/actions/setup_cleo
+      with:
+        extra_packages: ${{ inputs.extra_packages }}
+
+    - name: Restore YAC
+      uses: ./.github/actions/restore_yac
+
+    - name: Download Executable
+      uses: actions/download-artifact@v8
+      with:
+        name: ${{ inputs.target }}
+        path: build/examples
+
+    - name: Input Files
+      if: inputs.input_files != ''
+      shell: bash
+      run: ${{ inputs.input_files }}
+
+    - name: Run
+      shell: bash
+      run: |
+        exe=$(ls build/examples/*/src/${{ inputs.target }})
+        chmod +x $exe
+        for n in ${{ inputs.ranks }}; do
+          mpiexec --oversubscribe --bind-to none -n $n --host localhost:64 $exe ${{ inputs.config }}
+          mv build/bin build/bin_$n
+        done
+
+    - name: Check
+      if: inputs.check != ''
+      shell: bash
+      run: ${{ inputs.check }}

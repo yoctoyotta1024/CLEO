@@ -1,0 +1,84 @@
+name: CI
+
+on: pull_request
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup YAC
+        uses: ./.github/actions/setup_yac
+
+  adia0d:
+    needs: setup
+    uses: ./.github/workflows/adia0d.yml
+
+  constcoalcolls:
+    needs: setup
+    uses: ./.github/workflows/constcoalcolls.yml
+
+  golcolls:
+    needs: setup
+    uses: ./.github/workflows/golcolls.yml
+
+  longcolls:
+    needs: setup
+    uses: ./.github/workflows/longcolls.yml
+
+  lowlistcolls:
+    needs: setup
+    uses: ./.github/workflows/lowlistcolls.yml
+
+  straubcolls:
+    needs: setup
+    uses: ./.github/workflows/straubcolls.yml
+
+  szakallurbichcolls:
+    needs: setup
+    uses: ./.github/workflows/szakallurbichcolls.yml
+
+  testikstraubcolls:
+    needs: setup
+    uses: ./.github/workflows/testikstraubcolls.yml
+
+  const2d:
+    needs: setup
+    uses: ./.github/workflows/const2d.yml
+
+  divfree2d:
+    needs: setup
+    uses: ./.github/workflows/divfree2d.yml
+
+  eurec4a1d:
+    needs: setup
+    uses: ./.github/workflows/eurec4a1d.yml
+
+  rshaft1d:
+    needs: setup
+    uses: ./.github/workflows/rshaft1d.yml
+
+  bubble3d:
+    needs: setup
+    uses: ./.github/workflows/bubble3d.yml
+
+  fromfile:
+    needs: setup
+    uses: ./.github/workflows/fromfile.yml
+
+  fromfile_irreg:
+    needs: setup
+    uses: ./.github/workflows/fromfile_irreg.yml
+
+  cleo_python_bindings:
+    needs: setup
+    uses: ./.github/workflows/cleo_python_bindings.yml
