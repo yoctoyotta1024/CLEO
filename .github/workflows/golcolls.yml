@@ -46,7 +46,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/plot_cleo
         with:
-          name: result_golcolls_plot
+          name: plot_golcolls
           input_artifact: inputs_golcolls
           run_artifact: run_golcolls
           script: examples/boxmodelcollisions/shima2009_plotting.py
