@@ -46,7 +46,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/analyse_cleo
         with:
-          name: plot_golcolls
+          name: analysis_golcolls_plot
           input_artifact: inputs_golcolls
           run_artifact: run_golcolls
           command: >-
@@ -65,7 +65,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/analyse_cleo
         with:
-          name: rms_golcolls
+          name: analysis_golcolls_rms
           input_artifact: inputs_golcolls
           run_artifact: run_golcolls
           command: CLEO_BUILD=build uv run pytest tests/examples/test_golovin.py -s
