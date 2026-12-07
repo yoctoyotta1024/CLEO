@@ -621,7 +621,20 @@ the type/scope.</p></li>
 </section>
 <section id="unit-tests">
 <span id="id5"></span><h2>Unit Tests<a class="headerlink" href="#unit-tests" title="Link to this heading">¶</a></h2>
-<p>More on this comming soon! (Last updated: Nov. 2026.)</p>
+<p>We use <a class="reference external" href="https://google.github.io/googletest/">GoogleTest</a> for Cleo’s C++ unit tests. The tests
+are in <code class="docutils literal notranslate"><span class="pre">tests/cpp/</span></code> and are only built if you configure Cleo with <code class="docutils literal notranslate"><span class="pre">-DCLEO_BUILD_TESTS=ON</span></code>
+(GoogleTest is then downloaded automatically by CMake). All tests are compiled into one
+executable, <code class="docutils literal notranslate"><span class="pre">cleo_unit_tests</span></code>, whose <code class="docutils literal notranslate"><span class="pre">main.cpp</span></code> initialises and finalises Kokkos once
+for all the tests.</p>
+<p>To build and run the tests, add <code class="docutils literal notranslate"><span class="pre">-DCLEO_BUILD_TESTS=ON</span></code> to your usual CMake configuration, e.g.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>cmake<span class="w"> </span>-S<span class="w"> </span>./<span class="w"> </span>-B<span class="w"> </span>./build<span class="w"> </span><span class="o">[</span>your<span class="w"> </span>usual<span class="w"> </span>flags<span class="o">]</span><span class="w"> </span>-DCLEO_BUILD_TESTS<span class="o">=</span>ON
+<span class="gp">$ </span>cmake<span class="w"> </span>--build<span class="w"> </span>./build<span class="w"> </span>--target<span class="w"> </span>cleo_unit_tests
+<span class="gp">$ </span>ctest<span class="w"> </span>--test-dir<span class="w"> </span>./build<span class="w"> </span>--output-on-failure
+</pre></div>
+</div>
+<p>To add a new test, write a <code class="docutils literal notranslate"><span class="pre">TEST(...)</span></code> in a new <code class="docutils literal notranslate"><span class="pre">test_xxx.cpp</span></code> file in <code class="docutils literal notranslate"><span class="pre">tests/cpp/</span></code> and add
+the file to <code class="docutils literal notranslate"><span class="pre">cleo_unit_tests</span></code> in <code class="docutils literal notranslate"><span class="pre">tests/cpp/CMakeLists.txt</span></code>. Python tests are in <code class="docutils literal notranslate"><span class="pre">tests/</span></code>
+and are run with <code class="docutils literal notranslate"><span class="pre">pytest</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">pytest</span> <span class="pre">tests/</span></code>.</p>
 </section>
 <section id="contributing-to-cleo-s-documentation">
 <span id="contrib-our-docs"></span><h2>Contributing to Cleo’s Documentation<a class="headerlink" href="#contributing-to-cleo-s-documentation" title="Link to this heading">¶</a></h2>
