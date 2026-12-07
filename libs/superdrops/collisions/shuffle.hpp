@@ -77,7 +77,7 @@ KOKKOS_INLINE_FUNCTION void device_swap(Superdrop& a, Superdrop& b) {
  * @param dist number of elements (including first) to shuffle
  */
 template <class DeviceType>
-KOKKOS_INLINE_FUNCTION void fisher_yates_shuffle(URBG<DeviceType> urbg, const auto first,
+KOKKOS_INLINE_FUNCTION void fisher_yates_shuffle(URBG<DeviceType> &urbg, const auto first,
                                                  const auto dist) {
   for (auto iter(dist); iter > 0; --iter) {
     const auto randiter = urbg(0, iter + 1);  // random uint64_t equidistributed between [0, i]
