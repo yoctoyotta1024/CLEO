@@ -20,6 +20,9 @@ inputs:
   nseeds:
     description: number of runs, each with its own seed 1..nseeds (empty = one run, seed from config)
     default: ""
+  input_artifact:
+    description: name of an artifact from an input job to download into build/
+    default: ""
   input_files:
     description: command that creates the input files
     default: ""
@@ -34,7 +37,10 @@ runs:
       uses: ./.github/actions/setup_cleo
       with:
         extra_packages: ${{ inputs.extra_packages }}
-        cleopy: ${{ inputs.cleopy }}
+
+    - name: Setup cleopy
+      if: inputs.cleopy == 'true'
+      uses: ./.github/actions/setup_cleopy
 
     - name: Restore YAC
       uses: ./.github/actions/restore_yac
@@ -44,6 +50,13 @@ runs:
       with:
         name: ${{ inputs.target }}
         path: build/examples
+
+    - name: Download Input Files
+      if: inputs.input_artifact != ''
+      uses: actions/download-artifact@v8
+      with:
+        name: ${{ inputs.input_artifact }}
+        path: build
 
     - name: Input Files
       if: inputs.input_files != ''
@@ -57,11 +70,13 @@ runs:
         chmod +x $exe
         for n in ${{ inputs.ranks }}; do
           if [ -z "${{ inputs.nseeds }}" ]; then
+            mkdir -p build/bin
             mpiexec --oversubscribe --bind-to none -n $n --host localhost:64 $exe ${{ inputs.config }}
             mv build/bin build/bin_$n
           else
             for seed in $(seq 1 ${{ inputs.nseeds }}); do
               sed -i "s/seed: [0-9]*/seed: $seed/" ${{ inputs.config }}
+              mkdir -p build/bin
               mpiexec --oversubscribe --bind-to none -n $n --host localhost:64 $exe ${{ inputs.config }}
               mv build/bin build/bin_${n}_seed$seed
             done

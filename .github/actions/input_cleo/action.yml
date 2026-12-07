@@ -1,0 +1,28 @@
+name: input CLEO
+description: generate input files with cleopy and upload everything written to build/
+
+inputs:
+  name:
+    description: name of the uploaded artifact
+    required: true
+  command:
+    description: command that creates the input files in build/
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Setup cleopy
+      uses: ./.github/actions/setup_cleopy
+
+    - name: Input Files
+      shell: bash
+      run: ${{ inputs.command }}
+
+    - name: Upload Input Files
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ inputs.name }}
+        path: build/
+        if-no-files-found: error
+        retention-days: 1
