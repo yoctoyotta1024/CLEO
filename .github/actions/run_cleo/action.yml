@@ -51,7 +51,7 @@ runs:
     - name: Download Executable
       uses: actions/download-artifact@v8
       with:
-        name: ${{ inputs.target }}
+        name: build_${{ inputs.target }}
         path: build/examples
 
     - name: Download Input Files

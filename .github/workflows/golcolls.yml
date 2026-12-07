@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/input_cleo
         with:
-          name: golcolls_inputs
+          name: inputs_golcolls
           command: >-
             uv run python examples/boxmodelcollisions/shima2009.py ${PWD} ${PWD}/build
             examples/boxmodelcollisions/src/config/shima2009_config.yaml
@@ -34,9 +34,9 @@ jobs:
         with:
           target: golcolls
           config: build/tmp/shima2009_golovin_config.yaml
-          input_artifact: golcolls_inputs
+          input_artifact: inputs_golcolls
           nseeds: 30
-          output_artifact: golcolls_runs
+          output_artifact: run_golcolls
 
   analysis_plot:
     name: analysis:plot
@@ -46,9 +46,9 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/plot_cleo
         with:
-          name: golovin_plots
-          input_artifact: golcolls_inputs
-          run_artifact: golcolls_runs
+          name: result_golcolls_plot
+          input_artifact: inputs_golcolls
+          run_artifact: run_golcolls
           script: examples/boxmodelcollisions/shima2009_plotting.py
           runs: build/bin_1_seed1
           args: >-
