@@ -1,0 +1,41 @@
+name: plot CLEO
+description: run a plotting script once for each run folder and upload the plots
+
+inputs:
+  name:
+    description: name of the uploaded artifact
+    required: true
+  script:
+    description: plotting script, run with uv
+    required: true
+  args:
+    description: arguments for the script; $run is the current run folder
+    default: ""
+  runs:
+    description: run folders to plot, e.g. "build/bin_1_seed*"
+    default: build/bin_*
+  plots:
+    description: plot files to upload
+    default: build/bin_*/*.png
+
+runs:
+  using: composite
+  steps:
+    - name: Setup cleopy
+      uses: ./.github/actions/setup_cleopy
+
+    - name: Plot
+      shell: bash
+      run: |
+        export PYTHONPATH=examples/exampleplotting/plotcleo MPLBACKEND=Agg
+        for run in ${{ inputs.runs }}; do
+          uv run python ${{ inputs.script }} ${{ inputs.args }}
+        done
+
+    - name: Upload Plots
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ inputs.name }}
+        path: ${{ inputs.plots }}
+        if-no-files-found: error
+        retention-days: 7

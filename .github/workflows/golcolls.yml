@@ -36,3 +36,13 @@ jobs:
           config: build/tmp/shima2009_golovin_config.yaml
           input_artifact: golcolls_inputs
           nseeds: 30
+      - uses: ./.github/actions/plot_cleo
+        with:
+          name: golovin_plots
+          script: examples/boxmodelcollisions/shima2009_plotting.py
+          runs: build/bin_1_seed*
+          args: >-
+            --path2CLEO=${PWD} --kernel=golovin --savefigpath=$run
+            --grid_filename=build/share/shima2009_dimlessGBxboundaries.dat
+            --setupfile=$run/shima2009_golovin_setup.txt
+            --dataset=$run/shima2009_golovin_sol.zarr
