@@ -1,10 +1,16 @@
 name: plot CLEO
-description: run a plotting script once for each run folder and upload the plots
+description: download run outputs, run a plotting script once for each run folder, upload the plots
 
 inputs:
   name:
     description: name of the uploaded artifact
     required: true
+  run_artifact:
+    description: name of the artifact with the run outputs, downloaded into build/
+    required: true
+  input_artifact:
+    description: name of an artifact with input files, downloaded into build/
+    default: ""
   script:
     description: plotting script, run with uv
     required: true
@@ -23,6 +29,19 @@ runs:
   steps:
     - name: Setup cleopy
       uses: ./.github/actions/setup_cleopy
+
+    - name: Download Input Files
+      if: inputs.input_artifact != ''
+      uses: actions/download-artifact@v8
+      with:
+        name: ${{ inputs.input_artifact }}
+        path: build
+
+    - name: Download Run Outputs
+      uses: actions/download-artifact@v8
+      with:
+        name: ${{ inputs.run_artifact }}
+        path: build
 
     - name: Plot
       shell: bash

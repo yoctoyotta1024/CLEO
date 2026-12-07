@@ -36,9 +36,19 @@ jobs:
           config: build/tmp/shima2009_golovin_config.yaml
           input_artifact: golcolls_inputs
           nseeds: 30
+          output_artifact: golcolls_runs
+
+  analysis_plot:
+    name: analysis:plot
+    needs: run_x86_gnu
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/plot_cleo
         with:
           name: golovin_plots
+          input_artifact: golcolls_inputs
+          run_artifact: golcolls_runs
           script: examples/boxmodelcollisions/shima2009_plotting.py
           runs: build/bin_1_seed*
           args: >-

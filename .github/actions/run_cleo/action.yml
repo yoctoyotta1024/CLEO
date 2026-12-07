@@ -23,6 +23,9 @@ inputs:
   input_artifact:
     description: name of an artifact from an input job to download into build/
     default: ""
+  output_artifact:
+    description: if set, upload the run outputs (build/bin_*) under this name for analysis jobs
+    default: ""
   input_files:
     description: command that creates the input files
     default: ""
@@ -87,3 +90,13 @@ runs:
       if: inputs.check != ''
       shell: bash
       run: ${{ inputs.check }}
+
+    - name: Upload Run Outputs
+      if: inputs.output_artifact != ''
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ inputs.output_artifact }}
+        path: build/bin_*
+        include-hidden-files: true  # zarr metadata files (.zarray, .zattrs, .zgroup) start with a dot
+        if-no-files-found: error
+        retention-days: 1
