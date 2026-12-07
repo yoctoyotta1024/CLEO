@@ -632,9 +632,10 @@ for all the tests.</p>
 <span class="gp">$ </span>ctest<span class="w"> </span>--test-dir<span class="w"> </span>./build<span class="w"> </span>--output-on-failure
 </pre></div>
 </div>
-<p>To add a new test, write a <code class="docutils literal notranslate"><span class="pre">TEST(...)</span></code> in a new <code class="docutils literal notranslate"><span class="pre">test_xxx.cpp</span></code> file in <code class="docutils literal notranslate"><span class="pre">tests/cpp/</span></code> and add
-the file to <code class="docutils literal notranslate"><span class="pre">cleo_unit_tests</span></code> in <code class="docutils literal notranslate"><span class="pre">tests/cpp/CMakeLists.txt</span></code>. Python tests are in <code class="docutils literal notranslate"><span class="pre">tests/</span></code>
-and are run with <code class="docutils literal notranslate"><span class="pre">pytest</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">pytest</span> <span class="pre">tests/</span></code>.</p>
+<p>To add a new test, write a <code class="docutils literal notranslate"><span class="pre">TEST(...)</span></code> in a new <code class="docutils literal notranslate"><span class="pre">test_xxx.cpp</span></code> file and add the file to
+<code class="docutils literal notranslate"><span class="pre">cleo_unit_tests</span></code> in <code class="docutils literal notranslate"><span class="pre">tests/cpp/CMakeLists.txt</span></code>. The <code class="docutils literal notranslate"><span class="pre">tests/cpp/</span></code> directory mirrors <code class="docutils literal notranslate"><span class="pre">libs/</span></code>,
+i.e. tests for <code class="docutils literal notranslate"><span class="pre">libs/&lt;path&gt;/xxx.cpp</span></code> go in <code class="docutils literal notranslate"><span class="pre">tests/cpp/&lt;path&gt;/test_xxx.cpp</span></code>. Python tests are in
+<code class="docutils literal notranslate"><span class="pre">tests/</span></code> and are run with <code class="docutils literal notranslate"><span class="pre">pytest</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">pytest</span> <span class="pre">tests/</span></code>.</p>
 </section>
 <section id="contributing-to-cleo-s-documentation">
 <span id="contrib-our-docs"></span><h2>Contributing to Cleo’s Documentation<a class="headerlink" href="#contributing-to-cleo-s-documentation" title="Link to this heading">¶</a></h2>
