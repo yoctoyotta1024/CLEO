@@ -16,15 +16,17 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -pedantic -g -gdwarf-4")
 # Set libraries from CLEO to link with executable
 set(CLEOLIBS configuration coupldyn_fromfile cartesiandomain gridboxes initialise runcleo superdrops zarr observers)
 
-# create primary executable "test"
-add_executable(test main.cpp)
+# create primary executable "scratch_main"
+add_executable(scratch_main main.cpp)
 
 # Add directories and link libraries to target
-target_link_libraries(test PRIVATE ${CLEOLIBS} Kokkos::kokkos)
-target_include_directories(test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(scratch_main PRIVATE ${CLEOLIBS})
+target_link_libraries(scratch_main PUBLIC Kokkos::kokkos)
+target_include_directories(scratch_main PRIVATE "${CLEO_SOURCE_DIR}/libs") # CLEO libs directory
+target_include_directories(scratch_main PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 
 # set C++ properties for target
-set_target_properties(test PROPERTIES
+set_target_properties(scratch_main PROPERTIES
   CMAKE_CXX_STANDARD_REQUIRED ON
   CMAKE_CXX_EXTENSIONS ON
   CXX_STANDARD 20)

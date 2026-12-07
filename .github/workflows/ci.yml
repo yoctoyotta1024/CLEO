@@ -82,3 +82,7 @@ jobs:
   cleo_python_bindings:
     needs: setup
     uses: ./.github/workflows/cleo_python_bindings.yml
+
+  unit_tests:
+    needs: setup
+    uses: ./.github/workflows/unit_tests.yml
