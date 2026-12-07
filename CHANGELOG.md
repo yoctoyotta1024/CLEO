@@ -2,6 +2,20 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.79.0](https://github.com/yoctoyotta1024/CLEO/compare/f8d39eecc717f7fa890860e64ca970f079436eca..v0.79.0) - 2026-12-07
+#### Features
+- googletest cmake + skeleton - ([d10f746](https://github.com/yoctoyotta1024/CLEO/commit/d10f746c4fb6c33b7973c8f3436bb396cb8f1056)) - Harshada Balasubramanian
+#### Documentation
+- unit tests with GoogleTest in contributing guide - ([f1c0cbc](https://github.com/yoctoyotta1024/CLEO/commit/f1c0cbcd2c6e40ef11180073d4a3d9a499b22c11)) - Harshada Balasubramanian
+#### Build system
+- pin GoogleTest download with SHA256 - ([b090fc1](https://github.com/yoctoyotta1024/CLEO/commit/b090fc1f3bd9692ca06206111868c50b63f07037)) - Harshada Balasubramanian
+#### Continuous Integration
+- run C++ unit tests with ctest - ([6bf8d9d](https://github.com/yoctoyotta1024/CLEO/commit/6bf8d9d6e49a7ecff1e1e30d693de816622f5ebc)) - Harshada Balasubramanian
+#### Refactoring
+- (**roughpaper**) rename scratch target from test to scratch_main - ([f8d39ee](https://github.com/yoctoyotta1024/CLEO/commit/f8d39eecc717f7fa890860e64ca970f079436eca)) - Harshada Balasubramanian
+
+- - -
+
 ## [v0.78.3](https://github.com/yoctoyotta1024/CLEO/compare/61f8ae51b6945e3a94f15284d319c2ae76c4fb51..v0.78.3) - 2026-12-07
 #### Bug Fixes
 - (**ci**) separate setup job, restore YAC cache in compile_cleo - ([b208846](https://github.com/yoctoyotta1024/CLEO/commit/b20884616faf4b56812fb4ad4593c3e21257de01)) - Harshada Balasubramanian
