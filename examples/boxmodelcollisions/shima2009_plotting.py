@@ -14,8 +14,8 @@ https://opensource.org/licenses/BSD-3-Clause
 -----
 File Description:
 Script for plotting results of CLEO 0-D box model for collisions
-using the Golovin or Hydrodynamic (Simmel et al. 2002) kernel
-comparably to Shima et al. 2009 Fig. 2
+using the Golovin or Hydrodynamic (Long 1974 piecewise polynomial approximation)
+kernel comparably to Shima et al. 2009 Fig. 2
 """
 
 
@@ -59,7 +59,7 @@ def parse_arguments():
     parser.add_argument(
         "--kernel",
         type=str,
-        choices=["golovin", "simmel1", "simmel2"],
+        choices=["golovin", "hydro1", "hydro2"],
         help="name of kernel example to plot",
         default="golovin",
     )
@@ -114,7 +114,7 @@ def plot_shima2009_plot_validation_figure(
 
 
 def main(path2CLEO, savefigpath, grid_filename, setupfile, dataset, kernel):
-    if "golovin" == kernel or "simmel1" == kernel:
+    if "golovin" == kernel or "hydro1" == kernel:
         numconc = 2**23  # total no. conc of real droplets [m^-3]
         volexpr0 = 30.531e-6  # peak of volume exponential distribution [m]
         smoothsigconst = 0.62
@@ -123,11 +123,11 @@ def main(path2CLEO, savefigpath, grid_filename, setupfile, dataset, kernel):
             t2plts = [0, 1200, 2400, 3600]
             withgol, plotwitherr = True, True
             savename = savefigpath / "golovin_validation.png"
-        elif "simmel1" == kernel:
+        elif "hydro1" == kernel:
             t2plts = [0, 600, 1200, 1800]
             withgol, plotwitherr = False, False
             savename = savefigpath / "hydro_validation_1.png"
-    elif "simmel2" == kernel:
+    elif "hydro2" == kernel:
         numconc = 27 * 2**23  # total no. conc of real droplets [m^-3]
         volexpr0 = 10.117e-6  # peak of volume exponential distribution [m]
         smoothsigconst = 1.0
@@ -137,7 +137,7 @@ def main(path2CLEO, savefigpath, grid_filename, setupfile, dataset, kernel):
         savename = savefigpath / "hydro_validation_2.png"
     else:
         raise ValueError(
-            "kernel for examples not recognised, please choose from: golovin, simmel1 or simmel2"
+            "kernel for examples not recognised, please choose from: golovin, hydro1 or hydro2"
         )
 
     plot_shima2009_plot_validation_figure(

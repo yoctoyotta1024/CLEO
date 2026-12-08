@@ -43,7 +43,7 @@ parser.add_argument(
 parser.add_argument(
     "--kernels",
     nargs="*",
-    choices=["golovin", "simmel1", "simmel2"],
+    choices=["golovin", "hydro1", "hydro2"],
     type=str,
     help="kernel examples to run",
 )
@@ -96,8 +96,8 @@ if "golovin" in kernels:
     }
     kernel_configs[k] = [cf, cp]
 
-if "simmel1" in kernels:
-    k = "simmel1"
+if "hydro1" in kernels:
+    k = "hydro1"
     cf = path2build / "tmp" / f"shima2009_{k}_config.yaml"
     cp = {
         "constants_filename": str(path2CLEO / "libs" / "cleoconstants.hpp"),
@@ -110,8 +110,8 @@ if "simmel1" in kernels:
     }
     kernel_configs[k] = [cf, cp]
 
-if "simmel2" in kernels:
-    k = "simmel2"
+if "hydro2" in kernels:
+    k = "hydro2"
     cf = path2build / "tmp" / f"shima2009_{k}_config.yaml"
     cp = {
         "constants_filename": str(path2CLEO / "libs" / "cleoconstants.hpp"),
@@ -126,8 +126,8 @@ if "simmel2" in kernels:
 
 executables = {
     "golovin": "golcolls",
-    "simmel1": "simmelcolls",
-    "simmel2": "simmelcolls",
+    "hydro1": "long1974colls",
+    "hydro2": "long1974colls",
 }
 
 
