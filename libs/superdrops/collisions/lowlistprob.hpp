@@ -24,7 +24,7 @@
 #include <Kokkos_Core.hpp>
 
 #include "./collisionkinetics.hpp"
-#include "./simmelhydroprob.hpp"
+#include "./long1974prob.hpp"
 #include "superdrops/superdrop.hpp"
 
 /*
@@ -32,19 +32,17 @@
  * Shima et al. 2009 equation 3, prob_jk = K(drop1, drop2) * delta_t/delta_vol.
  * Here K(drop1, drop2) is the hydrodynamic kernel with efficiency,
  * eff = colleff * coaleff, where:
- * - colleff = Long's collision efficiency as given by equation 13 of Simmel et al. 2002.
+ * - colleff = Long's collision efficiency as given by equation 11 of Long 1974.
  * - coaleff = Low and List 1982(a), equations (4.5) and (4.6) (see also McFarquhar 2004).
  */
 template <VelocityFormula TerminalVelocity>
 struct LowListCoalProb {
  private:
-  SimmelHydroProb simmelprob;
+  Long1974Prob long1974prob;
   TerminalVelocity terminalv;
 
-  /* returns coaleff, the coalescence efficiency
-  of two droplets (given that they have collided)
-  according to equations (4.5) and (4.6)
-  Low and List 1982(a) */
+  /* returns coaleff, the coalescence efficiency of two droplets (given that they have collided)
+  according to equations (4.5) and (4.6) Low and List 1982(a) */
   KOKKOS_FUNCTION
   double coaleff(const Superdrop& drop1, const Superdrop& drop2) const {
     constexpr double aconst = 0.778;
@@ -68,9 +66,8 @@ struct LowListCoalProb {
     }
   }
 
-  /* returns the exponential factor in eqn 4.5
-  Low and List 1982(a) given the total collision energy,
-  etot [J] and equivalent surface energy, surf_c [J] */
+  /* returns the exponential factor in eqn 4.5 Low and List 1982(a) given the
+  total collision energy, etot [J] and equivalent surface energy, surf_c [J] */
   KOKKOS_FUNCTION
   double expon(const double etot, const double surf_c) const {
     constexpr double bconst = -2.62e6;  // [J^-2]
@@ -93,7 +90,7 @@ struct LowListCoalProb {
   }
 
  public:
-  explicit LowListCoalProb(TerminalVelocity tv) : simmelprob(), terminalv(tv) {}
+  explicit LowListCoalProb(TerminalVelocity tv) : long1974prob(), terminalv(tv) {}
 
   KOKKOS_FUNCTION
   double get_coaleff(const Superdrop& drop1, const Superdrop& drop2) const {
@@ -101,19 +98,18 @@ struct LowListCoalProb {
   }
 
   KOKKOS_FUNCTION
-  double get_simmelprob(const Superdrop& drop1, const Superdrop& drop2, const double DELT,
-                        const double VOLUME) const {
-    return simmelprob(drop1, drop2, DELT, VOLUME);
+  double get_long1974prob(const Superdrop& drop1, const Superdrop& drop2, const double DELT,
+                          const double VOLUME) const {
+    return long1974prob(drop1, drop2, DELT, VOLUME);
   }
 
-  /* returns probability of collision-coalescence for a
-  pair of droplets according to Long's formulation of the
-  hydrodynamic kernel for the collision probability modified
+  /* returns probability of collision-coalescence for a pair of droplets according to
+  Long's formulation of the hydrodynamic kernel for the collision probability modified
   by the coalescence efficiency from Low and List 1982(a). */
   KOKKOS_FUNCTION
   double operator()(const Superdrop& drop1, const Superdrop& drop2, const double DELT,
                     const double VOLUME) const {
-    return simmelprob(drop1, drop2, DELT, VOLUME) * coaleff(drop1, drop2);
+    return long1974prob(drop1, drop2, DELT, VOLUME) * coaleff(drop1, drop2);
   }
 };
 
@@ -122,7 +118,7 @@ struct LowListCoalProb {
  * Shima et al. 2009 equation 3, prob_jk = K(drop1, drop2) * delta_t/delta_vol.
  * Here K(drop1, drop2) is the hydrodynamic kernel with efficiency,
  * eff = colleff * coaleff, where:
- * - colleff = Long's collision efficiency as given by equation 13 of Simmel et al. 2002.
+ * - colleff = Long's collision efficiency as given by equation 11 of Long 1974.
  * - bueff = breakup efficiency, bueff = 1-coaleff, where coaleff is from equations (4.5) and
  * (4.6) of  Low and List 1982(a) (see also McFarquhar 2004).
  */
@@ -134,16 +130,15 @@ struct LowListBuProb {
  public:
   explicit LowListBuProb(TerminalVelocity tv) : ll(tv) {}
 
-  /* returns probability of collision-coalescence for a
-  pair of droplets according to Long's formulation of the
-  hydrodynamic kernel for the collision probability modified
+  /* returns probability of collision-coalescence for a pair of droplets according to
+  Long's formulation of the hydrodynamic kernel for the collision probability modified
   by the coalescence efficiency from Low and List 1982(a). */
   KOKKOS_FUNCTION
   double operator()(const Superdrop& drop1, const Superdrop& drop2, const double DELT,
                     const double VOLUME) const {
     const auto bueff = double{1.0 - ll.get_coaleff(drop1, drop2)};
-    const auto simmelprob = double{ll.get_simmelprob(drop1, drop2, DELT, VOLUME)};
-    return simmelprob * bueff;
+    const auto long1974prob = double{ll.get_long1974prob(drop1, drop2, DELT, VOLUME)};
+    return long1974prob * bueff;
   }
 };
 
