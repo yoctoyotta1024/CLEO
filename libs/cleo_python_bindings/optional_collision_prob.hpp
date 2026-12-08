@@ -69,8 +69,8 @@ class OptionalCollisionProb {
   }
 
  public:
-  /* default OptionalCollisionProb is Long1974Prob */
-  OptionalCollisionProb() : OptionalCollisionProb("long1974", 0.0) {}
+  /* default OptionalCollisionProb is SimmelHydroProb */
+  OptionalCollisionProb() : OptionalCollisionProb("simmel2002", 0.0) {}
 
   /**
    * @param kernel_name The name of the kernel to use (see
