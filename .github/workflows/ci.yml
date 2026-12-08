@@ -31,9 +31,9 @@ jobs:
     needs: setup
     uses: ./.github/workflows/golcolls.yml
 
-  longcolls:
+  simmelcolls:
     needs: setup
-    uses: ./.github/workflows/longcolls.yml
+    uses: ./.github/workflows/simmelcolls.yml
 
   lowlistcolls:
     needs: setup

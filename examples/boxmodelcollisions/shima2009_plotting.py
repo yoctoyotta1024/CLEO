@@ -13,8 +13,9 @@ License: BSD 3-Clause "New" or "Revised" License
 https://opensource.org/licenses/BSD-3-Clause
 -----
 File Description:
-Script for plotting results of CLEO 0-D box model for collisions using the
-Golovin or Long (hydrodynamic) kernel in a way comparable to Shima et al. 2009 Fig. 2
+Script for plotting results of CLEO 0-D box model for collisions
+using the Golovin or Hydrodynamic (Simmel et al. 2002) kernel
+comparably to Shima et al. 2009 Fig. 2
 """
 
 
@@ -58,7 +59,7 @@ def parse_arguments():
     parser.add_argument(
         "--kernel",
         type=str,
-        choices=["golovin", "long1", "long2"],
+        choices=["golovin", "simmel1", "simmel2"],
         help="name of kernel example to plot",
         default="golovin",
     )
@@ -113,7 +114,7 @@ def plot_shima2009_plot_validation_figure(
 
 
 def main(path2CLEO, savefigpath, grid_filename, setupfile, dataset, kernel):
-    if "golovin" == kernel or "long1" == kernel:
+    if "golovin" == kernel or "simmel1" == kernel:
         numconc = 2**23  # total no. conc of real droplets [m^-3]
         volexpr0 = 30.531e-6  # peak of volume exponential distribution [m]
         smoothsigconst = 0.62
@@ -122,21 +123,21 @@ def main(path2CLEO, savefigpath, grid_filename, setupfile, dataset, kernel):
             t2plts = [0, 1200, 2400, 3600]
             withgol, plotwitherr = True, True
             savename = savefigpath / "golovin_validation.png"
-        elif "long1" == kernel:
+        elif "simmel1" == kernel:
             t2plts = [0, 600, 1200, 1800]
             withgol, plotwitherr = False, False
-            savename = savefigpath / "long_validation_1.png"
-    elif "long2" == kernel:
+            savename = savefigpath / "hydro_validation_1.png"
+    elif "simmel2" == kernel:
         numconc = 27 * 2**23  # total no. conc of real droplets [m^-3]
         volexpr0 = 10.117e-6  # peak of volume exponential distribution [m]
         smoothsigconst = 1.0
         xlims = [1, 5000]
         t2plts = [0, 1200, 1800, 2400, 3600]
         withgol, plotwitherr = False, False
-        savename = savefigpath / "long_validation_2.png"
+        savename = savefigpath / "hydro_validation_2.png"
     else:
         raise ValueError(
-            "kernel for examples not recognised, please choose from: golovin, long1 or long2"
+            "kernel for examples not recognised, please choose from: golovin, simmel1 or simmel2"
         )
 
     plot_shima2009_plot_validation_figure(

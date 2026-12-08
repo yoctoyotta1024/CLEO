@@ -1,4 +1,4 @@
-name: longcolls
+name: simmelcolls
 
 on: workflow_call
 
@@ -9,4 +9,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/compile_cleo
-        with: { target: longcolls }
+        with: { target: simmelcolls }

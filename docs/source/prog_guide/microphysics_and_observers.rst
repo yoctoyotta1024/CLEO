@@ -139,8 +139,8 @@ This is (lightly trimmed) real code from ``examples/rainshaft1d/src/main_rshaft1
           Condensation(tsteps.get_condstep(), &step2dimlesstime, c.do_alter_thermo, c.maxniters,
                        c.rtol, c.atol, c.MINSUBTSTEP, &realtime2dimless);
 
-      // (2) collision-coalescence, with Long's hydrodynamic collision efficiency, and its own
-      //     (in general different) constant sub-timestep
+      // (2) collision-coalescence, with Long's hydrodynamic collision efficiency, according to
+      //     Simmel et al. 2002, and its own (in general different) constant sub-timestep
       const PairProbability auto coalprob =
           SimmelHydroProb(config.get_coalescence().constcoaleff.coaleff);
       const MicrophysicalProcess auto colls =

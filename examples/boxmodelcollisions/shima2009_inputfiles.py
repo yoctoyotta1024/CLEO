@@ -13,8 +13,9 @@ License: BSD 3-Clause "New" or "Revised" License
 https://opensource.org/licenses/BSD-3-Clause
 -----
 File Description:
-Script for generating input files for CLEO 0-D box model for collisions using the
-Golovin or Long (hydrodynamic) kernel in a way comparable to Shima et al. 2009 Fig. 2
+Script for generating input files for CLEO 0-D box model for collisions
+using the Golovin or Hydrodynamic (Simmel et al. 2002) kernel
+comparably to Shima et al. 2009 Fig. 2
 """
 
 
@@ -37,7 +38,7 @@ def parse_arguments():
     parser.add_argument(
         "kernel",
         type=str,
-        choices=["golovin", "long1", "long2"],
+        choices=["golovin", "simmel1", "simmel2"],
         help="kernel example to run",
     )
     parser.add_argument(
@@ -219,7 +220,7 @@ def main(
 
     ### ----- write initial superdroplets binary ----- ###
     if gen_supers:
-        if "golovin" == kernel or "long1" == kernel:
+        if "golovin" == kernel or "simmel1" == kernel:
             initial_superdroplet_conditions_for_setup(
                 path2CLEO,
                 config_filename,
@@ -232,7 +233,7 @@ def main(
                 savelabel=f"_{kernel}",
                 gbxs2plt=SDgbxs2plt,
             )
-        elif "long2" == kernel:
+        elif "simmel2" == kernel:
             initial_superdroplet_conditions_for_setup(
                 path2CLEO,
                 config_filename,
@@ -247,7 +248,7 @@ def main(
             )
         else:
             raise ValueError(
-                "kernel for examples not recognised, please choose from: golovin, long1 or long2"
+                "kernel for examples not recognised, please choose from: golovin, simmel1 or simmel2"
             )
 
 

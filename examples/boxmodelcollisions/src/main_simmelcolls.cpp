@@ -3,7 +3,7 @@
  *
  *
  * ----- CLEO -----
- * File: main_longcolls.cpp
+ * File: main_simmelcolls.cpp
  * Project: src
  * Created Date: Thursday 12th October 2023
  * Author: Clara Bayley (CB)
@@ -13,16 +13,17 @@
  * https://opensource.org/licenses/BSD-3-Clause
  * -----
  * File Description:
- * runs the CLEO super-droplet model (SDM) for 0-D box model with Long's kernel.
+ * runs the CLEO super-droplet model (SDM) for 0-D box model with
+ * Long's hydrodynamic kernel according to Simmel et al. 2002
  * After make/compiling, execute for example via:
- * ./src/longcolls ../src/config/config.yaml
+ * ./src/simmelcolls ../src/config/config.yaml
  */
 
 #include "./main_impl.hpp"
 #include "superdrops/collisions/coalescence.hpp"
 #include "superdrops/collisions/simmelhydroprob.hpp"
 
-struct LongHydroCreateMicrophysics {
+struct SimmelHydroCreateMicrophysics {
   inline MicrophysicalProcess auto operator()(const Config& config, const Timesteps& tsteps) const {
     const PairProbability auto prob = SimmelHydroProb();  // assumes coaleff = 1.0
     const MicrophysicalProcess auto colls = CollCoal(tsteps.get_collstep(), &step2realtime, prob);
@@ -31,5 +32,5 @@ struct LongHydroCreateMicrophysics {
 };
 
 int main(int argc, char* argv[]) {
-  return generic_microphysics_main(argc, argv, LongHydroCreateMicrophysics{});
+  return generic_microphysics_main(argc, argv, SimmelHydroCreateMicrophysics{});
 }

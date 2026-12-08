@@ -14,7 +14,7 @@ https://opensource.org/licenses/BSD-3-Clause
 -----
 File Description:
 Script generates input files, runs CLEO 0-D box model executables for collisions
-with selected collision kernels (e.g. Golovin's or Long's) to create data.
+with selected collision kernels (e.g. Golovin's or Hydrodynamic) to create data.
 Then plots results comparable to Shima et al. 2009 Fig. 2
 """
 
@@ -43,7 +43,7 @@ parser.add_argument(
 parser.add_argument(
     "--kernels",
     nargs="*",
-    choices=["golovin", "long1", "long2"],
+    choices=["golovin", "simmel1", "simmel2"],
     type=str,
     help="kernel examples to run",
 )
@@ -96,8 +96,8 @@ if "golovin" in kernels:
     }
     kernel_configs[k] = [cf, cp]
 
-if "long1" in kernels:
-    k = "long1"
+if "simmel1" in kernels:
+    k = "simmel1"
     cf = path2build / "tmp" / f"shima2009_{k}_config.yaml"
     cp = {
         "constants_filename": str(path2CLEO / "libs" / "cleoconstants.hpp"),
@@ -110,8 +110,8 @@ if "long1" in kernels:
     }
     kernel_configs[k] = [cf, cp]
 
-if "long2" in kernels:
-    k = "long2"
+if "simmel2" in kernels:
+    k = "simmel2"
     cf = path2build / "tmp" / f"shima2009_{k}_config.yaml"
     cp = {
         "constants_filename": str(path2CLEO / "libs" / "cleoconstants.hpp"),
@@ -126,8 +126,8 @@ if "long2" in kernels:
 
 executables = {
     "golovin": "golcolls",
-    "long1": "longcolls",
-    "long2": "longcolls",
+    "simmel1": "simmelcolls",
+    "simmel2": "simmelcolls",
 }
 
 

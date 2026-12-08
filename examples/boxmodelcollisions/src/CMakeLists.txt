@@ -14,7 +14,7 @@ set(CLEOLIBS configuration gridboxes initialise observers runcleo superdrops zar
 # create primary executable for CLEO uncoupled model golovin kernel box model setup
 add_executable(constcoalcolls EXCLUDE_FROM_ALL "main_constcoalcolls.cpp")
 add_executable(golcolls EXCLUDE_FROM_ALL "main_golcolls.cpp")
-add_executable(longcolls EXCLUDE_FROM_ALL "main_longcolls.cpp")
+add_executable(simmelcolls EXCLUDE_FROM_ALL "main_simmelcolls.cpp")
 add_executable(lowlistcolls EXCLUDE_FROM_ALL "main_lowlistcolls.cpp")
 add_executable(straubcolls EXCLUDE_FROM_ALL "main_straubcolls.cpp")
 add_executable(szakallurbichcolls EXCLUDE_FROM_ALL "main_szakallurbichcolls.cpp")
@@ -23,7 +23,7 @@ add_executable(testikstraubcolls EXCLUDE_FROM_ALL "main_testikstraubcolls.cpp")
 # Add directories and link libraries to target
 target_link_libraries(constcoalcolls PRIVATE cartesiandomain "${CLEOLIBS}")
 target_link_libraries(golcolls PRIVATE cartesiandomain "${CLEOLIBS}")
-target_link_libraries(longcolls PRIVATE cartesiandomain "${CLEOLIBS}")
+target_link_libraries(simmelcolls PRIVATE cartesiandomain "${CLEOLIBS}")
 target_link_libraries(lowlistcolls PRIVATE cartesiandomain "${CLEOLIBS}")
 target_link_libraries(straubcolls PRIVATE cartesiandomain "${CLEOLIBS}")
 target_link_libraries(szakallurbichcolls PRIVATE cartesiandomain "${CLEOLIBS}")
@@ -31,7 +31,7 @@ target_link_libraries(testikstraubcolls PRIVATE cartesiandomain "${CLEOLIBS}")
 
 target_link_libraries(constcoalcolls PRIVATE Kokkos::kokkos)
 target_link_libraries(golcolls PRIVATE Kokkos::kokkos)
-target_link_libraries(longcolls PRIVATE Kokkos::kokkos)
+target_link_libraries(simmelcolls PRIVATE Kokkos::kokkos)
 target_link_libraries(lowlistcolls PRIVATE Kokkos::kokkos)
 target_link_libraries(straubcolls PRIVATE Kokkos::kokkos)
 target_link_libraries(szakallurbichcolls PRIVATE Kokkos::kokkos)
@@ -49,7 +49,7 @@ set_target_properties(golcolls PROPERTIES
   CMAKE_CXX_STANDARD_REQUIRED ON
   CMAKE_CXX_EXTENSIONS ON
   CXX_STANDARD 20)
-set_target_properties(longcolls PROPERTIES
+set_target_properties(simmelcolls PROPERTIES
   CMAKE_CXX_STANDARD_REQUIRED ON
   CMAKE_CXX_EXTENSIONS ON
   CXX_STANDARD 20)
