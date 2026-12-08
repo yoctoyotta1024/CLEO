@@ -21,16 +21,19 @@
 
 #include <pybind11/pybind11.h>
 
+#include <cmath>
 #include <iostream>
 #include <limits>
+#include <stdexcept>
+#include <string>
 
 #include "../cleoconstants.hpp"
 #include "./cleo_python_bindings_aliases.hpp"
+#include "./optional_collision_prob.hpp"
 #include "configuration/config.hpp"
 #include "initialise/timesteps.hpp"
 #include "superdrops/collisions/coalescence.hpp"
 #include "superdrops/collisions/collisions.hpp"
-#include "superdrops/collisions/simmelhydroprob.hpp"
 #include "superdrops/condensation.hpp"
 #include "superdrops/microphysicalprocess.hpp"
 #include "superdrops/motion.hpp"

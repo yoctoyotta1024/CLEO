@@ -207,6 +207,8 @@ struct OptionalConfigParams {
         false;                        /**< true enables terminal velocity in superdroplet motion */
     bool enable_condensation = false; /**< true enables condensation in microphysics */
     bool enable_collisions = false;   /**< true enables collisions in microphysics */
+    /* collision-coalescence kernel: "simmel2002", "long1974" or "consteffhydro" */
+    std::string collision_kernel = "long1974";
     struct Observers {
       bool time = false;
       bool gbxindex = true;

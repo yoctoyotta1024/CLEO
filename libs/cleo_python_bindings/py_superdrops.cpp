@@ -60,12 +60,20 @@ pyca::micro_all create_microphysical_process(const Config& config, const Timeste
                         c.rtol, c.atol, c.MINSUBTSTEP, &realtime2dimless);
   }
 
-  const PairProbability auto collcoalprob = SimmelHydroProb();  // assumes coaleff = 1.0
+  /* collision-coalescence kernel chosen from config (all assume coaleff = 1.0) */
+  const auto collision_kernel = python_bindings_config.collision_kernel;
+  const auto colleff = config.get_collisions().constcolleff.colleff;
+  if (collision_kernel == "consteffhydro" && std::isnan(colleff)) {
+    throw std::invalid_argument(
+        "consteffhydro collision kernel requires microphysics colleff collisions parameter");
+  }
+  const PairProbability auto collcoalprob = OptionalCollisionProb(collision_kernel, colleff);
   const MicrophysicsFunc auto no_colls =
-      DoCollisions<SimmelHydroProb, DoCoalescence>(0.0, collcoalprob, DoCoalescence{});
+      DoCollisions<OptionalCollisionProb, DoCoalescence>(0.0, collcoalprob, DoCoalescence{});
   MicrophysicalProcess auto colls = ConstTstepMicrophysics(LIMITVALUES::uintmax, no_colls);
   if (python_bindings_config.enable_collisions) {
-    std::cout << "Adding collision-coalescence (with random seed) to microphysical process\n";
+    std::cout << "Adding collision-coalescence (with random seed) to microphysical process with "
+              << collision_kernel << " kernel\n";
     colls = CollCoal(tsteps.get_collstep(), &step2realtime, collcoalprob);
   }
 
