@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html"><link rel="next" title="Low List Prob" href="lowlistprob.html"><link rel="prev" title="Hydrodynamic Prob" href="hydrodynamicprob.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Long Hydro Prob - Cleo 0.X.Y documentation</title>
+        <title>Simmel Hydro Prob - Cleo 0.X.Y documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -327,7 +327,7 @@
 <li class="toctree-l4"><a class="reference internal" href="constprob.html">Const Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="golovinprob.html">Golovin Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="hydrodynamicprob.html">Hydrodynamic Prob</a></li>
-<li class="toctree-l4 current current-page"><a class="current reference internal" href="#">Long Hydro Prob</a></li>
+<li class="toctree-l4 current current-page"><a class="current reference internal" href="#">Simmel Hydro Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="lowlistprob.html">Low List Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="shuffle.html">Thread-Safe Superdroplet Shuffling Algorithms</a></li>
 <li class="toctree-l4"><a class="reference internal" href="urbg.html">Randomness Generation</a></li>
@@ -482,7 +482,7 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="../../../_sources/libs/superdrops/collisions/longhydroprob.rst.txt" title="View this page">
+  <a class="muted-link" href="../../../_sources/libs/superdrops/collisions/simmelhydroprob.rst.txt" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
@@ -500,51 +500,51 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="long-hydro-prob">
-<h1>Long Hydro Prob<a class="headerlink" href="#long-hydro-prob" title="Link to this heading">¶</a></h1>
-<p>Header file: <code class="docutils literal notranslate"><span class="pre">&lt;libs/superdrops/collisions/longhydroprob.hpp&gt;</span></code>
-<a class="reference external" href="https://github.com/yoctoyotta1024/CLEO/blob/main/libs/superdrops/collisions/longhydroprob.hpp">[source]</a></p>
+          <section id="simmel-hydro-prob">
+<h1>Simmel Hydro Prob<a class="headerlink" href="#simmel-hydro-prob" title="Link to this heading">¶</a></h1>
+<p>Header file: <code class="docutils literal notranslate"><span class="pre">&lt;libs/superdrops/collisions/simmelhydroprob.hpp&gt;</span></code>
+<a class="reference external" href="https://github.com/yoctoyotta1024/CLEO/blob/main/libs/superdrops/collisions/simmelhydroprob.hpp">[source]</a></p>
 <p>A <code class="docutils literal notranslate"><span class="pre">PairProbability</span></code> (see <a class="reference internal" href="collisions.html"><span class="doc">Collisions</span></a>) kernel implementing Long’s hydrodynamic collision
-kernel.</p>
+kernel according to Simmel et al. 2002.</p>
 <dl class="cpp struct">
-<dt class="sig sig-object cpp" id="_CPPv413LongHydroProb">
-<span id="_CPPv313LongHydroProb"></span><span id="_CPPv213LongHydroProb"></span><span id="LongHydroProb"></span><span class="target" id="structLongHydroProb"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LongHydroProb</span></span></span><a class="headerlink" href="#_CPPv413LongHydroProb" title="Link to this definition">¶</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv415SimmelHydroProb">
+<span id="_CPPv315SimmelHydroProb"></span><span id="_CPPv215SimmelHydroProb"></span><span id="SimmelHydroProb"></span><span class="target" id="structSimmelHydroProb"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SimmelHydroProb</span></span></span><a class="headerlink" href="#_CPPv415SimmelHydroProb" title="Link to this definition">¶</a><br /></dt>
 <dd><div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N13LongHydroProb13LongHydroProbEv">
-<span id="_CPPv3N13LongHydroProb13LongHydroProbEv"></span><span id="_CPPv2N13LongHydroProb13LongHydroProbEv"></span><span id="LongHydroProb::LongHydroProb"></span><span class="target" id="structLongHydroProb_1aafa42692e6bec2f5ab3c7dbc71ec578e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LongHydroProb</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N13LongHydroProb13LongHydroProbEv" title="Link to this definition">¶</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N15SimmelHydroProb15SimmelHydroProbEv">
+<span id="_CPPv3N15SimmelHydroProb15SimmelHydroProbEv"></span><span id="_CPPv2N15SimmelHydroProb15SimmelHydroProbEv"></span><span id="SimmelHydroProb::SimmelHydroProb"></span><span class="target" id="structSimmelHydroProb_1a030d2504505ed13bc2550231b05bc94c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SimmelHydroProb</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N15SimmelHydroProb15SimmelHydroProbEv" title="Link to this definition">¶</a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N13LongHydroProb13LongHydroProbEKd">
-<span id="_CPPv3N13LongHydroProb13LongHydroProbEKd"></span><span id="_CPPv2N13LongHydroProb13LongHydroProbEKd"></span><span id="LongHydroProb::LongHydroProb__doubleC"></span><span class="target" id="structLongHydroProb_1af5d69588b7794e779363c9428316f9e6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LongHydroProb</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">coaleff</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N13LongHydroProb13LongHydroProbEKd" title="Link to this definition">¶</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N15SimmelHydroProb15SimmelHydroProbEKd">
+<span id="_CPPv3N15SimmelHydroProb15SimmelHydroProbEKd"></span><span id="_CPPv2N15SimmelHydroProb15SimmelHydroProbEKd"></span><span id="SimmelHydroProb::SimmelHydroProb__doubleC"></span><span class="target" id="structSimmelHydroProb_1a05c7d4ff98fac1f914a189375bb2a314"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SimmelHydroProb</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">coaleff</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N15SimmelHydroProb15SimmelHydroProbEKd" title="Link to this definition">¶</a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4NK13LongHydroProbclERK9SuperdropRK9SuperdropKdKd">
-<span id="_CPPv3NK13LongHydroProbclERK9SuperdropRK9SuperdropKdKd"></span><span id="_CPPv2NK13LongHydroProbclERK9SuperdropRK9SuperdropKdKd"></span><span id="LongHydroProb::call-operator__SuperdropCR.SuperdropCR.doubleC.doubleCC"></span><span class="target" id="structLongHydroProb_1aacc9f50af8aba0645e30c514eaf62b50"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">()</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../superdrop.html#_CPPv49Superdrop" title="Superdrop"><span class="n"><span class="pre">Superdrop</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">drop1</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../superdrop.html#_CPPv49Superdrop" title="Superdrop"><span class="n"><span class="pre">Superdrop</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">drop2</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">DELT</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">VOLUME</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK13LongHydroProbclERK9SuperdropRK9SuperdropKdKd" title="Link to this definition">¶</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4NK15SimmelHydroProbclERK9SuperdropRK9SuperdropKdKd">
+<span id="_CPPv3NK15SimmelHydroProbclERK9SuperdropRK9SuperdropKdKd"></span><span id="_CPPv2NK15SimmelHydroProbclERK9SuperdropRK9SuperdropKdKd"></span><span id="SimmelHydroProb::call-operator__SuperdropCR.SuperdropCR.doubleC.doubleCC"></span><span class="target" id="structSimmelHydroProb_1af6643f9a599a3ac92dc2ba5b51c4f369"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">()</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../superdrop.html#_CPPv49Superdrop" title="Superdrop"><span class="n"><span class="pre">Superdrop</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">drop1</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../superdrop.html#_CPPv49Superdrop" title="Superdrop"><span class="n"><span class="pre">Superdrop</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">drop2</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">DELT</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">VOLUME</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK15SimmelHydroProbclERK9SuperdropRK9SuperdropKdKd" title="Link to this definition">¶</a><br /></dt>
 <dd></dd></dl>
 
 </div>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-functions">Private Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4NK13LongHydroProb9kerneleffERK9SuperdropRK9Superdrop">
-<span id="_CPPv3NK13LongHydroProb9kerneleffERK9SuperdropRK9Superdrop"></span><span id="_CPPv2NK13LongHydroProb9kerneleffERK9SuperdropRK9Superdrop"></span><span id="LongHydroProb::kerneleff__SuperdropCR.SuperdropCRC"></span><span class="target" id="structLongHydroProb_1ac34103814bd5524293c4be58b8022579"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kerneleff</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../superdrop.html#_CPPv49Superdrop" title="Superdrop"><span class="n"><span class="pre">Superdrop</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">drop1</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../superdrop.html#_CPPv49Superdrop" title="Superdrop"><span class="n"><span class="pre">Superdrop</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">drop2</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK13LongHydroProb9kerneleffERK9SuperdropRK9Superdrop" title="Link to this definition">¶</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4NK15SimmelHydroProb9kerneleffERK9SuperdropRK9Superdrop">
+<span id="_CPPv3NK15SimmelHydroProb9kerneleffERK9SuperdropRK9Superdrop"></span><span id="_CPPv2NK15SimmelHydroProb9kerneleffERK9SuperdropRK9Superdrop"></span><span id="SimmelHydroProb::kerneleff__SuperdropCR.SuperdropCRC"></span><span class="target" id="structSimmelHydroProb_1a1cc8e50558aa82acf8921d245a929011"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kerneleff</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../superdrop.html#_CPPv49Superdrop" title="Superdrop"><span class="n"><span class="pre">Superdrop</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">drop1</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../superdrop.html#_CPPv49Superdrop" title="Superdrop"><span class="n"><span class="pre">Superdrop</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">drop2</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK15SimmelHydroProb9kerneleffERK9SuperdropRK9Superdrop" title="Link to this definition">¶</a><br /></dt>
 <dd></dd></dl>
 
 </div>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-members">Private Members</p>
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N13LongHydroProb9hydroprobE">
-<span id="_CPPv3N13LongHydroProb9hydroprobE"></span><span id="_CPPv2N13LongHydroProb9hydroprobE"></span><span id="LongHydroProb::hydroprob__HydrodynamicProb:SimmelTerminalVelocity:"></span><span class="target" id="structLongHydroProb_1aa8001d5f34a7e8037ea12ad58c83f67d"></span><a class="reference internal" href="hydrodynamicprob.html#_CPPv4I_15VelocityFormulaE16HydrodynamicProb" title="HydrodynamicProb"><span class="n"><span class="pre">HydrodynamicProb</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../terminalvelocity.html#_CPPv422SimmelTerminalVelocity" title="SimmelTerminalVelocity"><span class="n"><span class="pre">SimmelTerminalVelocity</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hydroprob</span></span></span><a class="headerlink" href="#_CPPv4N13LongHydroProb9hydroprobE" title="Link to this definition">¶</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N15SimmelHydroProb9hydroprobE">
+<span id="_CPPv3N15SimmelHydroProb9hydroprobE"></span><span id="_CPPv2N15SimmelHydroProb9hydroprobE"></span><span id="SimmelHydroProb::hydroprob__HydrodynamicProb:SimmelTerminalVelocity:"></span><span class="target" id="structSimmelHydroProb_1a107cc10536db4efbec92118245723ab3"></span><a class="reference internal" href="hydrodynamicprob.html#_CPPv4I_15VelocityFormulaE16HydrodynamicProb" title="HydrodynamicProb"><span class="n"><span class="pre">HydrodynamicProb</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../terminalvelocity.html#_CPPv422SimmelTerminalVelocity" title="SimmelTerminalVelocity"><span class="n"><span class="pre">SimmelTerminalVelocity</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hydroprob</span></span></span><a class="headerlink" href="#_CPPv4N15SimmelHydroProb9hydroprobE" title="Link to this definition">¶</a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N13LongHydroProb7coaleffE">
-<span id="_CPPv3N13LongHydroProb7coaleffE"></span><span id="_CPPv2N13LongHydroProb7coaleffE"></span><span id="LongHydroProb::coaleff__double"></span><span class="target" id="structLongHydroProb_1a686f0c9ced726d2b30c1f379a0349174"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">coaleff</span></span></span><a class="headerlink" href="#_CPPv4N13LongHydroProb7coaleffE" title="Link to this definition">¶</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N15SimmelHydroProb7coaleffE">
+<span id="_CPPv3N15SimmelHydroProb7coaleffE"></span><span id="_CPPv2N15SimmelHydroProb7coaleffE"></span><span id="SimmelHydroProb::coaleff__double"></span><span class="target" id="structSimmelHydroProb_1a8bbd7b028fbdde8cd12ef8493aeb0ffe"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">coaleff</span></span></span><a class="headerlink" href="#_CPPv4N15SimmelHydroProb7coaleffE" title="Link to this definition">¶</a><br /></dt>
 <dd></dd></dl>
 
 </div>
@@ -608,14 +608,14 @@ kernel.</p>
         <div class="toc-tree-container">
           <div class="toc-tree">
             <ul>
-<li><a class="reference internal" href="#">Long Hydro Prob</a><ul>
-<li><a class="reference internal" href="#_CPPv413LongHydroProb"><code class="docutils literal notranslate"><span class="pre">LongHydroProb</span></code></a><ul>
-<li><a class="reference internal" href="#_CPPv4N13LongHydroProb13LongHydroProbEv"><code class="docutils literal notranslate"><span class="pre">LongHydroProb()</span></code></a></li>
-<li><a class="reference internal" href="#_CPPv4N13LongHydroProb13LongHydroProbEKd"><code class="docutils literal notranslate"><span class="pre">LongHydroProb()</span></code></a></li>
-<li><a class="reference internal" href="#_CPPv4NK13LongHydroProbclERK9SuperdropRK9SuperdropKdKd"><code class="docutils literal notranslate"><span class="pre">operator()()</span></code></a></li>
-<li><a class="reference internal" href="#_CPPv4NK13LongHydroProb9kerneleffERK9SuperdropRK9Superdrop"><code class="docutils literal notranslate"><span class="pre">kerneleff()</span></code></a></li>
-<li><a class="reference internal" href="#_CPPv4N13LongHydroProb9hydroprobE"><code class="docutils literal notranslate"><span class="pre">hydroprob</span></code></a></li>
-<li><a class="reference internal" href="#_CPPv4N13LongHydroProb7coaleffE"><code class="docutils literal notranslate"><span class="pre">coaleff</span></code></a></li>
+<li><a class="reference internal" href="#">Simmel Hydro Prob</a><ul>
+<li><a class="reference internal" href="#_CPPv415SimmelHydroProb"><code class="docutils literal notranslate"><span class="pre">SimmelHydroProb</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N15SimmelHydroProb15SimmelHydroProbEv"><code class="docutils literal notranslate"><span class="pre">SimmelHydroProb()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N15SimmelHydroProb15SimmelHydroProbEKd"><code class="docutils literal notranslate"><span class="pre">SimmelHydroProb()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK15SimmelHydroProbclERK9SuperdropRK9SuperdropKdKd"><code class="docutils literal notranslate"><span class="pre">operator()()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK15SimmelHydroProb9kerneleffERK9SuperdropRK9Superdrop"><code class="docutils literal notranslate"><span class="pre">kerneleff()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N15SimmelHydroProb9hydroprobE"><code class="docutils literal notranslate"><span class="pre">hydroprob</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N15SimmelHydroProb7coaleffE"><code class="docutils literal notranslate"><span class="pre">coaleff</span></code></a></li>
 </ul>
 </li>
 </ul>

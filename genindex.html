@@ -325,7 +325,7 @@
 <li class="toctree-l4"><a class="reference internal" href="libs/superdrops/collisions/constprob.html">Const Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/superdrops/collisions/golovinprob.html">Golovin Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/superdrops/collisions/hydrodynamicprob.html">Hydrodynamic Prob</a></li>
-<li class="toctree-l4"><a class="reference internal" href="libs/superdrops/collisions/longhydroprob.html">Long Hydro Prob</a></li>
+<li class="toctree-l4"><a class="reference internal" href="libs/superdrops/collisions/simmelhydroprob.html">Simmel Hydro Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/superdrops/collisions/lowlistprob.html">Low List Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/superdrops/collisions/shuffle.html">Thread-Safe Superdroplet Shuffling Algorithms</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/superdrops/collisions/urbg.html">Randomness Generation</a></li>
@@ -2668,22 +2668,10 @@
 </li>
         <li><a href="libs/grids/cartesiandomain/movement/add_supers_to_domain.html#_CPPv4N21LognormalDistribution7numconcE">LognormalDistribution::numconc (C++ member)</a>
 </li>
-        <li><a href="libs/superdrops/collisions/longhydroprob.html#_CPPv413LongHydroProb">LongHydroProb (C++ struct)</a>
-</li>
-        <li><a href="libs/superdrops/collisions/longhydroprob.html#_CPPv4N13LongHydroProb7coaleffE">LongHydroProb::coaleff (C++ member)</a>
-</li>
-        <li><a href="libs/superdrops/collisions/longhydroprob.html#_CPPv4N13LongHydroProb9hydroprobE">LongHydroProb::hydroprob (C++ member)</a>
-</li>
-        <li><a href="libs/superdrops/collisions/longhydroprob.html#_CPPv4NK13LongHydroProb9kerneleffERK9SuperdropRK9Superdrop">LongHydroProb::kerneleff (C++ function)</a>
+        <li><a href="libs/superdrops/collisions/lowlistprob.html#_CPPv4I_15VelocityFormulaE13LowListBuProb">LowListBuProb (C++ struct)</a>
 </li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="libs/superdrops/collisions/longhydroprob.html#_CPPv4N13LongHydroProb13LongHydroProbEKd">LongHydroProb::LongHydroProb (C++ function)</a>, <a href="libs/superdrops/collisions/longhydroprob.html#_CPPv4N13LongHydroProb13LongHydroProbEv">[1]</a>
-</li>
-        <li><a href="libs/superdrops/collisions/longhydroprob.html#_CPPv4NK13LongHydroProbclERK9SuperdropRK9SuperdropKdKd">LongHydroProb::operator() (C++ function)</a>
-</li>
-        <li><a href="libs/superdrops/collisions/lowlistprob.html#_CPPv4I_15VelocityFormulaE13LowListBuProb">LowListBuProb (C++ struct)</a>
-</li>
         <li><a href="libs/superdrops/collisions/lowlistprob.html#_CPPv4N13LowListBuProb2llE">LowListBuProb::ll (C++ member)</a>
 </li>
         <li><a href="libs/superdrops/collisions/lowlistprob.html#_CPPv4N13LowListBuProb13LowListBuProbE16TerminalVelocity">LowListBuProb::LowListBuProb (C++ function)</a>
@@ -2698,13 +2686,13 @@
 </li>
         <li><a href="libs/superdrops/collisions/lowlistprob.html#_CPPv4NK15LowListCoalProb11get_coaleffERK9SuperdropRK9Superdrop">LowListCoalProb::get_coaleff (C++ function)</a>
 </li>
-        <li><a href="libs/superdrops/collisions/lowlistprob.html#_CPPv4NK15LowListCoalProb12get_longprobERK9SuperdropRK9SuperdropKdKd">LowListCoalProb::get_longprob (C++ function)</a>
-</li>
-        <li><a href="libs/superdrops/collisions/lowlistprob.html#_CPPv4N15LowListCoalProb8longprobE">LowListCoalProb::longprob (C++ member)</a>
+        <li><a href="libs/superdrops/collisions/lowlistprob.html#_CPPv4NK15LowListCoalProb14get_simmelprobERK9SuperdropRK9SuperdropKdKd">LowListCoalProb::get_simmelprob (C++ function)</a>
 </li>
         <li><a href="libs/superdrops/collisions/lowlistprob.html#_CPPv4N15LowListCoalProb15LowListCoalProbE16TerminalVelocity">LowListCoalProb::LowListCoalProb (C++ function)</a>
 </li>
         <li><a href="libs/superdrops/collisions/lowlistprob.html#_CPPv4NK15LowListCoalProbclERK9SuperdropRK9SuperdropKdKd">LowListCoalProb::operator() (C++ function)</a>
+</li>
+        <li><a href="libs/superdrops/collisions/lowlistprob.html#_CPPv4N15LowListCoalProb10simmelprobE">LowListCoalProb::simmelprob (C++ member)</a>
 </li>
         <li><a href="libs/superdrops/collisions/lowlistprob.html#_CPPv4NK15LowListCoalProb16sizeratio_factorEKdKd">LowListCoalProb::sizeratio_factor (C++ function)</a>
 </li>
@@ -4119,6 +4107,18 @@
 </li>
         <li><a href="libs/superdrops/collisions/shuffle.html#_CPPv414shuffle_supersRK10TeamMemberK12viewd_supersK13GenRandomPool">shuffle_supers (C++ function)</a>
 </li>
+        <li><a href="libs/superdrops/collisions/simmelhydroprob.html#_CPPv415SimmelHydroProb">SimmelHydroProb (C++ struct)</a>
+</li>
+        <li><a href="libs/superdrops/collisions/simmelhydroprob.html#_CPPv4N15SimmelHydroProb7coaleffE">SimmelHydroProb::coaleff (C++ member)</a>
+</li>
+        <li><a href="libs/superdrops/collisions/simmelhydroprob.html#_CPPv4N15SimmelHydroProb9hydroprobE">SimmelHydroProb::hydroprob (C++ member)</a>
+</li>
+        <li><a href="libs/superdrops/collisions/simmelhydroprob.html#_CPPv4NK15SimmelHydroProb9kerneleffERK9SuperdropRK9Superdrop">SimmelHydroProb::kerneleff (C++ function)</a>
+</li>
+        <li><a href="libs/superdrops/collisions/simmelhydroprob.html#_CPPv4NK15SimmelHydroProbclERK9SuperdropRK9SuperdropKdKd">SimmelHydroProb::operator() (C++ function)</a>
+</li>
+        <li><a href="libs/superdrops/collisions/simmelhydroprob.html#_CPPv4N15SimmelHydroProb15SimmelHydroProbEKd">SimmelHydroProb::SimmelHydroProb (C++ function)</a>, <a href="libs/superdrops/collisions/simmelhydroprob.html#_CPPv4N15SimmelHydroProb15SimmelHydroProbEv">[1]</a>
+</li>
         <li><a href="libs/superdrops/terminalvelocity.html#_CPPv422SimmelTerminalVelocity">SimmelTerminalVelocity (C++ struct)</a>
 </li>
         <li><a href="libs/superdrops/terminalvelocity.html#_CPPv4NK22SimmelTerminalVelocityclERK9Superdrop">SimmelTerminalVelocity::operator() (C++ function)</a>
@@ -4247,14 +4247,14 @@
 </li>
         <li><a href="libs/superdrops/collisions/coalbure_flag.html#_CPPv4N18StraubCoalBuReFlag18StraubCoalBuReFlagE16TerminalVelocity">StraubCoalBuReFlag::StraubCoalBuReFlag (C++ function)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="libs/superdrops/collisions/coalbure_flag.html#_CPPv4N18StraubCoalBuReFlag9terminalvE">StraubCoalBuReFlag::terminalv (C++ member)</a>
 </li>
         <li><a href="libs/observers/streamout_observer.html#_CPPv417StreamOutObserver">StreamOutObserver (C++ struct)</a>
 </li>
         <li><a href="libs/observers/streamout_observer.html#_CPPv4NK17StreamOutObserver18after_timesteppingEv">StreamOutObserver::after_timestepping (C++ function)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="libs/observers/streamout_observer.html#_CPPv4NK17StreamOutObserver13at_start_stepEKjK14viewd_constgbxK20subviewd_constsupers">StreamOutObserver::at_start_step (C++ function)</a>
 </li>
         <li><a href="libs/observers/streamout_observer.html#_CPPv4NK17StreamOutObserver19before_timesteppingEK14viewd_constgbxK20subviewd_constsupers">StreamOutObserver::before_timestepping (C++ function)</a>

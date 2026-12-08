@@ -195,12 +195,12 @@ The Examples
   The plot produced, by default called ``${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/golovin_validation.png``,
   should be similar to Fig.2(a) of Shima et al. 2009 :cite:p:`shima2009`.
 
-  *Long*
+  *Hydrodynamic*
 
   The ``shima2009.py`` example models collision-coalescence using Long's collision efficiency as
   given by equation 13 of Simmel et al. 2002 :cite:`simmel2002`.
 
-  The plot produced, by default called ``${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/long_validation_[X].png``,
+  The plot produced, by default called ``${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/hydro_validation_[X].png``,
   should be similar to Fig.2(b) of Shima et al. 2009 :cite:p:`shima2009`.
 
   *Low and List*
@@ -247,8 +247,8 @@ The Examples
 
       $ scripts/vanilla/cpu.sh all shima2009
 
-    By default the golovin executable and two examples using the long executable will be compiled and
-    run. You can change this by editing ``--kernels golovin long1 long2`` in the ``shima2009`` entry
+    By default the golovin executable and two examples using the simmel executable will be compiled and
+    run. You can change this by editing ``--kernels golovin simmel1 simmel2`` in the ``shima2009`` entry
     of ``scripts/common/examples.sh``.
 
     **Golovin**
@@ -258,14 +258,14 @@ The Examples
     The plot produced, by default called ``${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/golovin_validation.png``, should be
     comparable to Fig.2(a) of Shima et al. 2009 :cite:p:`shima2009`.
 
-    **Long1 and Long2**
+    **Hydro1 and Hydro2**
 
     These examples model collision-coalescence using Long's collision efficiency as given by equation
     13 of Simmel et al. 2002 :cite:`simmel2002`. The two examples use almost identical initial
     conditions and collision timesteps, as in Shima et al. 2009 :cite:p:`shima2009`.
 
-    The plots produced, by default called ``${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/long_validation_1.png`` and
-    ``${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/long_validation_2.png``, should be comparable to
+    The plots produced, by default called ``${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/hydro_validation_1.png`` and
+    ``${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/hydro_validation_2.png``, should be comparable to
     Fig.2(b) and Fig.2(c) of Shima et al. 2009 :cite:p:`shima2009`.
 
   .. dropdown:: b) Breakup
@@ -280,7 +280,7 @@ The Examples
       $ scripts/vanilla/cpu.sh all breakup
 
     By default kernels including collision-coalescence, breakup and rebound will be compiled and
-    run. You can change this by editing ``--kernels long lowlist szakallurbich testikstraub`` in the
+    run. You can change this by editing ``--kernels simmel lowlist szakallurbich testikstraub`` in the
     ``breakup`` entry of ``scripts/common/examples.sh``.
 
 

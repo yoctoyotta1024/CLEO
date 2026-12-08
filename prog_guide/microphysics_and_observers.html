@@ -327,7 +327,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/constprob.html">Const Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/golovinprob.html">Golovin Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/hydrodynamicprob.html">Hydrodynamic Prob</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/longhydroprob.html">Long Hydro Prob</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/simmelhydroprob.html">Simmel Hydro Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/lowlistprob.html">Low List Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/shuffle.html">Thread-Safe Superdroplet Shuffling Algorithms</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/urbg.html">Randomness Generation</a></li>
@@ -620,10 +620,10 @@ and monitors also have their own null elements, <code class="docutils literal no
 <span class="w">      </span><span class="n">Condensation</span><span class="p">(</span><span class="n">tsteps</span><span class="p">.</span><span class="n">get_condstep</span><span class="p">(),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">step2dimlesstime</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">do_alter_thermo</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">maxniters</span><span class="p">,</span>
 <span class="w">                   </span><span class="n">c</span><span class="p">.</span><span class="n">rtol</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">atol</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">MINSUBTSTEP</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">realtime2dimless</span><span class="p">);</span>
 
-<span class="w">  </span><span class="c1">// (2) collision-coalescence, with Long's hydrodynamic collision efficiency, and its own</span>
-<span class="w">  </span><span class="c1">//     (in general different) constant sub-timestep</span>
+<span class="w">  </span><span class="c1">// (2) collision-coalescence, with Long's hydrodynamic collision efficiency, according to</span>
+<span class="w">  </span><span class="c1">//     Simmel et al. 2002, and its own (in general different) constant sub-timestep</span>
 <span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">PairProbability</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">coalprob</span><span class="w"> </span><span class="o">=</span>
-<span class="w">      </span><span class="n">LongHydroProb</span><span class="p">(</span><span class="n">config</span><span class="p">.</span><span class="n">get_coalescence</span><span class="p">().</span><span class="n">constcoaleff</span><span class="p">.</span><span class="n">coaleff</span><span class="p">);</span>
+<span class="w">      </span><span class="n">SimmelHydroProb</span><span class="p">(</span><span class="n">config</span><span class="p">.</span><span class="n">get_coalescence</span><span class="p">().</span><span class="n">constcoaleff</span><span class="p">.</span><span class="n">coaleff</span><span class="p">);</span>
 <span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">MicrophysicalProcess</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">colls</span><span class="w"> </span><span class="o">=</span>
 <span class="w">      </span><span class="n">CollCoal</span><span class="p">(</span><span class="n">tsteps</span><span class="p">.</span><span class="n">get_collstep</span><span class="p">(),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">step2realtime</span><span class="p">,</span><span class="w"> </span><span class="n">coalprob</span><span class="p">);</span>
 
@@ -638,7 +638,7 @@ and monitors also have their own null elements, <code class="docutils literal no
 <li><p><code class="docutils literal notranslate"><span class="pre">Condensation</span></code> is constructed with its own sub-timestep (<code class="docutils literal notranslate"><span class="pre">tsteps.get_condstep()</span></code>) and
 solver tolerances read from the YAML config (see <a class="reference internal" href="tutorial_new_example.html"><span class="doc">Tutorial: Creating a New Cleo Experiment From Scratch</span></a>). It satisfies
 <code class="docutils literal notranslate"><span class="pre">MicrophysicalProcess</span></code> by construction (its class implements the three required functions).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">LongHydroProb</span></code> satisfies a different, narrower concept, <code class="docutils literal notranslate"><span class="pre">PairProbability</span></code> (the
+<li><p><code class="docutils literal notranslate"><span class="pre">SimmelHydroProb</span></code> satisfies a different, narrower concept, <code class="docutils literal notranslate"><span class="pre">PairProbability</span></code> (the
 probability that a randomly-sampled pair of super-droplets collides), which <code class="docutils literal notranslate"><span class="pre">CollCoal</span></code> takes
 as one of its constructor arguments; <code class="docutils literal notranslate"><span class="pre">CollCoal</span></code> itself is what satisfies
 <code class="docutils literal notranslate"><span class="pre">MicrophysicalProcess</span></code>.</p></li>

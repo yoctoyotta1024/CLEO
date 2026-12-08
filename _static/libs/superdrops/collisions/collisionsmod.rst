@@ -23,7 +23,7 @@ Contents:
    constprob
    golovinprob
    hydrodynamicprob
-   longhydroprob
+   simmelhydroprob
    lowlistprob
    shuffle
    urbg
