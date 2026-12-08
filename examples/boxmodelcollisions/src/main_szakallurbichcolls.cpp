@@ -25,13 +25,13 @@
 #include "superdrops/collisions/coalbure.hpp"
 #include "superdrops/collisions/coalbure_flag.hpp"
 #include "superdrops/collisions/coalescence.hpp"
-#include "superdrops/collisions/longhydroprob.hpp"
+#include "superdrops/collisions/simmelhydroprob.hpp"
 
 struct SzakallUrbichCreateMicrophysics {
   MicrophysicalProcess auto operator()(const Config& config, const Timesteps& tsteps) const {
     const auto c = config.get_breakup();
 
-    const PairProbability auto collprob = LongHydroProb();
+    const PairProbability auto collprob = SimmelHydroProb();
     const NFragments auto nfrags = ConstNFrags(c.constnfrags.nfrags);
     const CoalBuReFlag auto coalbure_flag = SUCoalBuReFlag(RogersGKTerminalVelocity{});
     const MicrophysicalProcess auto colls =

@@ -20,11 +20,11 @@
 
 #include "./main_impl.hpp"
 #include "superdrops/collisions/coalescence.hpp"
-#include "superdrops/collisions/longhydroprob.hpp"
+#include "superdrops/collisions/simmelhydroprob.hpp"
 
 struct LongHydroCreateMicrophysics {
   inline MicrophysicalProcess auto operator()(const Config& config, const Timesteps& tsteps) const {
-    const PairProbability auto prob = LongHydroProb();  // assumes coaleff = 1.0
+    const PairProbability auto prob = SimmelHydroProb();  // assumes coaleff = 1.0
     const MicrophysicalProcess auto colls = CollCoal(tsteps.get_collstep(), &step2realtime, prob);
     return colls;
   }

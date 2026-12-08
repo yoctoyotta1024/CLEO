@@ -59,7 +59,7 @@
 #include "runcleo/runcleo.hpp"
 #include "runcleo/sdmmethods.hpp"
 #include "superdrops/collisions/coalescence.hpp"
-#include "superdrops/collisions/longhydroprob.hpp"
+#include "superdrops/collisions/simmelhydroprob.hpp"
 #include "superdrops/condensation.hpp"
 #include "superdrops/microphysicalprocess.hpp"
 #include "superdrops/motion.hpp"
@@ -113,7 +113,7 @@ inline MicrophysicalProcess auto create_microphysics(const Config& config,
   //     c.rtol,
   //                  c.atol, c.MINSUBTSTEP, &realtime2dimless);
 
-  // const PairProbability auto coalprob = LongHydroProb(); // assumes coaleff = 1.0
+  // const PairProbability auto coalprob = SimmelHydroProb(); // assumes coaleff = 1.0
   // const MicrophysicalProcess auto coal = CollCoal(tsteps.get_collstep(), &step2realtime,
   // coalprob);
 

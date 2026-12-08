@@ -69,8 +69,8 @@
 #include "superdrops/collisions/coalescence.hpp"
 #include "superdrops/collisions/constprob.hpp"
 #include "superdrops/collisions/golovinprob.hpp"
-#include "superdrops/collisions/longhydroprob.hpp"
 #include "superdrops/collisions/lowlistprob.hpp"
+#include "superdrops/collisions/simmelhydroprob.hpp"
 #include "superdrops/condensation.hpp"
 #include "superdrops/microphysicalprocess.hpp"
 #include "superdrops/motion.hpp"
@@ -144,9 +144,9 @@ inline MicrophysicalProcess auto config_condensation(const Config& config,
 // {
 //   // const PairProbability auto coalprob = GolovinProb();
 //   // const PairProbability auto coalprob = LowListCoalProb(RogersGKTerminalVelocity{});
-//   // const PairProbability auto coalprob = LongHydroProb();  // assumes coaleff = 1.0
+//   // const PairProbability auto coalprob = SimmelHydroProb();  // assumes coaleff = 1.0
 //   const PairProbability auto coalprob =
-//       LongHydroProb(config.get_coalescence().constcoaleff.coaleff);
+//       SimmelHydroProb(config.get_coalescence().constcoaleff.coaleff);
 
 //   const MicrophysicalProcess auto coal = CollCoal(tsteps.get_collstep(), &step2realtime,
 //   coalprob);
@@ -160,7 +160,7 @@ inline MicrophysicalProcess auto config_condensation(const Config& config,
 
 /* examples of possible configurations for coalescence, rebound and breakup */
 inline MicrophysicalProcess auto config_collisions(const Config& config, const Timesteps& tsteps) {
-  const PairProbability auto collprob = LongHydroProb();
+  const PairProbability auto collprob = SimmelHydroProb();
 
   const NFragments auto nfrags = ConstNFrags(config.get_breakup().constnfrags.nfrags);
   // const NFragments auto nfrags = CollisionKineticEnergyNFrags(RogersGKTerminalVelocity{});
