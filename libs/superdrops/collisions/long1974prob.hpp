@@ -32,7 +32,7 @@ namespace dlc = dimless_constants;
 
 /* Probability of collision-coalescence of a pair of droplets according to Long 1974's
 polynomial kernel (eqn 11 of Long 1974), identical in form to PySDM's Long1974 kernel:
-  K(R, r) = sq_coeff * (V^2 + v^2)    if R < rlim,
+  K(R, r) = sq_coeff * (V^2 + v^2)    if R <= rlim,
   K(R, r) = lin_coeff * (V + v)       otherwise,
 where R >= r are the droplet radii, V and v their volumes, and the default (dimensional)
 coefficients are sq_coeff = 9.44e15 m^-3 s^-1, lin_coeff = 5.78e3 s^-1 and rlim = 50 micron.
@@ -73,7 +73,7 @@ struct Long1974Prob {
 
     /* calculate Long 1974 Kernel [m^3 s^-1] */
     auto long_kernel = double{0.0};
-    if (rbig < rlim) {
+    if (rbig <= rlim) {
       long_kernel = sq_const * (vol1 * vol1 + vol2 * vol2);  // small drops: ~ V^2 + v^2
     } else {
       long_kernel = lin_const * (vol1 + vol2);  // large drops: ~ V + v
