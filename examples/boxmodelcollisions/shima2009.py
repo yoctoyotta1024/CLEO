@@ -126,8 +126,8 @@ if "hydro2" in kernels:
 
 executables = {
     "golovin": "golcolls",
-    "hydro1": "long1974colls",
-    "hydro2": "long1974colls",
+    "hydro1": "simmelcolls",
+    "hydro2": "simmelcolls",
 }
 
 

@@ -72,7 +72,3 @@ outputdata:
 microphysics:
   collisions:
     seed: 10                                                    # fixed seed for random number generator in collisions (for reproducibility of serial builds only)
-  coalescence:
-    constcoaleff:
-      coaleff: 1.0                                            # constant coalescence efficiency
-                                                              # (for SimmelHydroProb, Long1974Prob, and ConstCoalBuReFlag)

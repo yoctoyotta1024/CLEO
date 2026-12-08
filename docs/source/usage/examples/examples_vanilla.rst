@@ -197,19 +197,19 @@ The Examples
 
   *Hydrodynamic*
 
-  The ``shima2009.py`` example models collision-coalescence using Long's piecewise
-  polynomial approximation to the hydrodynamic kernel given by equation 11 of Long 1974 :cite:`long1974`.
+  The ``shima2009.py`` example models collision-coalescence using Long's collision efficiency as
+  given by equation 13 of Simmel et al. 2002 :cite:`simmel2002`.
 
   The plot produced, by default called ``${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/hydro_validation_[X].png``,
   should be similar to Fig.2(b) of Shima et al. 2009 :cite:p:`shima2009`.
 
   *Low and List*
 
-  The ``breakup.py`` example models collision-coalescence-rebound-breakup using the piecewise
-  polynomial approximation to the hydrodynamic kernel as given by equation 11 of Long 1974
-  :cite:`long1974`, and the coalescence/breakup/rebound probability from Low and
-  List 1982(a) :cite:`lowlist1982a` (see also McFarquhar 2004 :cite:`mcfarquhar2004`).
-  If breakup occurs, a constant number of fragments is produced.
+  The ``breakup.py`` example models collision-coalescence-rebound-breakup using the hydrodynamic
+  kernel with Long's collision efficiency as given by equation 13 of Simmel et al. 2002 :cite:`simmel2002`,
+  and the coalescence/breakup/rebound probability from Low and List 1982(a) :cite:`lowlist1982a`
+  (see also McFarquhar 2004 :cite:`mcfarquhar2004`). If breakup occurs, a constant
+  number of fragments is produced.
 
   This example produces a plot, by default called ``${CLEO_PATH2CLEO}/build_colls0d/breakup/bin/lowlist_validation.png``.
 
@@ -247,7 +247,7 @@ The Examples
 
       $ scripts/vanilla/cpu.sh all shima2009
 
-    By default the golovin executable and two examples using the ``long1974`` executable will be
+    By default the golovin executable and two examples using the ``simmelcolls`` executable will be
     compiled and run. You can change this by editing ``--kernels golovin hydro1 hydro2`` in
     the ``shima2009`` entry of ``scripts/common/examples.sh``.
 
@@ -260,8 +260,8 @@ The Examples
 
     **Hydro1 and Hydro2**
 
-    These examples model collision-coalescence using Long's piecewise polynomial approximation
-    to the hydrodynamic kernel :cite:`long1974` (eqn 11). The two examples use almost identical
+    These examples model collision-coalescence using Long's collision efficiency as given by
+    equation 13 of Simmel et al. 2002 :cite:`simmel2002`. The two examples use almost identical
     initial conditions and collision timesteps, as in Shima et al. 2009 :cite:p:`shima2009`.
 
     The plots produced, by default called ``${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/hydro_validation_1.png`` and

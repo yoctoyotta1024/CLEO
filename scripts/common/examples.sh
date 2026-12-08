@@ -153,7 +153,7 @@ load_example_config() {
     shima2009)
       build_subdir=build_colls0d/shima2009/
       build_flags="-DCLEO_COUPLED_DYNAMICS=null -DCLEO_DOMAIN=cartesian ${cleo_common_flags}"
-      executables="golcolls long1974colls"
+      executables="golcolls simmelcolls"
 
       pythonscript=${CLEO_PATH2CLEO}/examples/boxmodelcollisions/shima2009.py
       src_config_filename=${CLEO_PATH2CLEO}/examples/boxmodelcollisions/src/config/shima2009_config.yaml
