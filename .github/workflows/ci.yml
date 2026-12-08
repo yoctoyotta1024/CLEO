@@ -23,13 +23,21 @@ jobs:
     needs: setup
     uses: ./.github/workflows/adia0d.yml
 
+  golcolls:
+    needs: setup
+    uses: ./.github/workflows/golcolls.yml
+
   constcoalcolls:
     needs: setup
     uses: ./.github/workflows/constcoalcolls.yml
 
-  golcolls:
+  consteffhydrocolls:
     needs: setup
-    uses: ./.github/workflows/golcolls.yml
+    uses: ./.github/workflows/consteffhydrocolls.yml
+
+  long1974colls:
+    needs: setup
+    uses: ./.github/workflows/long1974colls.yml
 
   simmelcolls:
     needs: setup
