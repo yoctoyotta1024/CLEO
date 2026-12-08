@@ -24,23 +24,21 @@
 #include <Kokkos_Core.hpp>
 
 #include "./collisionkinetics.hpp"
-#include "./longhydroprob.hpp"
+#include "./simmelhydroprob.hpp"
 #include "superdrops/superdrop.hpp"
 
-/* Probability of collision-coalescence of a pair of
-droplets as formulated in Shima et al. 2009 equation 3,
-prob_jk = K(drop1, drop2) * delta_t/delta_vol.
-Here K(drop1, drop2) is the hydrodynamic kernel
-with efficiency, eff = colleff * coaleff and
-- colleff = Long's collision efficiency as
-  given by equation 13 of Simmel et al. 2002.
-- coaleff = Low and List 1982(a), equations (4.5)
-  and (4.6) (see also McFarquhar 2004).
-*/
+/*
+ * Probability of collision-coalescence of a pair of droplets as formulated in
+ * Shima et al. 2009 equation 3, prob_jk = K(drop1, drop2) * delta_t/delta_vol.
+ * Here K(drop1, drop2) is the hydrodynamic kernel with efficiency,
+ * eff = colleff * coaleff, where:
+ * - colleff = Long's collision efficiency as given by equation 13 of Simmel et al. 2002.
+ * - coaleff = Low and List 1982(a), equations (4.5) and (4.6) (see also McFarquhar 2004).
+ */
 template <VelocityFormula TerminalVelocity>
 struct LowListCoalProb {
  private:
-  LongHydroProb longprob;
+  SimmelHydroProb simmelprob;
   TerminalVelocity terminalv;
 
   /* returns coaleff, the coalescence efficiency
@@ -95,7 +93,7 @@ struct LowListCoalProb {
   }
 
  public:
-  explicit LowListCoalProb(TerminalVelocity tv) : longprob(), terminalv(tv) {}
+  explicit LowListCoalProb(TerminalVelocity tv) : simmelprob(), terminalv(tv) {}
 
   KOKKOS_FUNCTION
   double get_coaleff(const Superdrop& drop1, const Superdrop& drop2) const {
@@ -103,9 +101,9 @@ struct LowListCoalProb {
   }
 
   KOKKOS_FUNCTION
-  double get_longprob(const Superdrop& drop1, const Superdrop& drop2, const double DELT,
-                      const double VOLUME) const {
-    return longprob(drop1, drop2, DELT, VOLUME);
+  double get_simmelprob(const Superdrop& drop1, const Superdrop& drop2, const double DELT,
+                        const double VOLUME) const {
+    return simmelprob(drop1, drop2, DELT, VOLUME);
   }
 
   /* returns probability of collision-coalescence for a
@@ -115,22 +113,19 @@ struct LowListCoalProb {
   KOKKOS_FUNCTION
   double operator()(const Superdrop& drop1, const Superdrop& drop2, const double DELT,
                     const double VOLUME) const {
-    return longprob(drop1, drop2, DELT, VOLUME) * coaleff(drop1, drop2);
+    return simmelprob(drop1, drop2, DELT, VOLUME) * coaleff(drop1, drop2);
   }
 };
 
-/* Probability of collision-breakup of a pair of
-droplets as formulated in Shima et al. 2009 equation 3,
-prob_jk = K(drop1, drop2) * delta_t/delta_vol.
-Here K(drop1, drop2) is the hydrodynamic kernel
-with efficiency, eff = colleff * coaleff and
-- colleff = Long's collision efficiency as
-  given by equation 13 of Simmel et al. 2002.
-- bueff = breakup efficiency, bueff = 1-coaleff,
-  where coaleff is from equations (4.5) and
-  (4.6) of  Low and List 1982(a)
-  (see also McFarquhar 2004).
-*/
+/*
+ * Probability of collision-breakup of a pair of droplets as formulated in
+ * Shima et al. 2009 equation 3, prob_jk = K(drop1, drop2) * delta_t/delta_vol.
+ * Here K(drop1, drop2) is the hydrodynamic kernel with efficiency,
+ * eff = colleff * coaleff, where:
+ * - colleff = Long's collision efficiency as given by equation 13 of Simmel et al. 2002.
+ * - bueff = breakup efficiency, bueff = 1-coaleff, where coaleff is from equations (4.5) and
+ * (4.6) of  Low and List 1982(a) (see also McFarquhar 2004).
+ */
 template <VelocityFormula TerminalVelocity>
 struct LowListBuProb {
  private:
@@ -147,8 +142,8 @@ struct LowListBuProb {
   double operator()(const Superdrop& drop1, const Superdrop& drop2, const double DELT,
                     const double VOLUME) const {
     const auto bueff = double{1.0 - ll.get_coaleff(drop1, drop2)};
-    const auto longprob = double{ll.get_longprob(drop1, drop2, DELT, VOLUME)};
-    return longprob * bueff;
+    const auto simmelprob = double{ll.get_simmelprob(drop1, drop2, DELT, VOLUME)};
+    return simmelprob * bueff;
   }
 };
 
