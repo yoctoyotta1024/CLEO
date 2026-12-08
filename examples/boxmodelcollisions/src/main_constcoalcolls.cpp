@@ -25,11 +25,11 @@
 #include "superdrops/collisions/coalbure.hpp"
 #include "superdrops/collisions/coalbure_flag.hpp"
 #include "superdrops/collisions/coalescence.hpp"
-#include "superdrops/collisions/longhydroprob.hpp"
+#include "superdrops/collisions/simmelhydroprob.hpp"
 
 struct ConstCoalCreateMicrophysics {
   MicrophysicalProcess auto operator()(const Config& config, const Timesteps& tsteps) const {
-    const PairProbability auto collprob = LongHydroProb();
+    const PairProbability auto collprob = SimmelHydroProb();
     const NFragments auto nfrags = CollisionKineticEnergyNFrags(RogersGKTerminalVelocity{});
     const CoalBuReFlag auto coalbure_flag =
         ConstCoalBuReFlag{config.get_coalescence().constcoaleff.coaleff};

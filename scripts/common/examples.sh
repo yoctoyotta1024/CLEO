@@ -34,11 +34,11 @@ load_example_config() {
     breakup)
       build_subdir=build_colls0d/breakup/
       build_flags="-DCLEO_COUPLED_DYNAMICS=null -DCLEO_DOMAIN=cartesian ${cleo_common_flags}"
-      executables="longcolls lowlistcolls szakallurbichcolls testikstraubcolls"
+      executables="simmelcolls lowlistcolls szakallurbichcolls testikstraubcolls"
 
       pythonscript=${CLEO_PATH2CLEO}/examples/boxmodelcollisions/breakup.py
       src_config_filename=${CLEO_PATH2CLEO}/examples/boxmodelcollisions/src/config/breakup_config.yaml
-      script_args="${src_config_filename} --kernels long lowlist szakallurbich testikstraub"
+      script_args="${src_config_filename} --kernels simmel lowlist szakallurbich testikstraub"
       ;;
 
     bubble3d)
@@ -153,11 +153,11 @@ load_example_config() {
     shima2009)
       build_subdir=build_colls0d/shima2009/
       build_flags="-DCLEO_COUPLED_DYNAMICS=null -DCLEO_DOMAIN=cartesian ${cleo_common_flags}"
-      executables="golcolls longcolls"
+      executables="golcolls simmelcolls"
 
       pythonscript=${CLEO_PATH2CLEO}/examples/boxmodelcollisions/shima2009.py
       src_config_filename=${CLEO_PATH2CLEO}/examples/boxmodelcollisions/src/config/shima2009_config.yaml
-      script_args="${src_config_filename} --kernels golovin long1 long2"
+      script_args="${src_config_filename} --kernels golovin simmel1 simmel2"
       ;;
 
     *)

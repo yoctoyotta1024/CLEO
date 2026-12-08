@@ -50,7 +50,7 @@ def parse_arguments():
         type=Path,
         help="Absolute path to setup files",
         default=[
-            "/home/m/m300950/CLEO/build_colls0d/breakup/bin/breakup_long_setup.txt",
+            "/home/m/m300950/CLEO/build_colls0d/breakup/bin/breakup_simmel_setup.txt",
         ],
     )
     parser.add_argument(
@@ -59,7 +59,7 @@ def parse_arguments():
         type=Path,
         help="Absolute path to dataset",
         default=[
-            "/home/m/m300950/CLEO/build_colls0d/breakup/bin/breakup_long_sol.zarr"
+            "/home/m/m300950/CLEO/build_colls0d/breakup/bin/breakup_simmel_sol.zarr"
         ],
     )
     parser.add_argument(
@@ -67,7 +67,7 @@ def parse_arguments():
         nargs="*",
         choices=[
             "constcoal",
-            "long",
+            "simmel",
             "lowlist",
             "straub",
             "szakallurbich",
@@ -75,7 +75,7 @@ def parse_arguments():
         ],
         type=str,
         help="kernel examples to plot",
-        default=["long"],
+        default=["simmel"],
     )
     return parser.parse_args()
 
@@ -159,7 +159,7 @@ def plot_allkernels_results(
 
     styles = {
         "constcoal": ["Const E_coal", "grey", 1.0],
-        "long": ["Long (coal only)", "black", 0.8],
+        "simmel": ["Simmel (coal only)", "black", 0.8],
         "lowlist": ["Low & List", "blue", 1.0],
         "szakallurbich": ["Szakall & Urbich", "green", 1.0],
         "straub": ["Straub", "maroon", 1.0],
@@ -195,7 +195,7 @@ def plot_allkernels_results(
             hist, hcens = shima2009fig.calc_massdens_distrib(
                 rspan, nbins, domainvol, xi, radius, superdrops, smoothsig
             )
-            if ker == "long":
+            if ker == "simmel":
                 t = superdrops_timeslice.time()[n]
                 tlab = f"t = {t:.2f}" + superdrops_timeslice.time_units()
                 ax2.plot(

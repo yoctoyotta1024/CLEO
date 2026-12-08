@@ -180,7 +180,7 @@ where ``config_condensation`` and ``config_collisions`` are also defined in ``ma
     }
 
     inline MicrophysicalProcess auto config_collisions(const Config& config, const Timesteps& tsteps) {
-      const PairProbability auto collprob = LongHydroProb();
+      const PairProbability auto collprob = SimmelHydroProb();
       const NFragments auto nfrags = ConstNFrags(config.get_breakup().constnfrags.nfrags);
       const CoalBuReFlag auto coalbure_flag = TSCoalBuReFlag(RogersGKTerminalVelocity{});
       return CoalBuRe(tsteps.get_collstep(), &step2realtime, collprob, nfrags, coalbure_flag);
@@ -202,9 +202,9 @@ collision-coalscence probabilitiy which Cleo has implemented, e.g. using:
     {
       // const PairProbability auto coalprob = GolovinProb();
       // const PairProbability auto coalprob = LowListCoalProb(RogersGKTerminalVelocity{});
-      // const PairProbability auto coalprob = LongHydroProb();  // assumes coaleff = 1.0
+      // const PairProbability auto coalprob = SimmelHydroProb();  // assumes coaleff = 1.0
       const PairProbability auto coalprob =
-          LongHydroProb(config.get_coalescence().constcoaleff.coaleff);
+          SimmelHydroProb(config.get_coalescence().constcoaleff.coaleff);
 
       const MicrophysicalProcess auto coal = CollCoal(tsteps.get_collstep(), &step2realtime,
           coalprob);
