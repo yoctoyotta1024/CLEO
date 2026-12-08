@@ -142,7 +142,7 @@ This is (lightly trimmed) real code from ``examples/rainshaft1d/src/main_rshaft1
       // (2) collision-coalescence, with Long's hydrodynamic collision efficiency, and its own
       //     (in general different) constant sub-timestep
       const PairProbability auto coalprob =
-          LongHydroProb(config.get_coalescence().constcoaleff.coaleff);
+          SimmelHydroProb(config.get_coalescence().constcoaleff.coaleff);
       const MicrophysicalProcess auto colls =
           CollCoal(tsteps.get_collstep(), &step2realtime, coalprob);
 
@@ -156,7 +156,7 @@ Line by line:
 1. ``Condensation`` is constructed with its own sub-timestep (``tsteps.get_condstep()``) and
    solver tolerances read from the YAML config (see :doc:`tutorial_new_example`). It satisfies
    ``MicrophysicalProcess`` by construction (its class implements the three required functions).
-2. ``LongHydroProb`` satisfies a different, narrower concept, ``PairProbability`` (the
+2. ``SimmelHydroProb`` satisfies a different, narrower concept, ``PairProbability`` (the
    probability that a randomly-sampled pair of super-droplets collides), which ``CollCoal`` takes
    as one of its constructor arguments; ``CollCoal`` itself is what satisfies
    ``MicrophysicalProcess``.
