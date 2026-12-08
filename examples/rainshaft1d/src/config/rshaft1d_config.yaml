@@ -98,7 +98,8 @@ microphysics:
     atol : 0.01                                              # absolute tolerance for implicit Euler integration
   coalescence:
     constcoaleff:
-      coaleff: 1.0                                            # constant coalescence efficiency
+      coaleff: 1.0                                           # constant coalescence efficiency
+                                                             # (for SimmelHydroProb, Long1974Prob, and ConstCoalBuReFlag)
 
 ### Coupled Dynamics Parameters ###
 coupled_dynamics:

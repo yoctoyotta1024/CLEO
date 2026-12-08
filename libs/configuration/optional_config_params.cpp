@@ -235,12 +235,19 @@ void OptionalConfigParams::CondensationParams::print_params() const {
 
 void OptionalConfigParams::CollisionsParams::set_params(const YAML::Node& config) {
   const YAML::Node node = config["microphysics"]["collisions"];
-  seed = node["seed"].as<uint64_t>();
+
+  if (node["seed"]) {
+    seed = node["seed"].as<uint64_t>();
+  }
+
+  if (node["constcolleff"]) {
+    constcolleff.colleff = node["constcolleff"]["colleff"].as<double>();
+  }
 }
 
 void OptionalConfigParams::CollisionsParams::print_params() const {
   std::cout << "\n-------- Collisions Configuration Parameters --------------"
-            << "\nseed: " << seed
+            << "\nseed: " << seed << "\nConstCollEff colleff: " << constcolleff.colleff
             << "\n---------------------------------------------------------\n";
 }
 
