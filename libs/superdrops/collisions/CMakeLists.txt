@@ -17,7 +17,7 @@ set(SOURCES
   "coalescence.cpp"
   "collisionkinetics.cpp"
   "golovinprob.cpp"
-  "longhydroprob.cpp"
+  "simmelhydroprob.cpp"
 )
 # must use STATIC (not(!) SHARED) lib for linking to executable if build is CUDA enabled with Kokkos
 add_library("${LIBNAME}" STATIC ${SOURCES})

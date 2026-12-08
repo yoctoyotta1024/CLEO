@@ -3,7 +3,7 @@
  *
  *
  * ----- CLEO -----
- * File: longhydroprob.hpp
+ * File: simmelhydroprob.hpp
  * Project: collisions
  * Created Date: Wednesday 22nd November 2023
  * Author: Clara Bayley (CB)
@@ -19,8 +19,8 @@
  * that satisfy the requirements of the PairProbability concept (see collisions.hpp)
  */
 
-#ifndef LIBS_SUPERDROPS_COLLISIONS_LONGHYDROPROB_HPP_
-#define LIBS_SUPERDROPS_COLLISIONS_LONGHYDROPROB_HPP_
+#ifndef LIBS_SUPERDROPS_COLLISIONS_SIMMELHYDROPROB_HPP_
+#define LIBS_SUPERDROPS_COLLISIONS_SIMMELHYDROPROB_HPP_
 
 #include <Kokkos_Core.hpp>
 
@@ -35,7 +35,7 @@ namespace dlc = dimless_constants;
   given the efficiency factor, eff = eff(drop1, drop2),
   from Long's hydrodynamic kernel according to Simmel et al. 2002.
 */
-struct LongHydroProb {
+struct SimmelHydroProb {
  private:
   HydrodynamicProb<SimmelTerminalVelocity> hydroprob;
   double coaleff;
@@ -49,9 +49,9 @@ struct LongHydroProb {
   double kerneleff(const Superdrop& drop1, const Superdrop& drop2) const;
 
  public:
-  LongHydroProb() : hydroprob(SimmelTerminalVelocity{}), coaleff(1.0) {}
+  SimmelHydroProb() : hydroprob(SimmelTerminalVelocity{}), coaleff(1.0) {}
 
-  explicit LongHydroProb(const double coaleff)
+  explicit SimmelHydroProb(const double coaleff)
       : hydroprob(SimmelTerminalVelocity{}), coaleff(coaleff) {}
 
   /* returns the probability of collision-coalescence
@@ -65,4 +65,4 @@ struct LongHydroProb {
   }
 };
 
-#endif  // LIBS_SUPERDROPS_COLLISIONS_LONGHYDROPROB_HPP_
+#endif  // LIBS_SUPERDROPS_COLLISIONS_SIMMELHYDROPROB_HPP_

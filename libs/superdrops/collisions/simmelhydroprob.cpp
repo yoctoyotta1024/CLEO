@@ -3,7 +3,7 @@
  *
  *
  * ----- CLEO -----
- * File: longhydroprob.cpp
+ * File: simmelhydroprob.cpp
  * Project: collisions
  * Created Date: Wednesday 22nd November 2023
  * Author: Clara Bayley (CB)
@@ -19,7 +19,7 @@
  * that satisfy the requirements of the PairProbability concept (see collisions.hpp)
  */
 
-#include "./longhydroprob.hpp"
+#include "./simmelhydroprob.hpp"
 
 /* returns the efficiency of collision-coalescence, eff, according to
   equations 12 and 13 of Simmel et al. 2002). eff = eff(R,r) where R>r.
@@ -27,7 +27,7 @@
   coaleff(R,r) = 1, ie. eff = colleff, which also means that for
   collisions where R > rlim, eff(R,r) = colleff(R,r) = 1). */
 KOKKOS_FUNCTION
-double LongHydroProb::kerneleff(const Superdrop& drop1, const Superdrop& drop2) const {
+double SimmelHydroProb::kerneleff(const Superdrop& drop1, const Superdrop& drop2) const {
   constexpr double k1 = 4.5e4 * dlc::R0 * dlc::R0 * 100 * 100;
   constexpr double k2 = 3e-4 / dlc::R0 / 100;
   constexpr double rlim = 5e-5 / dlc::R0;
