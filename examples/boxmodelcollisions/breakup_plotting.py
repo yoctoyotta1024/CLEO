@@ -67,6 +67,8 @@ def parse_arguments():
         nargs="*",
         choices=[
             "constcoal",
+            "consteffhydro",
+            "long1974",
             "simmel",
             "lowlist",
             "straub",
@@ -159,6 +161,8 @@ def plot_allkernels_results(
 
     styles = {
         "constcoal": ["Const E_coal", "grey", 1.0],
+        "consteffhydro": ["Const E_coll (coal only)", "brown", 0.8],
+        "long1974": ["Long (coal only)", "darkblue", 0.8],
         "simmel": ["Simmel (coal only)", "black", 0.8],
         "lowlist": ["Low & List", "blue", 1.0],
         "szakallurbich": ["Szakall & Urbich", "green", 1.0],

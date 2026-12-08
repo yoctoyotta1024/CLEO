@@ -34,11 +34,11 @@ load_example_config() {
     breakup)
       build_subdir=build_colls0d/breakup/
       build_flags="-DCLEO_COUPLED_DYNAMICS=null -DCLEO_DOMAIN=cartesian ${cleo_common_flags}"
-      executables="simmelcolls lowlistcolls szakallurbichcolls testikstraubcolls"
+      executables="constcoalcolls consteffhydrocolls long1974colls simmelcolls lowlistcolls szakallurbichcolls testikstraubcolls"
 
       pythonscript=${CLEO_PATH2CLEO}/examples/boxmodelcollisions/breakup.py
       src_config_filename=${CLEO_PATH2CLEO}/examples/boxmodelcollisions/src/config/breakup_config.yaml
-      script_args="${src_config_filename} --kernels simmel lowlist szakallurbich testikstraub"
+      script_args="${src_config_filename} --kernels constcoal consteffhydro long1974 simmel lowlist szakallurbich testikstraub"
       ;;
 
     bubble3d)

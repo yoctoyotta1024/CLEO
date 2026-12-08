@@ -25,7 +25,7 @@
 
 struct Long1974CreateMicrophysics {
   inline MicrophysicalProcess auto operator()(const Config& config, const Timesteps& tsteps) const {
-    const PairProbability auto prob = Long1974Prob();  // assumes coaleff = 1.0
+    const PairProbability auto prob = Long1974Prob(config.get_coalescence().constcoaleff.coaleff);
     const MicrophysicalProcess auto colls = CollCoal(tsteps.get_collstep(), &step2realtime, prob);
     return colls;
   }
