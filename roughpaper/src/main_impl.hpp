@@ -70,6 +70,7 @@
 #include "superdrops/collisions/consteffhydroprob.hpp"
 #include "superdrops/collisions/constprob.hpp"
 #include "superdrops/collisions/golovinprob.hpp"
+#include "superdrops/collisions/long1974prob.hpp"
 #include "superdrops/collisions/lowlistprob.hpp"
 #include "superdrops/collisions/simmelhydroprob.hpp"
 #include "superdrops/condensation.hpp"
@@ -147,8 +148,10 @@ inline MicrophysicalProcess auto config_collisions(const Config& config, const T
   // const PairProbability auto coalprob = SimmelHydroProb();  // assumes coaleff = 1.0
   // const PairProbability auto coalprob =
   //     SimmelHydroProb(config.get_coalescence().constcoaleff.coaleff);
-  const PairProbability auto coalprob =
-      ConstEffHydroProb(RogersGKTerminalVelocity{}, config.get_collisions().constcolleff.colleff);
+  // const PairProbability auto coalprob =
+  //     ConstEffHydroProb(RogersGKTerminalVelocity{},
+  //     config.get_collisions().constcolleff.colleff);
+  const PairProbability auto coalprob = Long1974Prob(config.get_coalescence().constcoaleff.coaleff);
 
   const MicrophysicalProcess auto coal = CollCoal(tsteps.get_collstep(), &step2realtime, coalprob);
 
