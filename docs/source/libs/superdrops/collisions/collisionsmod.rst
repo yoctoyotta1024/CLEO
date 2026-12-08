@@ -24,6 +24,7 @@ Contents:
    golovinprob
    hydrodynamicprob
    simmelhydroprob
+   long1974prob
    lowlistprob
    shuffle
    urbg
