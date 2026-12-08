@@ -17,6 +17,7 @@ Contents:
    coupldyn_numpy/coupldynnumpymod
    cleo_python_bindings
    cleo_python_bindings_aliases
+   optional_collision_prob
    optional_terminal_velocity
    py_cartesiandomain
    py_configuration

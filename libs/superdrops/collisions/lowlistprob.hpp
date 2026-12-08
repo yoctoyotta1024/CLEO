@@ -30,9 +30,8 @@
 /*
  * Probability of collision-coalescence of a pair of droplets as formulated in
  * Shima et al. 2009 equation 3, prob_jk = K(drop1, drop2) * delta_t/delta_vol.
- * Here K(drop1, drop2) is the hydrodynamic kernel with efficiency,
- * eff = colleff * coaleff, where:
- * - colleff = Long's collision efficiency as given by equation 11 of Long 1974.
+ * Here K(drop1, drop2) = K_hydro * coaleff, where:
+ * - K_hydro = Long's approximation of the hydrodynamic kernel as given by equation 11 of Long 1974.
  * - coaleff = Low and List 1982(a), equations (4.5) and (4.6) (see also McFarquhar 2004).
  */
 template <VelocityFormula TerminalVelocity>
@@ -114,11 +113,10 @@ struct LowListCoalProb {
 };
 
 /*
- * Probability of collision-breakup of a pair of droplets as formulated in
+ * Probability of collision-coalescence of a pair of droplets as formulated in
  * Shima et al. 2009 equation 3, prob_jk = K(drop1, drop2) * delta_t/delta_vol.
- * Here K(drop1, drop2) is the hydrodynamic kernel with efficiency,
- * eff = colleff * coaleff, where:
- * - colleff = Long's collision efficiency as given by equation 11 of Long 1974.
+ * Here K(drop1, drop2) = K_hydro * bueff, where:
+ * - K_hydro = Long's approximation of the hydrodynamic kernel as given by equation 11 of Long 1974.
  * - bueff = breakup efficiency, bueff = 1-coaleff, where coaleff is from equations (4.5) and
  * (4.6) of  Low and List 1982(a) (see also McFarquhar 2004).
  */
