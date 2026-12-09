@@ -112,7 +112,8 @@ struct OptionalConfigParams {
     void set_params(const YAML::Node& config);
     void print_params() const;
     struct ConstCoalEffParams {
-      /* const. coalescence efficiency (for SimmelHydroProb, Long1974Prob, and ConstCoalBuReFlag) */
+      /* const. coalescence efficiency (for ConstCoalBuReFlag, and, optionally,
+       * for BerryHydroProb, SimmelHydroProb, and Long1974Prob) */
       double coaleff = NaNVals::dbl();
     } constcoaleff;
   } coalescence;
