@@ -178,12 +178,13 @@ The Examples
 .. dropdown:: Box Model Collisions
   :animate: fade-in
 
-  These examples, ``shima2009.py`` and ``breakup.py``, in
-  ``examples/boxmodelcollisions/shima2009/`` and ``examples/boxmodelcollisions/breakup/`` are for a
-  0-D box model with various collision kernels. The setup mimics that in Shima et al. 2009
-  section 5.1.4 :cite:`shima2009`. *Note*: due to the randomness of the initial super-droplet
-  conditions and the collision algorithm, each run of these examples will not be completely identical,
-  but they should be reasonably similar, and have the same mean behaviour.
+  These examples, ``shima2009.py``, ``coalescence.py`` and ``breakup.py``, in
+  ``examples/boxmodelcollisions/shima2009/``, ``examples/boxmodelcollisions/coalescence/`` and
+  ``examples/boxmodelcollisions/breakup/`` are for a 0-D box model with various collision kernels.
+  The setup mimics that in Shima et al. 2009 section 5.1.4 :cite:`shima2009`. *Note*: due to the
+  randomness of the initial super-droplet conditions and the collision algorithm, each run of
+  these examples will not be completely identical, but they should be reasonably similar, and
+  have the same mean behaviour.
 
   .. container:: large-text
 
@@ -203,6 +204,19 @@ The Examples
 
   The plot produced, by default called ``${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/hydro_validation_[X].png``,
   should be similar to Fig.2(b) of Shima et al. 2009 :cite:p:`shima2009`.
+
+  *Other Hydrodynamic Kernels*
+
+  The ``coalescence.py`` example models collision-coalescence (without breakup or rebound) using
+  the hydrodynamic kernel with four different formulations: Berry's parameterisation of the
+  collision efficiency :cite:`berry1967` (``berry``), a constant collision efficiency
+  (``consteffhydro``), and Long's collision efficiency as given by equation 13 of Simmel et al. 2002
+  :cite:`simmel2002` (``simmel``), and finally Long's polynomial approximation to the
+  hydrodynamic kernel :cite:`long1974` (``long``).
+
+  This example produces a plot for each kernel, by default called
+  ``${CLEO_PATH2CLEO}/build_colls0d/coalescence/bin/[kernel]_validation.png``, and a plot comparing
+  all the kernels, ``${CLEO_PATH2CLEO}/build_colls0d/coalescence/bin/coalescence_validation.png``.
 
   *Low and List*
 
@@ -283,8 +297,23 @@ The Examples
 
     By default kernels including collision-coalescence, breakup and rebound will be compiled and
     run. You can change this by editing
-    ``--kernels constcoal consteffhydro long berry simmel lowlist szakallurbich testikstraub``
+    ``--kernels berry constcoal lowlist szakallurbich testikstraub``
     in the ``breakup`` entry of ``scripts/common/examples.sh``.
+
+  .. dropdown:: c) Coalescence
+    :animate: fade-in-slide-down
+
+    1. :ref:`Configure the bash scripts<configurebash_vanilla>`.
+
+    2. Execute the job script, e.g. from your Cleo directory:
+
+    .. code-block:: console
+
+      $ scripts/vanilla/cpu.sh all coalescence
+
+    By default four collision-coalescence kernels will be compiled and run. You
+    can change this by editing ``--kernels berry simmel long consteffhydro``
+    in the ``coalescence`` entry of ``scripts/common/examples.sh``.
 
 
 .. dropdown:: Divergence Free Motion

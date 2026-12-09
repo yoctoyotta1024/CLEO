@@ -34,11 +34,21 @@ load_example_config() {
     breakup)
       build_subdir=build_colls0d/breakup/
       build_flags="-DCLEO_COUPLED_DYNAMICS=null -DCLEO_DOMAIN=cartesian ${cleo_common_flags}"
-      executables="constcoalcolls consteffhydrocolls longcolls berrycolls simmelcolls lowlistcolls szakallurbichcolls testikstraubcolls"
+      executables="constcoalcolls berrycolls lowlistcolls szakallurbichcolls testikstraubcolls"
 
       pythonscript=${CLEO_PATH2CLEO}/examples/boxmodelcollisions/breakup/breakup.py
       src_config_filename=${CLEO_PATH2CLEO}/examples/boxmodelcollisions/breakup/breakup_config.yaml
-      script_args="${src_config_filename} --kernels constcoal consteffhydro long berry simmel lowlist szakallurbich testikstraub"
+      script_args="${src_config_filename} --kernels berry constcoal lowlist szakallurbich testikstraub"
+      ;;
+
+    coalescence)
+      build_subdir=build_colls0d/coalescence/
+      build_flags="-DCLEO_COUPLED_DYNAMICS=null -DCLEO_DOMAIN=cartesian ${cleo_common_flags}"
+      executables="consteffhydrocolls longcolls berrycolls simmelcolls"
+
+      pythonscript=${CLEO_PATH2CLEO}/examples/boxmodelcollisions/coalescence/coalescence.py
+      src_config_filename=${CLEO_PATH2CLEO}/examples/boxmodelcollisions/coalescence/coalescence_config.yaml
+      script_args="${src_config_filename} --kernels berry simmel long consteffhydro"
       ;;
 
     bubble3d)

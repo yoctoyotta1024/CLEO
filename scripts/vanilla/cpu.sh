@@ -59,6 +59,7 @@ examples=(
   "as2017 serial gcc"
   "cuspbifurc openmp gcc"
   "breakup threads gcc"
+  "coalescence threads gcc"
   "shima2009 openmp gcc"
   "constthermo2d serial gcc"
   "divfree2d openmp gcc"

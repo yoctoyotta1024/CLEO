@@ -14,7 +14,7 @@ https://opensource.org/licenses/BSD-3-Clause
 -----
 File Description:
 Script for generating input files for CLEO 0-D box model for collisions using
-selected collision kernels with breakup (e.g. Low and Lists's) in a way
+selected collision kernels with breakup (e.g. Low and List's) in a way
 comparable to Shima et al. 2009 Fig. 2(b)
 """
 
@@ -41,9 +41,6 @@ def parse_arguments():
         choices=[
             "berry",
             "constcoal",
-            "consteffhydro",
-            "long",
-            "simmel",
             "lowlist",
             "straub",
             "szakallurbich",

@@ -25,7 +25,7 @@
 ###                    The run stage generates input files and runs the executable.
 ###
 ### Supported examples (see common/examples.sh for full details):
-###   as2017 cuspbifurc breakup shima2009 constthermo2d divfree2d
+###   as2017 cuspbifurc breakup coalescence shima2009 constthermo2d divfree2d
 ###   eurec4a1d rainshaft1d python_bindings fromfile
 ###   fromfile_irreg bubble3d roughpaper
 ###   Note: cuda and the python_bindings example require compilername=gcc.
@@ -39,7 +39,7 @@ machine_default_buildtype="openmp"
 machine_buildtypes=(serial threads openmp cuda)
 machine_compilers=(gcc intel)
 machine_examples=(
-  as2017 cuspbifurc breakup shima2009 constthermo2d divfree2d
+  as2017 cuspbifurc breakup coalescence shima2009 constthermo2d divfree2d
   eurec4a1d rainshaft1d python_bindings fromfile
   fromfile_irreg bubble3d roughpaper
 )

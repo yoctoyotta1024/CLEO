@@ -14,8 +14,8 @@ https://opensource.org/licenses/BSD-3-Clause
 -----
 File Description:
 Script generates input files, runs CLEO 0-D box model executables for
-collisions with selected collision kernels with breakup (e.g. Low and Lists's)
-to create data. Then plots results analgous to Shima et al. 2009 Fig. 2(b)
+collisions with selected collision kernels with breakup (e.g. Low and List's).
+Then plots results analogous to Shima et al. 2009 Fig. 2(b).
 """
 
 # %%
@@ -46,9 +46,6 @@ parser.add_argument(
     choices=[
         "berry",
         "constcoal",
-        "consteffhydro",
-        "long",
-        "simmel",
         "lowlist",
         "straub",
         "szakallurbich",
@@ -107,9 +104,6 @@ for k in kernels:
 executables = {
     "berry": "berrycolls",
     "constcoal": "constcoalcolls",
-    "consteffhydro": "consteffhydrocolls",
-    "long": "longcolls",
-    "simmel": "simmelcolls",
     "lowlist": "lowlistcolls",
     "straub": "straubcolls",
     "szakallurbich": "szakallurbichcolls",

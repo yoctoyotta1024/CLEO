@@ -14,7 +14,7 @@ https://opensource.org/licenses/BSD-3-Clause
 -----
 File Description:
 Script for plotting results of CLEO 0-D box model for collisions using
-selected collision kernels with breakup (e.g. Low and Lists's) in a way
+selected collision kernels with breakup (e.g. Low and List's) in a way
 comparable to Shima et al. 2009 Fig. 2(b)
 """
 
@@ -50,7 +50,7 @@ def parse_arguments():
         type=Path,
         help="Absolute path to setup files",
         default=[
-            "/home/m/m300950/CLEO/build_colls0d/breakup/bin/breakup_simmel_setup.txt",
+            "/home/m/m300950/CLEO/build_colls0d/breakup/bin/breakup_berry_setup.txt",
         ],
     )
     parser.add_argument(
@@ -59,7 +59,7 @@ def parse_arguments():
         type=Path,
         help="Absolute path to dataset",
         default=[
-            "/home/m/m300950/CLEO/build_colls0d/breakup/bin/breakup_simmel_sol.zarr"
+            "/home/m/m300950/CLEO/build_colls0d/breakup/bin/breakup_berry_sol.zarr"
         ],
     )
     parser.add_argument(
@@ -68,9 +68,6 @@ def parse_arguments():
         choices=[
             "berry",
             "constcoal",
-            "consteffhydro",
-            "long",
-            "simmel",
             "lowlist",
             "straub",
             "szakallurbich",
@@ -78,7 +75,7 @@ def parse_arguments():
         ],
         type=str,
         help="kernel examples to plot",
-        default=["simmel"],
+        default=["berry"],
     )
     return parser.parse_args()
 
@@ -161,12 +158,7 @@ def plot_allkernels_results(
         ax.set_yticklabels([])  # Remove y-axis tick labels
 
     styles = {
-        ### coalescence-only kernels have cold colours
         "berry": ["Berry (coal only)", "black", 0.8],
-        "consteffhydro": ["Const E_coll (coal only)", "purple", 0.8],
-        "long": ["Long (coal only)", "mediumblue", 0.8],
-        "simmel": ["Simmel (coal only)", "grey", 0.8],
-        ### kernels including breakup have hot colours
         "constcoal": ["Const E_coal", "brown", 1.0],
         "lowlist": ["Low & List", "red", 1.0],
         "szakallurbich": ["Szakall & Urbich", "orange", 1.0],
@@ -203,7 +195,7 @@ def plot_allkernels_results(
             hist, hcens = shima2009fig.calc_massdens_distrib(
                 rspan, nbins, domainvol, xi, radius, superdrops, smoothsig
             )
-            if ker == "simmel":
+            if ker == kernels[0]:
                 t = superdrops_timeslice.time()[n]
                 tlab = f"t = {t:.2f}" + superdrops_timeslice.time_units()
                 ax2.plot(

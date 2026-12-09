@@ -15,7 +15,7 @@ https://opensource.org/licenses/BSD-3-Clause
 File Description:
 Script generates input files, runs CLEO 0-D box model executables for collisions
 with selected collision kernels, e.g. Golovin's kernel or Berry 1967's Hydrodynamic kernel.
-Then plots results comparable to Shima et al. 2009 Fig. 2
+Then plots results comparable to Shima et al. 2009 Fig. 2.
 """
 
 # %%

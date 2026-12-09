@@ -73,6 +73,7 @@ examples=(
   "as2017 cuda gcc"
   "cuspbifurc cuda gcc"
   "breakup cuda gcc"
+  "coalescence cuda gcc"
   "shima2009 cuda gcc"
   "constthermo2d cuda gcc"
   "divfree2d cuda gcc"

@@ -73,6 +73,7 @@ export CLEO_MACHINE="levante"
 examples=(
   "as2017 serial gcc"
   "breakup serial gcc"
+  "coalescence serial gcc"
   "constthermo2d openmp gcc"
   "cuspbifurc threads gcc"
   "divfree2d openmp gcc"
