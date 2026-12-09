@@ -39,6 +39,7 @@ def parse_arguments():
         "kernel",
         type=str,
         choices=[
+            "berry",
             "constcoal",
             "consteffhydro",
             "long1974",

@@ -62,6 +62,7 @@
 #include "runcleo/couplingcomms.hpp"
 #include "runcleo/runcleo.hpp"
 #include "runcleo/sdmmethods.hpp"
+#include "superdrops/collisions/berryhydroprob.hpp"
 #include "superdrops/collisions/breakup.hpp"
 #include "superdrops/collisions/breakup_nfrags.hpp"
 #include "superdrops/collisions/coalbure.hpp"
@@ -151,7 +152,10 @@ inline MicrophysicalProcess auto config_collisions(const Config& config, const T
   // const PairProbability auto coalprob =
   //     ConstEffHydroProb(RogersGKTerminalVelocity{},
   //     config.get_collisions().constcolleff.colleff);
-  const PairProbability auto coalprob = Long1974Prob(config.get_coalescence().constcoaleff.coaleff);
+  // const PairProbability auto coalprob =
+  // Long1974Prob(config.get_coalescence().constcoaleff.coaleff);
+  const PairProbability auto coalprob =
+      BerryHydroProb(RogersGKTerminalVelocity{}, config.get_coalescence().constcoaleff.coaleff);
 
   const MicrophysicalProcess auto coal = CollCoal(tsteps.get_collstep(), &step2realtime, coalprob);
 
