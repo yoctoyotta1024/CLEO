@@ -19,6 +19,7 @@ FetchContent_MakeAvailable(googletest)
 add_executable(cleo_unit_tests main.cpp test_kokkos.cpp superdrops/collisions/test_shuffle.cpp
   superdrops/collisions/test_long1974prob.cpp
   superdrops/collisions/test_berryhydroprob.cpp
-  superdrops/collisions/test_consteffhydroprob.cpp)
+  superdrops/collisions/test_consteffhydroprob.cpp
+  superdrops/collisions/test_simmelhydroprob.cpp)
 target_link_libraries(cleo_unit_tests PRIVATE GTest::gtest Kokkos::kokkos superdrops)
 add_test(NAME cleo_unit_tests COMMAND cleo_unit_tests)
