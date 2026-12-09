@@ -2,6 +2,18 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.81.0](https://github.com/yoctoyotta1024/CLEO/compare/e2cbe48d81d730e0f58da593baf73fb9f1a23a27..v0.81.0) - 2026-12-09
+#### Features
+- add berry kernel to breakup example - ([d85b4f9](https://github.com/yoctoyotta1024/CLEO/commit/d85b4f9155648c55a43311e0d7c99244727493a9)) - clara.bayley, Claude Opus 5.5
+- add berrycolls executable for Berry 1967 kernel and its CI build test - ([1cb3dde](https://github.com/yoctoyotta1024/CLEO/commit/1cb3dde348530aaadfb216a64c5397fcd986b060)) - clara.bayley, Claude Opus 5.5
+- new collision kernel from Berry 1967 - ([e2cbe48](https://github.com/yoctoyotta1024/CLEO/commit/e2cbe48d81d730e0f58da593baf73fb9f1a23a27)) - clara.bayley
+#### Documentation
+- update examples information for Berry 1967 kernel in breakup example - ([007a6d4](https://github.com/yoctoyotta1024/CLEO/commit/007a6d4d438e054ecd1e42782a2908ed960c3f9f)) - clara.bayley
+#### Refactoring
+- berry kernel demonstrated in roughpaper and programming guide - ([3289325](https://github.com/yoctoyotta1024/CLEO/commit/328932500b21a7186e856ab96ef93f954ba5c969)) - clara.bayley
+
+- - -
+
 ## [v0.80.0](https://github.com/yoctoyotta1024/CLEO/compare/f4a35d6f991ec3b83f4a540cb199d84738bdbcdd..v0.80.0) - 2026-12-09
 #### Features
 - ![BREAKING](https://img.shields.io/badge/BREAKING-red) bubble3d, constthermo2d, and rainshaft1d example now all use Long 1974 hydrodynamic kernel instead of Simmel et al. 2002 - ([cdab72d](https://github.com/yoctoyotta1024/CLEO/commit/cdab72d3b6542a442f07934fd817efacc2622ec2)) - clara.bayley
