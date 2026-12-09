@@ -249,6 +249,17 @@ The Examples
 
   This example produces a plot, by default called ``${CLEO_PATH2CLEO}/build_colls0d/breakup/bin/testikstraub_validation.png``.
 
+  *Straub*
+
+  The ``breakup.py`` example models collision-coalescence-breakup (without rebound) using
+  the hydrodynamic kernel as given by equation 9(a,b) of Berry 1967 :cite:`berry1967`, and the
+  coalescence efficiency from equation 3 of Straub et al. 2010 :cite:`straub2010` (with the
+  definition of terms from Schlottke et al. 2010 :cite:`schlottke2010`) to decide between
+  coalescence and breakup. The number of fragments produced by breakup is based on the collision
+  kinetic energy, as for the Testik and Straub kernel.
+
+  This example produces a plot, by default called ``${CLEO_PATH2CLEO}/build_colls0d/breakup/bin/straub_validation.png``.
+
   .. container:: large-text
 
     **Running the Box Model Collisions Examples:**
@@ -299,7 +310,7 @@ The Examples
 
     By default kernels including collision-coalescence, breakup and rebound will be compiled and
     run. You can change this by editing
-    ``--kernels berry constcoal lowlist szakallurbich testikstraub``
+    ``--kernels berry constcoal lowlist szakallurbich testikstraub straub``
     in the ``breakup`` entry of ``scripts/common/examples.sh``.
 
   .. dropdown:: c) Coalescence
