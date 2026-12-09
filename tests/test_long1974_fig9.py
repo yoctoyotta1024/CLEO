@@ -17,7 +17,10 @@ Plots Fig. 9 of Long 1974 (J. Atmos. Sci., 31, 1040-1052) using CLEO's Long1974P
 checks it against Long 1974 eqn (11a,b). The kernel values are written by CLEO's C++ unit test
 "Long1974Prob.WriteFigure9Data" (tests/cpp/superdrops/collisions/test_long1974prob.cpp), so
 this test is skipped unless that data file exists. Its path is given by the environment
-variable CLEO_LONG1974_FIG9_CSV (default: build/tests/cpp/long1974_fig9.csv).
+variable CLEO_LONG1974_FIG9_CSV (default: build/tests/cpp/long1974_fig9.csv). Also plots a
+colourmap of the collision probability for pairs of droplets from the data written by
+"Long1974Prob.WriteCollisionProbabilityData", whose path is given by the environment variable
+CLEO_LONG1974_COLLPROB_CSV (default: build/tests/cpp/long1974_collprob.csv).
 """
 
 import os
@@ -25,6 +28,11 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+
+from tests.collision_prob_plots import (
+    load_cpp_unit_test_csv,
+    plot_collision_probability_colourmap,
+)
 
 CSV_DEFAULT = Path("build") / "tests" / "cpp" / "long1974_fig9.csv"
 
@@ -111,4 +119,25 @@ def test_plot_long1974_figure9(fig9_data):
     savename = csv.parent / "long1974_fig9.png"
     fig.savefig(savename, dpi=200, bbox_inches="tight")
     plt.close(fig)
+    assert savename.is_file()
+
+
+@pytest.fixture
+def collprob_data():
+    return load_cpp_unit_test_csv("CLEO_LONG1974_COLLPROB_CSV", "long1974_collprob.csv")
+
+
+def test_long1974_collision_probability_matches_equation11(collprob_data):
+    """prob_jk for delta_t = 1 s and delta_vol = 1 m^3 is the kernel [m^3 s^-1]"""
+    _, data = collprob_data
+    R = np.maximum(data["r1_microns"], data["r2_microns"])
+    r = np.minimum(data["r1_microns"], data["r2_microns"])
+    np.testing.assert_allclose(data["prob_jk"] * 1e6, long1974_eqn11(R, r), rtol=1e-8)
+
+
+def test_plot_long1974_collision_probability(collprob_data):
+    csv, data = collprob_data
+    savename = plot_collision_probability_colourmap(
+        data, "Long1974Prob (Long 1974 eqn (11))", csv.parent / "long1974_collprob.png"
+    )
     assert savename.is_file()

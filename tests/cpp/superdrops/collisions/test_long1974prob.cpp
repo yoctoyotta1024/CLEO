@@ -14,9 +14,10 @@
  * File Description:
  * unit tests of the collision-coalescence probability according to Long 1974's piecewise
  * polynomial approximation to the hydrodynamic kernel (Long1974Prob). Expected values are
- * Long 1974 eqn (11a,b) evaluated independently in the paper's (cgs) units. One test also writes
- * the kernel for r/R = 0.5 to "long1974_fig9.csv" which tests/test_long1974_fig9.py plots to
- * reproduce Fig. 9 of Long 1974.
+ * Long 1974 eqn (11a,b) evaluated independently in the paper's (cgs) units. Two tests also write
+ * data to "long1974_fig9.csv" and "long1974_collprob.csv" which tests/test_long1974_fig9.py plots
+ * to reproduce Fig. 9 of Long 1974 and a colourmap of the collision probability for pairs of
+ * droplets.
  */
 
 #include <gtest/gtest.h>
@@ -108,4 +109,12 @@ TEST(Long1974Prob, WriteFigure9Data) {
          << "\n";
   }
   EXPECT_TRUE(file.good());
+}
+
+/* writes collision probability of pairs of droplets to "long1974_collprob.csv" for
+tests/test_long1974_fig9.py to plot as a colourmap */
+TEST(Long1974Prob, WriteCollisionProbabilityData) {
+  const auto prob = Long1974Prob();
+  EXPECT_TRUE(
+      collision_test_helpers::write_collision_probability_csv(prob, "long1974_collprob.csv"));
 }
