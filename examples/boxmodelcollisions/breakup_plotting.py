@@ -161,15 +161,17 @@ def plot_allkernels_results(
         ax.set_yticklabels([])  # Remove y-axis tick labels
 
     styles = {
-        "constcoal": ["Const E_coal", "grey", 1.0],
-        "berry": ["Berry (coal only)", "darkslategray", 0.8],
-        "consteffhydro": ["Const E_coll (coal only)", "brown", 0.8],
-        "long1974": ["Long (coal only)", "darkblue", 0.8],
-        "simmel": ["Simmel (coal only)", "black", 0.8],
-        "lowlist": ["Low & List", "blue", 1.0],
-        "szakallurbich": ["Szakall & Urbich", "green", 1.0],
-        "straub": ["Straub", "maroon", 1.0],
-        "testikstraub": ["Testik + Straub", "purple", 1.0],
+        ### coalescence-only kernels have cold colours
+        "berry": ["Berry (coal only)", "black", 0.8],
+        "consteffhydro": ["Const E_coll (coal only)", "purple", 0.8],
+        "long1974": ["Long (coal only)", "mediumblue", 0.8],
+        "simmel": ["Simmel (coal only)", "grey", 0.8],
+        ### kernels including breakup have hot colours
+        "constcoal": ["Const E_coal", "brown", 1.0],
+        "lowlist": ["Low & List", "red", 1.0],
+        "szakallurbich": ["Szakall & Urbich", "orange", 1.0],
+        "straub": ["Straub", "limegreen", 1.0],
+        "testikstraub": ["Testik + Straub", "forestgreen", 1.0],
     }
     linestyles = ["dotted", (0, (3, 1, 1, 1)), "dashed", "dashdot", "solid"]
     witherr = False
