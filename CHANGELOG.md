@@ -2,6 +2,15 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.83.0](https://github.com/yoctoyotta1024/CLEO/compare/a7bf1ded5b97fdc7f99d87505418f4f92f739bd3..v0.83.0) - 2026-12-09
+#### Features
+- run Straub kernel in breakup example by default - ([b1ef7ff](https://github.com/yoctoyotta1024/CLEO/commit/b1ef7ffc38f4e48dd1d1bbc6a21e5b0909ce3eb7)) - clara.bayley, Claude Opus 5.5
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) new boxmodelcollisions example "coalescence" for coalescence-only kernels - ([885bfef](https://github.com/yoctoyotta1024/CLEO/commit/885bfefb4e80efb4b9230a1eba8f5d0ab5b8f358)) - clara.bayley, Claude Opus 5.5
+#### Refactoring
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) move shima2009 and breakup boxmodelcollisions examples into their own folders - ([a7bf1de](https://github.com/yoctoyotta1024/CLEO/commit/a7bf1ded5b97fdc7f99d87505418f4f92f739bd3)) - clara.bayley, Claude Opus 5.5
+
+- - -
+
 ## [v0.82.0](https://github.com/yoctoyotta1024/CLEO/compare/f134f3e5bb38d8a7b2ae69dd9fc152e2a333fa94..v0.82.0) - 2026-12-09
 #### Features
 - add berry1967 as option for collision kernel of python bindings - ([f134f3e](https://github.com/yoctoyotta1024/CLEO/commit/f134f3e5bb38d8a7b2ae69dd9fc152e2a333fa94)) - clara.bayley, Claude Opus 5.5
