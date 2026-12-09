@@ -135,8 +135,8 @@ breakup parameters, other coupled-dynamics settings, etc.):
         atol : X                                          # absolute tolerance for implicit Euler integration
       coalescence:
         constcoaleff:
-          coaleff: X                                      # constant coalescence efficiency
-                                                          # (for SimmelHydroProb, Long1974Prob, and ConstCoalBuReFlag)
+          coaleff: X                                      # constant coalescence efficiency (for ConstCoalBuReFlag, and,
+                                                          # optionally, for BerryHydroProb, SimmelHydroProb, and Long1974Prob)
 
     ### Coupled Dynamics Parameters ###
     coupled_dynamics:

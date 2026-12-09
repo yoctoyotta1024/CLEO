@@ -199,8 +199,8 @@ The Examples
 
   *Hydrodynamic*
 
-  The ``shima2009.py`` example models collision-coalescence using Long's collision efficiency as
-  given by equation 13 of Simmel et al. 2002 :cite:`simmel2002`.
+  The ``shima2009.py`` example models collision-coalescence using the hydrodynamic kernel with
+  Berry's parameterisation of the collision efficiency :cite:`berry1967`.
 
   The plot produced, by default called ``${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/hydro_validation_[X].png``,
   should be similar to Fig.2(b) of Shima et al. 2009 :cite:p:`shima2009`.
@@ -208,7 +208,7 @@ The Examples
   *Low and List*
 
   The ``breakup.py`` example models collision-coalescence-rebound-breakup using the hydrodynamic
-  kernel with Long's collision efficiency as given by equation 13 of Simmel et al. 2002 :cite:`simmel2002`,
+  kernel as given by equation 9(a,b) of Berry 1967 :cite:`berry1967`,
   and the coalescence/breakup/rebound probability from Low and List 1982(a) :cite:`lowlist1982a`
   (see also McFarquhar 2004 :cite:`mcfarquhar2004`). If breakup occurs, a constant
   number of fragments is produced.
@@ -217,8 +217,8 @@ The Examples
 
   *Szakáll and Urbich*
 
-  The ``breakup.py`` example models collision-coalescence-rebound-breakup using the hydrodynamic kernel with Long's
-  collision efficiency as given by equation 13 of Simmel et al. 2002 :cite:`simmel2002`, and the
+  The ``breakup.py`` example models collision-coalescence-rebound-breakup using
+  the hydrodynamic kernel as given by equation 9(a,b) of Berry 1967 :cite:`berry1967`, and the
   coalescence/breakup/rebound probability from Szakáll and Urbich 2018 :cite:`szakall2018`.
   If breakup occurs, a constant number of fragments is produced.
 
@@ -226,8 +226,8 @@ The Examples
 
   *Testik and Straub*
 
-  The ``breakup.py`` example models collision-coalescence-rebound-breakup using the hydrodynamic kernel with Long's
-  collision efficiency as given by equation 13 of Simmel et al. 2002 :cite:`simmel2002`, and the
+  The ``breakup.py`` example models collision-coalescence-rebound-breakup using
+  the hydrodynamic kernel as given by equation 9(a,b) of Berry 1967 :cite:`berry1967`, and the
   coalescence/breakup/rebound probability based on section 4 of Testik et al. 2011 (figure 12)
   :cite:`testik2011` (first proposed in :cite:`testik2009`), as well as coalescence efficiency and number of fragements
   produced from Straub et al. 2010 and Schlottke et al. 2010 respectively (:cite:`schlottke2010`, :cite:`straub2010`).
@@ -249,7 +249,7 @@ The Examples
 
       $ sbatch scripts/levante/cpu.sh all shima2009
 
-    By default the golovin executable and two examples using the ``simmelcolls`` executable will be
+    By default the golovin executable and two examples using the ``berrycolls`` executable will be
     compiled and run. You can change this by editing ``--kernels golovin hydro1 hydro2`` in
     the ``shima2009`` entry of ``scripts/common/examples.sh``.
 
@@ -262,9 +262,10 @@ The Examples
 
     **Hydro1 and Hydro2**
 
-    These examples model collision-coalescence using Long's collision efficiency as given by
-    equation 13 of Simmel et al. 2002 :cite:`simmel2002`. The two examples use almost identical
-    initial conditions and collision timesteps, as in Shima et al. 2009 :cite:p:`shima2009`.
+    These examples model collision-coalescence using the hydrodynamic kernel with Berry's
+    parameterisation of the collision efficiency :cite:`berry1967`. The two
+    examples use almost identical initial conditions and collision timesteps, as in Shima et al.
+    2009 :cite:p:`shima2009`.
 
     The plots produced, by default called ``${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/hydro_validation_1.png`` and
     ``${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/hydro_validation_2.png``, should be comparable to
@@ -283,7 +284,7 @@ The Examples
 
     By default kernels including collision-coalescence, breakup and rebound will be compiled and
     run. You can change this by editing
-    ``--kernels constcoal consteffhydro long1974 berry simmel lowlist szakallurbich testikstraub``
+    ``--kernels constcoal consteffhydro long berry simmel lowlist szakallurbich testikstraub``
     in the ``breakup`` entry of ``scripts/common/examples.sh``.
 
 

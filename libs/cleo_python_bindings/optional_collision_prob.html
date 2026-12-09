@@ -515,6 +515,7 @@
 <em>#include &lt;optional_collision_prob.hpp&gt;</em></div>
 <p>Different options for the probability of collision-coalescence combined into one struct. </p>
 <p>The kernel used is chosen at run time from:<ul class="simple">
+<li><p>”berry1967”: <a class="reference internal" href="../superdrops/collisions/berryhydroprob.html#structBerryHydroProb"><span class="std std-ref">BerryHydroProb</span></a>, i.e. the hydrodynamic kernel with Berry 1967’s collision efficiency (as in PySDM’s “Hydrodynamic” kernel) and Rogers et al. 1993 / Gunn–Kinzer terminal velocities</p></li>
 <li><p>”simmel2002”: <a class="reference internal" href="../superdrops/collisions/simmelhydroprob.html#structSimmelHydroProb"><span class="std std-ref">SimmelHydroProb</span></a>, i.e. Long’s hydrodynamic kernel according to Simmel et al. 2002</p></li>
 <li><p>”long1974”: <a class="reference internal" href="../superdrops/collisions/long1974prob.html#structLong1974Prob"><span class="std std-ref">Long1974Prob</span></a>, i.e. Long 1974’s polynomial kernel</p></li>
 <li><p>”consteffhydro”: <a class="reference internal" href="../superdrops/collisions/consteffhydroprob.html#structConstEffHydroProb"><span class="std std-ref">ConstEffHydroProb</span></a>, i.e. the hydrodynamic kernel with a constant collision efficiency and Rogers et al. 1993 / Gunn–Kinzer terminal velocities </p></li>
@@ -555,7 +556,7 @@
 <dd><p>Returns integer for the kernel option corresponding to a name, e.g. from a config file. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>name</strong> – The name of the kernel, either “simmel2002”, “long1974” or “consteffhydro”. </p>
+<dd class="field-odd"><p><strong>name</strong> – The name of the kernel, either “berry1967”, “simmel2002”, “long1974”, or “consteffhydro”. </p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>integer for the kernel option. </p>
@@ -573,21 +574,27 @@
 </dd></dl>
 
 <dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N21OptionalCollisionProb9berry1967E">
+<span id="_CPPv3N21OptionalCollisionProb9berry1967E"></span><span id="_CPPv2N21OptionalCollisionProb9berry1967E"></span><span id="OptionalCollisionProb::berry1967__BerryHydroProb:RogersGKTerminalVelocity:"></span><span class="target" id="classOptionalCollisionProb_1a63a5bac420fc7473363519b5aa9893ea"></span><a class="reference internal" href="../superdrops/collisions/berryhydroprob.html#_CPPv4I_15VelocityFormulaE14BerryHydroProb" title="BerryHydroProb"><span class="n"><span class="pre">BerryHydroProb</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../superdrops/terminalvelocity.html#_CPPv424RogersGKTerminalVelocity" title="RogersGKTerminalVelocity"><span class="n"><span class="pre">RogersGKTerminalVelocity</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">berry1967</span></span></span><a class="headerlink" href="#_CPPv4N21OptionalCollisionProb9berry1967E" title="Link to this definition">¶</a><br /></dt>
+<dd><p>kernel = 0; “berry1967” </p>
+</dd></dl>
+
+<dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N21OptionalCollisionProb10simmel2002E">
 <span id="_CPPv3N21OptionalCollisionProb10simmel2002E"></span><span id="_CPPv2N21OptionalCollisionProb10simmel2002E"></span><span id="OptionalCollisionProb::simmel2002__SimmelHydroProb"></span><span class="target" id="classOptionalCollisionProb_1a8a39bfd0efdb979dec0d20a2fff989c8"></span><a class="reference internal" href="../superdrops/collisions/simmelhydroprob.html#_CPPv415SimmelHydroProb" title="SimmelHydroProb"><span class="n"><span class="pre">SimmelHydroProb</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">simmel2002</span></span></span><a class="headerlink" href="#_CPPv4N21OptionalCollisionProb10simmel2002E" title="Link to this definition">¶</a><br /></dt>
-<dd><p>kernel = 0; “simmel2002” </p>
+<dd><p>kernel = 1; “simmel2002” </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N21OptionalCollisionProb8long1974E">
 <span id="_CPPv3N21OptionalCollisionProb8long1974E"></span><span id="_CPPv2N21OptionalCollisionProb8long1974E"></span><span id="OptionalCollisionProb::long1974__Long1974Prob"></span><span class="target" id="classOptionalCollisionProb_1a2e41b51dda678a213a7898c59c450738"></span><a class="reference internal" href="../superdrops/collisions/long1974prob.html#_CPPv412Long1974Prob" title="Long1974Prob"><span class="n"><span class="pre">Long1974Prob</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">long1974</span></span></span><a class="headerlink" href="#_CPPv4N21OptionalCollisionProb8long1974E" title="Link to this definition">¶</a><br /></dt>
-<dd><p>kernel = 1; “long1974” </p>
+<dd><p>kernel = 2; “long1974” </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N21OptionalCollisionProb13consteffhydroE">
 <span id="_CPPv3N21OptionalCollisionProb13consteffhydroE"></span><span id="_CPPv2N21OptionalCollisionProb13consteffhydroE"></span><span id="OptionalCollisionProb::consteffhydro__ConstEffHydroProb:RogersGKTerminalVelocity:"></span><span class="target" id="classOptionalCollisionProb_1ac00f332eabb0e2c2af43f52c637bfc0e"></span><a class="reference internal" href="../superdrops/collisions/consteffhydroprob.html#_CPPv4I_15VelocityFormulaE17ConstEffHydroProb" title="ConstEffHydroProb"><span class="n"><span class="pre">ConstEffHydroProb</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../superdrops/terminalvelocity.html#_CPPv424RogersGKTerminalVelocity" title="RogersGKTerminalVelocity"><span class="n"><span class="pre">RogersGKTerminalVelocity</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">consteffhydro</span></span></span><a class="headerlink" href="#_CPPv4N21OptionalCollisionProb13consteffhydroE" title="Link to this definition">¶</a><br /></dt>
-<dd><p>kernel = 2; “consteffhydro” </p>
+<dd><p>kernel = 3; “consteffhydro” </p>
 </dd></dl>
 
 </div>
@@ -658,6 +665,7 @@
 <li><a class="reference internal" href="#_CPPv4NK21OptionalCollisionProbclERK9SuperdropRK9SuperdropKdKd"><code class="docutils literal notranslate"><span class="pre">operator()()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N21OptionalCollisionProb44get_optional_collision_prob_kernel_from_nameERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">get_optional_collision_prob_kernel_from_name()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N21OptionalCollisionProb6kernelE"><code class="docutils literal notranslate"><span class="pre">kernel</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N21OptionalCollisionProb9berry1967E"><code class="docutils literal notranslate"><span class="pre">berry1967</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N21OptionalCollisionProb10simmel2002E"><code class="docutils literal notranslate"><span class="pre">simmel2002</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N21OptionalCollisionProb8long1974E"><code class="docutils literal notranslate"><span class="pre">long1974</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N21OptionalCollisionProb13consteffhydroE"><code class="docutils literal notranslate"><span class="pre">consteffhydro</span></code></a></li>
