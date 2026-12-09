@@ -4,7 +4,7 @@ Copyright (c) 2025 MPI-M, Clara Bayley
 
 ----- CLEO -----
 File: shima2009_plotting.py
-Project: boxmodelcollisions
+Project: shima2009
 Created Date: Friday 22nd August 2025
 Author: Clara Bayley (CB)
 Additional Contributors:

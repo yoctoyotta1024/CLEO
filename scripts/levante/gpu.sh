@@ -75,6 +75,7 @@ export CLEO_MACHINE="levante"
 examples=(
   "as2017 cuda gcc"
   "breakup cuda gcc"
+  "coalescence cuda gcc"
   "constthermo2d cuda gcc"
   "cuspbifurc cuda gcc"
   "divfree2d cuda gcc"

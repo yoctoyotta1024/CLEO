@@ -1,0 +1,71 @@
+# ----- CLEO -----
+# File: coalescence_config.yaml
+# Project: coalescence
+# Created Date: Wednesday 9th December 2026
+# Author: Clara Bayley (CB)
+# Additional Contributors:
+# -----
+# License: BSD 3-Clause "New" or "Revised" License
+# https://opensource.org/licenses/BSD-3-Clause
+# -----
+# Copyright (c) 2023 MPI-M, Clara Bayley
+# -----
+# File Description:
+# Configuration file for example of collisions in CLEO SDM 0-D box model.
+# Note: The initial superdroplets data read from file "initsupers_filename" can be made with
+# CLEO's cleopy module (see Python script "roughpaper/roughpaper_inputfiles.py" for example of usage).
+# Likewise the "grid_filename" can be made using cleopy (see "roughpaper/roughpaper_inputfiles.py"),
+# and so can the thermodynamics files when using coupled thermodynamics "fromfile".
+#
+
+### Initialization Parameters for coalescence_inputfiles.py ###
+python_inputfiles:
+  zgrid: 100                                    # domain size in z [m]
+  xgrid: 100                                    # domain size in x [m]
+  ygrid: 100                                    # domain size in x [m]
+  dryradius: 1e-16                              # all SDs have negligible solute [m]
+  rspan:                                        # [min, max] range of radii to sample [m]
+    - 1e-7
+    - 9e-5
+  volexpr0: 30.531e-6                           # peak of volume exponential distribution [m]
+  numconc: 8388608                              # = 2**23  # total no. conc of real droplets [m^-3]
+
+### Kokkos Initialization Parameters ###
+kokkos_settings:
+  num_threads: 128                                              # number of threads for host parallel backend
+
+### SDM Runtime Parameters ###
+domain:
+  nspacedims: 0                                                 # no. of spatial dimensions to model
+  ngbxs: 1                                                      # total number of Gbxs
+  maxnsupers: 8192                                              # maximum number of SDs
+
+timesteps:
+  CONDTSTEP: 200                                                # time between SD condensation [s]
+  COLLTSTEP: 1                                                  # time between SD collision [s]
+  MOTIONTSTEP: 200                                              # time between SDM motion [s]
+  COUPLTSTEP: 2000                                              # time between dynamic couplings [s]
+  OBSTSTEP: 200                                                 # time between SDM observations [s]
+  T_END: 2400                                                   # time span of integration from 0s to T_END [s]
+
+### Initialisation Parameters ###
+inputfiles:
+  constants_filename: ./libs/cleoconstants.hpp                   # name of file for values of physical constants
+  grid_filename: ./build/share/coalescence_dimlessGBxboundaries.dat  # binary filename for initialisation of GBxs / GbxMaps
+
+initsupers:
+  type: frombinary                                               # type of initialisation of super-droplets
+  initsupers_filename: ./build/share/coalescence_dimlessSDsinit.dat  # binary filename for initialisation of SDs
+
+### Output Parameters ###
+outputdata:
+  setup_filename: ./build/bin/coalescence_setup.txt               # .txt filename to copy configuration to
+  zarrbasedir: ./build/bin/coalescence_sol.zarr                   # zarr store base directory
+  maxchunk: 2500000                                           # maximum no. of elements in chunks of zarr store array
+
+### Microphysics Parameters ###
+microphysics:
+  coalescence:
+    constcoaleff:
+      coaleff: 0.85                                           # constant coalescence efficiency (for ConstCoalBuReFlag, and,
+                                                              # optionally, for BerryHydroProb, SimmelHydroProb, and Long1974Prob)

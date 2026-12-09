@@ -3,9 +3,9 @@ Copyright (c) 2024 MPI-M, Clara Bayley
 
 
 ----- CLEO -----
-File: breakup.py
-Project: boxmodelcollisions
-Created Date: Friday 14th June 2024
+File: coalescence.py
+Project: coalescence
+Created Date: Wednesday 9th December 2026
 Author: Clara Bayley (CB)
 Additional Contributors:
 -----
@@ -14,8 +14,8 @@ https://opensource.org/licenses/BSD-3-Clause
 -----
 File Description:
 Script generates input files, runs CLEO 0-D box model executables for
-collisions with selected collision kernels with breakup (e.g. Low and Lists's)
-to create data. Then plots results analgous to Shima et al. 2009 Fig. 2(b)
+collisions with selected collision-coalescence kernels.
+Then plots results analogous to Shima et al. 2009 Fig. 2(b).
 """
 
 # %%
@@ -45,14 +45,9 @@ parser.add_argument(
     nargs="*",
     choices=[
         "berry",
-        "constcoal",
         "consteffhydro",
         "long",
         "simmel",
-        "lowlist",
-        "straub",
-        "szakallurbich",
-        "testikstraub",
     ],
     type=str,
     help="kernel examples to run",
@@ -93,27 +88,22 @@ kernel_configs = {}  # kernel: [config_filename, config_params]
 isfigures = [False, True]  # booleans for [showing, saving] initialisation figures
 
 for k in kernels:
-    cf = path2build / "tmp" / f"breakup_{k}_config.yaml"
+    cf = path2build / "tmp" / f"coalescence_{k}_config.yaml"
     cp = {
         "constants_filename": str(path2CLEO / "libs" / "cleoconstants.hpp"),
-        "grid_filename": str(sharepath / "breakup_dimlessGBxboundaries.dat"),
+        "grid_filename": str(sharepath / "coalescence_dimlessGBxboundaries.dat"),
         "maxnsupers": 8192,
-        "initsupers_filename": str(sharepath / f"breakup_{k}_dimlessSDsinit.dat"),
-        "setup_filename": str(binpath / f"breakup_{k}_setup.txt"),
-        "zarrbasedir": str(binpath / f"breakup_{k}_sol.zarr"),
+        "initsupers_filename": str(sharepath / f"coalescence_{k}_dimlessSDsinit.dat"),
+        "setup_filename": str(binpath / f"coalescence_{k}_setup.txt"),
+        "zarrbasedir": str(binpath / f"coalescence_{k}_sol.zarr"),
     }
     kernel_configs[k] = [cf, cp]
 
 executables = {
     "berry": "berrycolls",
-    "constcoal": "constcoalcolls",
     "consteffhydro": "consteffhydrocolls",
     "long": "longcolls",
     "simmel": "simmelcolls",
-    "lowlist": "lowlistcolls",
-    "straub": "straubcolls",
-    "szakallurbich": "szakallurbichcolls",
-    "testikstraub": "testikstraubcolls",
 }
 
 
@@ -163,10 +153,14 @@ def inputfiles(
         Path(config["initsupers"]["initsupers_filename"]).unlink(missing_ok=True)
 
     ### --- input binary files generation --- ###
-    # equivalent to ``import breakup_inputfiles`` followed by
-    # ``breakup_inputfiles.main(path2CLEO, path2build, ...)``
+    # equivalent to ``import coalescence_inputfiles`` followed by
+    # ``coalescence_inputfiles.main(path2CLEO, path2build, ...)``
     inputfiles_script = (
-        path2CLEO / "examples" / "boxmodelcollisions" / "breakup_inputfiles.py"
+        path2CLEO
+        / "examples"
+        / "boxmodelcollisions"
+        / "coalescence"
+        / "coalescence_inputfiles.py"
     )
     python = sys.executable
     cmd = [
@@ -206,7 +200,11 @@ def run_executable(executable, config_filename):
 
 def plot_results(path2CLEO, savefigpath, kernels, config_filenames):
     plotting_script = (
-        path2CLEO / "examples" / "boxmodelcollisions" / "breakup_plotting.py"
+        path2CLEO
+        / "examples"
+        / "boxmodelcollisions"
+        / "coalescence"
+        / "coalescence_plotting.py"
     )
     python = sys.executable
 
@@ -221,8 +219,8 @@ def plot_results(path2CLEO, savefigpath, kernels, config_filenames):
         config["inputfiles"]["grid_filename"]
     )  # same grid for all datasets
 
-    # equivalent to ``import breakup_plotting`` followed by
-    # ``breakup_plotting.main(path2CLEO, savefigpath, ...)``
+    # equivalent to ``import coalescence_plotting`` followed by
+    # ``coalescence_plotting.main(path2CLEO, savefigpath, ...)``
     cmd = [
         python,
         plotting_script,
