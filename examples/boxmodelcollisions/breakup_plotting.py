@@ -66,6 +66,7 @@ def parse_arguments():
         "--kernels",
         nargs="*",
         choices=[
+            "berry",
             "constcoal",
             "consteffhydro",
             "long1974",
@@ -161,6 +162,7 @@ def plot_allkernels_results(
 
     styles = {
         "constcoal": ["Const E_coal", "grey", 1.0],
+        "berry": ["Berry (coal only)", "darkslategray", 0.8],
         "consteffhydro": ["Const E_coll (coal only)", "brown", 0.8],
         "long1974": ["Long (coal only)", "darkblue", 0.8],
         "simmel": ["Simmel (coal only)", "black", 0.8],

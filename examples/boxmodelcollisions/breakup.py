@@ -44,6 +44,7 @@ parser.add_argument(
     "--kernels",
     nargs="*",
     choices=[
+        "berry",
         "constcoal",
         "consteffhydro",
         "long1974",
@@ -104,11 +105,12 @@ for k in kernels:
     kernel_configs[k] = [cf, cp]
 
 executables = {
-    "long1974": "long1974colls",
+    "berry": "berrycolls",
+    "constcoal": "constcoalcolls",
     "consteffhydro": "consteffhydrocolls",
+    "long1974": "long1974colls",
     "simmel": "simmelcolls",
     "lowlist": "lowlistcolls",
-    "constcoal": "constcoalcolls",
     "straub": "straubcolls",
     "szakallurbich": "szakallurbichcolls",
     "testikstraub": "testikstraubcolls",
