@@ -39,6 +39,10 @@ jobs:
     needs: setup
     uses: ./.github/workflows/long1974colls.yml
 
+  berrycolls:
+    needs: setup
+    uses: ./.github/workflows/berrycolls.yml
+
   simmelcolls:
     needs: setup
     uses: ./.github/workflows/simmelcolls.yml
