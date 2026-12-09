@@ -21,19 +21,20 @@
  */
 
 #include "./main_impl.hpp"
+#include "superdrops/collisions/berryhydroprob.hpp"
 #include "superdrops/collisions/breakup.hpp"
 #include "superdrops/collisions/breakup_nfrags.hpp"
 #include "superdrops/collisions/coalbure.hpp"
 #include "superdrops/collisions/coalbure_flag.hpp"
 #include "superdrops/collisions/coalescence.hpp"
-#include "superdrops/collisions/simmelhydroprob.hpp"
 #include "superdrops/terminalvelocity.hpp"
 
 struct StraubCreateMicrophysics {
   MicrophysicalProcess auto operator()(const Config& config, const Timesteps& tsteps) const {
-    const PairProbability auto collprob = SimmelHydroProb();
-    const NFragments auto nfrags = CollisionKineticEnergyNFrags(RogersGKTerminalVelocity{});
-    const CoalBuReFlag auto coalbure_flag = StraubCoalBuReFlag(RogersGKTerminalVelocity{});
+    const auto tv = RogersGKTerminalVelocity{};
+    const PairProbability auto collprob = BerryHydroProb(tv);
+    const NFragments auto nfrags = CollisionKineticEnergyNFrags(tv);
+    const CoalBuReFlag auto coalbure_flag = StraubCoalBuReFlag(tv);
     const MicrophysicalProcess auto colls =
         CoalBuRe(tsteps.get_collstep(), &step2realtime, collprob, nfrags, coalbure_flag);
     return colls;
