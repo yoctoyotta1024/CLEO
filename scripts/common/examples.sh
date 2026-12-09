@@ -36,8 +36,8 @@ load_example_config() {
       build_flags="-DCLEO_COUPLED_DYNAMICS=null -DCLEO_DOMAIN=cartesian ${cleo_common_flags}"
       executables="constcoalcolls consteffhydrocolls longcolls berrycolls simmelcolls lowlistcolls szakallurbichcolls testikstraubcolls"
 
-      pythonscript=${CLEO_PATH2CLEO}/examples/boxmodelcollisions/breakup.py
-      src_config_filename=${CLEO_PATH2CLEO}/examples/boxmodelcollisions/src/config/breakup_config.yaml
+      pythonscript=${CLEO_PATH2CLEO}/examples/boxmodelcollisions/breakup/breakup.py
+      src_config_filename=${CLEO_PATH2CLEO}/examples/boxmodelcollisions/breakup/breakup_config.yaml
       script_args="${src_config_filename} --kernels constcoal consteffhydro long berry simmel lowlist szakallurbich testikstraub"
       ;;
 
@@ -155,8 +155,8 @@ load_example_config() {
       build_flags="-DCLEO_COUPLED_DYNAMICS=null -DCLEO_DOMAIN=cartesian ${cleo_common_flags}"
       executables="golcolls berrycolls"
 
-      pythonscript=${CLEO_PATH2CLEO}/examples/boxmodelcollisions/shima2009.py
-      src_config_filename=${CLEO_PATH2CLEO}/examples/boxmodelcollisions/src/config/shima2009_config.yaml
+      pythonscript=${CLEO_PATH2CLEO}/examples/boxmodelcollisions/shima2009/shima2009.py
+      src_config_filename=${CLEO_PATH2CLEO}/examples/boxmodelcollisions/shima2009/shima2009_config.yaml
       script_args="${src_config_filename} --kernels golovin hydro1 hydro2"
       ;;
 

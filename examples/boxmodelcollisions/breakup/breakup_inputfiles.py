@@ -3,9 +3,9 @@ Copyright (c) 2025 MPI-M, Clara Bayley
 
 
 ----- CLEO -----
-File: shima2009_inputfiles.py
-Project: boxmodelcollisions
-Created Date: Thursday 21st August 2025
+File: breakup_inputfiles.py
+Project: breakup
+Created Date: Friday 22nd August 2025
 Author: Clara Bayley (CB)
 Additional Contributors:
 -----
@@ -13,9 +13,9 @@ License: BSD 3-Clause "New" or "Revised" License
 https://opensource.org/licenses/BSD-3-Clause
 -----
 File Description:
-Script for generating input files for CLEO 0-D box model for collisions
-using the Golovin or Hydrodynamic (Berry 1967 collision efficiency) kernel
-comparably to Shima et al. 2009 Fig. 2
+Script for generating input files for CLEO 0-D box model for collisions using
+selected collision kernels with breakup (e.g. Low and Lists's) in a way
+comparable to Shima et al. 2009 Fig. 2(b)
 """
 
 
@@ -38,7 +38,17 @@ def parse_arguments():
     parser.add_argument(
         "kernel",
         type=str,
-        choices=["golovin", "hydro1", "hydro2"],
+        choices=[
+            "berry",
+            "constcoal",
+            "consteffhydro",
+            "long",
+            "simmel",
+            "lowlist",
+            "straub",
+            "szakallurbich",
+            "testikstraub",
+        ],
         help="kernel example to run",
     )
     parser.add_argument(
@@ -71,66 +81,6 @@ def parse_arguments():
 
 
 # %%
-### ------------------------- FUNCTION DEFINITIONS ------------------------- ###
-def initial_superdroplet_conditions_for_setup(
-    path2CLEO,
-    config_filename,
-    nsupers,
-    radiigen,
-    xiprobdist,
-    numconc,
-    isfigures=None,
-    savefigpath=None,
-    savelabel="",
-    gbxs2plt="all",
-):
-    from pathlib import Path
-
-    from ruamel.yaml import YAML
-
-    from cleopy import geninitconds
-    from cleopy.initsuperdropsbinary_src import attrsgen, rgens
-
-    ### --- Load the config YAML file --- ###
-    if isfigures is None:
-        isfigures = [False, False]
-    yaml = YAML()
-    with open(config_filename, "r") as file:
-        config = yaml.load(file)
-    pyconfig = config["python_inputfiles"]
-
-    ### --- settings for superdroplet attributes --- ###
-    dryradius = pyconfig["dryradius"]
-    dryradiigen = rgens.MonoAttrGen(dryradius)
-    coord3gen = None  # do not generate superdroplet coords
-    coord1gen = None
-    coord2gen = None
-
-    initattrsgen = attrsgen.AttrsGenerator(
-        radiigen, dryradiigen, xiprobdist, coord3gen, coord1gen, coord2gen
-    )
-
-    ### ----- write initial superdroplets binary ----- ###
-    constants_filename = Path(config["inputfiles"]["constants_filename"])
-    initsupers_filename = Path(config["initsupers"]["initsupers_filename"])
-    grid_filename = Path(config["inputfiles"]["grid_filename"])
-    geninitconds.generate_initial_superdroplet_conditions(
-        initattrsgen,
-        initsupers_filename,
-        config_filename,
-        constants_filename,
-        grid_filename,
-        nsupers,
-        numconc,
-        isprintinfo=True,
-        isfigures=isfigures,
-        savefigpath=savefigpath,
-        gbxs2plt=gbxs2plt,
-        savelabel=savelabel,
-    )
-
-
-# %%
 ### -------------------------------- MAIN ---------------------------------- ###
 def main(
     path2CLEO,
@@ -145,11 +95,11 @@ def main(
 ):
     from pathlib import Path
 
-    import attrgens_shima2009
     import numpy as np
     from ruamel.yaml import YAML
 
     from cleopy import geninitconds
+    from cleopy.initsuperdropsbinary_src import attrsgen, probdists, rgens
 
     if path2CLEO == path2build:
         raise ValueError("build directory cannot be CLEO")
@@ -177,31 +127,24 @@ def main(
     ygrid = np.asarray([0, pyconfig["ygrid"]])
 
     ### --- settings for initial superdroplets --- ###
+    # settings for superdroplet coordinates
     nsupers = int(config["domain"]["maxnsupers"])
 
-    ### --- settings for initial superdroplets for setup 1 --- ###
-    # radius distirbution from exponential in droplet volume
-    rspan_1 = list(pyconfig["rspan_1"])
-    volexpr0_1 = pyconfig["volexpr0_1"]
-    numconc_1 = pyconfig["numconc_1"]
+    # settings for superdroplet attributes
+    dryradius = pyconfig["dryradius"]
+    coord3gen = None  # do not generate superdroplet coords
+    coord1gen = None
+    coord2gen = None
+
+    # radius distribution from exponential in droplet volume
+    rspan = list(pyconfig["rspan"])
+    volexpr0 = pyconfig["volexpr0"]
+    numconc = pyconfig["numconc"]
 
     # attribute generators
-    xiprobdist_1 = attrgens_shima2009.SampleXiShima2009()
-    radiigen_1 = attrgens_shima2009.SampleRadiiShima2009(
-        volexpr0_1, rspan_1
-    )  # radii are sampled from rspan [m]
-
-    ### --- settings for initial superdroplets for setup 2 --- ###
-    # radius distirbution from exponential in droplet volume
-    rspan_2 = list(pyconfig["rspan_2"])
-    volexpr0_2 = pyconfig["volexpr0_2"]
-    numconc_2 = pyconfig["numconc_2"]
-
-    # attribute generators
-    xiprobdist_2 = attrgens_shima2009.SampleXiShima2009()
-    radiigen_2 = attrgens_shima2009.SampleRadiiShima2009(
-        volexpr0_2, rspan_2
-    )  # radii are sampled from rspan [m]
+    xiprobdist = probdists.VolExponential(volexpr0, rspan)
+    radiigen = rgens.SampleLog10RadiiGen(rspan)  # radii are sampled from rspan [m]
+    dryradiigen = rgens.MonoAttrGen(dryradius)
 
     ### --------------------- BINARY FILES GENERATION ---------------------- ###
     ### ----- write gridbox boundaries binary ----- ###
@@ -220,36 +163,24 @@ def main(
 
     ### ----- write initial superdroplets binary ----- ###
     if gen_supers:
-        if "golovin" == kernel or "hydro1" == kernel:
-            initial_superdroplet_conditions_for_setup(
-                path2CLEO,
-                config_filename,
-                nsupers,
-                radiigen_1,
-                xiprobdist_1,
-                numconc_1,
-                isfigures=isfigures,
-                savefigpath=savefigpath,
-                savelabel=f"_{kernel}",
-                gbxs2plt=SDgbxs2plt,
-            )
-        elif "hydro2" == kernel:
-            initial_superdroplet_conditions_for_setup(
-                path2CLEO,
-                config_filename,
-                nsupers,
-                radiigen_2,
-                xiprobdist_2,
-                numconc_2,
-                isfigures=isfigures,
-                savefigpath=savefigpath,
-                savelabel=f"_{kernel}",
-                gbxs2plt=SDgbxs2plt,
-            )
-        else:
-            raise ValueError(
-                "kernel for examples not recognised, please choose from: golovin, hydro1 or hydro2"
-            )
+        initsupers_filename = Path(config["initsupers"]["initsupers_filename"])
+        initattrsgen = attrsgen.AttrsGenerator(
+            radiigen, dryradiigen, xiprobdist, coord3gen, coord1gen, coord2gen
+        )
+        geninitconds.generate_initial_superdroplet_conditions(
+            initattrsgen,
+            initsupers_filename,
+            config_filename,
+            constants_filename,
+            grid_filename,
+            nsupers,
+            numconc,
+            isprintinfo=True,
+            isfigures=isfigures,
+            savefigpath=savefigpath,
+            gbxs2plt=SDgbxs2plt,
+            savelabel=f"_{kernel}",
+        )
 
 
 # %%

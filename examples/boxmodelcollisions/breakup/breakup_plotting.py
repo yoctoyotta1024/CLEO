@@ -4,7 +4,7 @@ Copyright (c) 2025 MPI-M, Clara Bayley
 
 ----- CLEO -----
 File: breakup_plotting.py
-Project: boxmodelcollisions
+Project: breakup
 Created Date: Friday 22nd August 2025
 Author: Clara Bayley (CB)
 Additional Contributors:

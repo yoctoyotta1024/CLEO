@@ -4,7 +4,7 @@ Copyright (c) 2024 MPI-M, Clara Bayley
 
 ----- CLEO -----
 File: attrgens_shima2009.py
-Project: boxmodelcollisions
+Project: shima2009
 Created Date: Saturday 15th June 2024
 Author: Clara Bayley (CB)
 Additional Contributors:

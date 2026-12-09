@@ -186,7 +186,8 @@ The Examples
 .. dropdown:: Box Model Collisions
   :animate: fade-in
 
-  These examples, ``shima2009.py`` and ``breakup.py``, in ``examples/boxmodelcollisions/`` are for a
+  These examples, ``shima2009.py`` and ``breakup.py``, in
+  ``examples/boxmodelcollisions/shima2009/`` and ``examples/boxmodelcollisions/breakup/`` are for a
   0-D box model with various collision kernels. The setup mimics that in Shima et al. 2009
   section 5.1.4 :cite:`shima2009`. *Note*: due to the randomness of the initial super-droplet
   conditions and the collision algorithm, each run of these examples will not be completely identical,

@@ -3,9 +3,9 @@ Copyright (c) 2024 MPI-M, Clara Bayley
 
 
 ----- CLEO -----
-File: shima2009.py
-Project: boxmodelcollisions
-Created Date: Friday 17th November 2023
+File: breakup.py
+Project: breakup
+Created Date: Friday 14th June 2024
 Author: Clara Bayley (CB)
 Additional Contributors:
 -----
@@ -13,9 +13,9 @@ License: BSD 3-Clause "New" or "Revised" License
 https://opensource.org/licenses/BSD-3-Clause
 -----
 File Description:
-Script generates input files, runs CLEO 0-D box model executables for collisions
-with selected collision kernels, e.g. Golovin's kernel or Berry 1967's Hydrodynamic kernel.
-Then plots results comparable to Shima et al. 2009 Fig. 2
+Script generates input files, runs CLEO 0-D box model executables for
+collisions with selected collision kernels with breakup (e.g. Low and Lists's)
+to create data. Then plots results analgous to Shima et al. 2009 Fig. 2(b)
 """
 
 # %%
@@ -43,7 +43,17 @@ parser.add_argument(
 parser.add_argument(
     "--kernels",
     nargs="*",
-    choices=["golovin", "hydro1", "hydro2"],
+    choices=[
+        "berry",
+        "constcoal",
+        "consteffhydro",
+        "long",
+        "simmel",
+        "lowlist",
+        "straub",
+        "szakallurbich",
+        "testikstraub",
+    ],
     type=str,
     help="kernel examples to run",
 )
@@ -82,52 +92,28 @@ kernel_configs = {}  # kernel: [config_filename, config_params]
 
 isfigures = [False, True]  # booleans for [showing, saving] initialisation figures
 
-if "golovin" in kernels:
-    k = "golovin"
-    cf = path2build / "tmp" / f"shima2009_{k}_config.yaml"
+for k in kernels:
+    cf = path2build / "tmp" / f"breakup_{k}_config.yaml"
     cp = {
         "constants_filename": str(path2CLEO / "libs" / "cleoconstants.hpp"),
-        "grid_filename": str(sharepath / "shima2009_dimlessGBxboundaries.dat"),
-        "COLLTSTEP": 1,
-        "maxnsupers": 4096,
-        "initsupers_filename": str(sharepath / f"shima2009_{k}_dimlessSDsinit.dat"),
-        "setup_filename": str(binpath / f"shima2009_{k}_setup.txt"),
-        "zarrbasedir": str(binpath / f"shima2009_{k}_sol.zarr"),
-    }
-    kernel_configs[k] = [cf, cp]
-
-if "hydro1" in kernels:
-    k = "hydro1"
-    cf = path2build / "tmp" / f"shima2009_{k}_config.yaml"
-    cp = {
-        "constants_filename": str(path2CLEO / "libs" / "cleoconstants.hpp"),
-        "grid_filename": str(sharepath / "shima2009_dimlessGBxboundaries.dat"),
-        "COLLTSTEP": 1,
-        "maxnsupers": 4096,
-        "initsupers_filename": str(sharepath / f"shima2009_{k}_dimlessSDsinit.dat"),
-        "setup_filename": str(binpath / f"shima2009_{k}_setup.txt"),
-        "zarrbasedir": str(binpath / f"shima2009_{k}_sol.zarr"),
-    }
-    kernel_configs[k] = [cf, cp]
-
-if "hydro2" in kernels:
-    k = "hydro2"
-    cf = path2build / "tmp" / f"shima2009_{k}_config.yaml"
-    cp = {
-        "constants_filename": str(path2CLEO / "libs" / "cleoconstants.hpp"),
-        "grid_filename": str(sharepath / "shima2009_dimlessGBxboundaries.dat"),
-        "COLLTSTEP": 0.1,
+        "grid_filename": str(sharepath / "breakup_dimlessGBxboundaries.dat"),
         "maxnsupers": 8192,
-        "initsupers_filename": str(sharepath / f"shima2009_{k}_dimlessSDsinit.dat"),
-        "setup_filename": str(binpath / f"shima2009_{k}_setup.txt"),
-        "zarrbasedir": str(binpath / f"shima2009_{k}_sol.zarr"),
+        "initsupers_filename": str(sharepath / f"breakup_{k}_dimlessSDsinit.dat"),
+        "setup_filename": str(binpath / f"breakup_{k}_setup.txt"),
+        "zarrbasedir": str(binpath / f"breakup_{k}_sol.zarr"),
     }
     kernel_configs[k] = [cf, cp]
 
 executables = {
-    "golovin": "golcolls",
-    "hydro1": "berrycolls",
-    "hydro2": "berrycolls",
+    "berry": "berrycolls",
+    "constcoal": "constcoalcolls",
+    "consteffhydro": "consteffhydrocolls",
+    "long": "longcolls",
+    "simmel": "simmelcolls",
+    "lowlist": "lowlistcolls",
+    "straub": "straubcolls",
+    "szakallurbich": "szakallurbichcolls",
+    "testikstraub": "testikstraubcolls",
 }
 
 
@@ -177,10 +163,14 @@ def inputfiles(
         Path(config["initsupers"]["initsupers_filename"]).unlink(missing_ok=True)
 
     ### --- input binary files generation --- ###
-    # equivalent to ``import shima2009_inputfiles`` followed by
-    # ``shima2009_inputfiles.main(path2CLEO, path2build, ...)``
+    # equivalent to ``import breakup_inputfiles`` followed by
+    # ``breakup_inputfiles.main(path2CLEO, path2build, ...)``
     inputfiles_script = (
-        path2CLEO / "examples" / "boxmodelcollisions" / "shima2009_inputfiles.py"
+        path2CLEO
+        / "examples"
+        / "boxmodelcollisions"
+        / "breakup"
+        / "breakup_inputfiles.py"
     )
     python = sys.executable
     cmd = [
@@ -218,31 +208,39 @@ def run_executable(executable, config_filename):
     subprocess.run(cmd, check=True)
 
 
-def plot_results(path2CLEO, config_filename, savefigpath, kernel):
+def plot_results(path2CLEO, savefigpath, kernels, config_filenames):
     plotting_script = (
-        path2CLEO / "examples" / "boxmodelcollisions" / "shima2009_plotting.py"
+        path2CLEO
+        / "examples"
+        / "boxmodelcollisions"
+        / "breakup"
+        / "breakup_plotting.py"
     )
     python = sys.executable
 
-    yaml = YAML()
-    with open(config_filename, "r") as file:
-        config = yaml.load(file)
-    grid_filename = Path(config["inputfiles"]["grid_filename"])
-    setupfile = Path(config["outputdata"]["setup_filename"])
-    dataset = Path(config["outputdata"]["zarrbasedir"])
+    setupfiles, datasets = [], []
+    for config_filename in config_filenames:
+        yaml = YAML()
+        with open(config_filename, "r") as file:
+            config = yaml.load(file)
+        setupfiles.append(Path(config["outputdata"]["setup_filename"]))
+        datasets.append(Path(config["outputdata"]["zarrbasedir"]))
+    grid_filename = Path(
+        config["inputfiles"]["grid_filename"]
+    )  # same grid for all datasets
 
-    # equivalent to ``import shima2009_plotting`` followed by
-    # ``shima2009_plotting.main(path2CLEO, savefigpath, ...)``
+    # equivalent to ``import breakup_plotting`` followed by
+    # ``breakup_plotting.main(path2CLEO, savefigpath, ...)``
     cmd = [
         python,
         plotting_script,
         f"--path2CLEO={path2CLEO}",
         f"--savefigpath={savefigpath}",
         f"--grid_filename={grid_filename}",
-        f"--setupfile={setupfile}",
-        f"--dataset={dataset}",
-        f"--kernel={kernel}",
     ]
+    cmd += ["--kernels"] + kernels
+    cmd += ["--setupfiles"] + setupfiles
+    cmd += ["--datasets"] + datasets
     print(" ".join([str(c) for c in cmd]))
     subprocess.run(cmd, check=True)
 
@@ -277,5 +275,7 @@ for kernel, [config_filename, config_params] in kernel_configs.items():
         )
         run_executable(executable, config_filename)
 
-    if args.do_plot_results:
-        plot_results(path2CLEO, config_filename, savefigpath, kernel)
+if args.do_plot_results:
+    kernels2plot = list(kernel_configs.keys())
+    config_filenames2plot = [cfgs[0] for cfgs in kernel_configs.values()]
+    plot_results(path2CLEO, savefigpath, kernels2plot, config_filenames2plot)
