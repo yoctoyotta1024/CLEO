@@ -127,7 +127,7 @@ and monitors also have their own null elements, ``NullObserver`` and ``NullSDMMo
 Worked Example: Combining Two Microphysical Processes
 --------------------------------------------------------
 
-This is (lightly trimmed) real code from ``examples/rainshaft1d/src/main_rshaft1d.cpp``:
+This is (lightly trimmed/edited) real code from ``examples/rainshaft1d/src/main_rshaft1d.cpp``:
 
 .. code-block:: cpp
 
@@ -171,8 +171,8 @@ Line by line:
 Worked Example: Combining Observers
 --------------------------------------
 
-Also from ``main_rshaft1d.cpp``, combining several observers, including a helper function that
-itself builds one observer out of several smaller "data-collector" pieces:
+From ``examples/rainshaft1d/src/main_rshaft1d.cpp``, combining several observers, including a
+helper function that itself builds one observer out of several smaller "data-collector" pieces:
 
 .. code-block:: cpp
 

@@ -325,7 +325,9 @@
 <li class="toctree-l4"><a class="reference internal" href="libs/superdrops/collisions/constprob.html">Const Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/superdrops/collisions/golovinprob.html">Golovin Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/superdrops/collisions/hydrodynamicprob.html">Hydrodynamic Prob</a></li>
+<li class="toctree-l4"><a class="reference internal" href="libs/superdrops/collisions/consteffhydroprob.html">Const-Eff Hydro Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/superdrops/collisions/simmelhydroprob.html">Simmel Hydro Prob</a></li>
+<li class="toctree-l4"><a class="reference internal" href="libs/superdrops/collisions/long1974prob.html">Long 1974 Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/superdrops/collisions/lowlistprob.html">Low List Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/superdrops/collisions/shuffle.html">Thread-Safe Superdroplet Shuffling Algorithms</a></li>
 <li class="toctree-l4"><a class="reference internal" href="libs/superdrops/collisions/urbg.html">Randomness Generation</a></li>
@@ -442,6 +444,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="libs/cleo_python_bindings/cleo_python_bindings.html">CLEO Python Bindings</a></li>
 <li class="toctree-l3"><a class="reference internal" href="libs/cleo_python_bindings/cleo_python_bindings_aliases.html">CLEO Python Bindings Aliases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="libs/cleo_python_bindings/optional_collision_prob.html">Optional Collision Prob</a></li>
 <li class="toctree-l3"><a class="reference internal" href="libs/cleo_python_bindings/optional_terminal_velocity.html">Optional Terminal Velocity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="libs/cleo_python_bindings/py_cartesiandomain.html">Py CartesianDomain</a></li>
 <li class="toctree-l3"><a class="reference internal" href="libs/cleo_python_bindings/py_configuration.html">Py Configuration</a></li>
@@ -1158,12 +1161,12 @@
 </li>
         <li><a href="libs/observers/massmoments_observer.html#_CPPv4N18CollectMassMoments7Functor5ffuncE">CollectMassMoments::Functor::ffunc (C++ member)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="libs/observers/massmoments_observer.html#_CPPv4N18CollectMassMoments7Functor7FunctorE11FunctorFuncK14viewd_constgbxK20subviewd_constsupers16mirrorviewd_mom016mirrorviewd_mom116mirrorviewd_mom2">CollectMassMoments::Functor::Functor (C++ function)</a>
 </li>
         <li><a href="libs/observers/massmoments_observer.html#_CPPv4N18CollectMassMoments7Functor16mirrorviewd_mom0E">CollectMassMoments::Functor::mirrorviewd_mom0 (C++ type)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="libs/observers/massmoments_observer.html#_CPPv4N18CollectMassMoments7Functor16mirrorviewd_mom1E">CollectMassMoments::Functor::mirrorviewd_mom1 (C++ type)</a>
 </li>
         <li><a href="libs/observers/massmoments_observer.html#_CPPv4N18CollectMassMoments7Functor16mirrorviewd_mom2E">CollectMassMoments::Functor::mirrorviewd_mom2 (C++ type)</a>
@@ -1379,6 +1382,16 @@
         <li><a href="libs/superdrops/collisions/coalbure_flag.html#_CPPv4N17ConstCoalBuReFlag17ConstCoalBuReFlagEKd">ConstCoalBuReFlag::ConstCoalBuReFlag (C++ function)</a>
 </li>
         <li><a href="libs/superdrops/collisions/coalbure_flag.html#_CPPv4NK17ConstCoalBuReFlagclEKdRK9SuperdropRK9Superdrop">ConstCoalBuReFlag::operator() (C++ function)</a>
+</li>
+        <li><a href="libs/superdrops/collisions/consteffhydroprob.html#_CPPv4I_15VelocityFormulaE17ConstEffHydroProb">ConstEffHydroProb (C++ struct)</a>
+</li>
+        <li><a href="libs/superdrops/collisions/consteffhydroprob.html#_CPPv4N17ConstEffHydroProb17ConstEffHydroProbE16TerminalVelocityKd">ConstEffHydroProb::ConstEffHydroProb (C++ function)</a>
+</li>
+        <li><a href="libs/superdrops/collisions/consteffhydroprob.html#_CPPv4N17ConstEffHydroProb3effE">ConstEffHydroProb::eff (C++ member)</a>
+</li>
+        <li><a href="libs/superdrops/collisions/consteffhydroprob.html#_CPPv4N17ConstEffHydroProb9hydroprobE">ConstEffHydroProb::hydroprob (C++ member)</a>
+</li>
+        <li><a href="libs/superdrops/collisions/consteffhydroprob.html#_CPPv4NK17ConstEffHydroProbclERK9SuperdropRK9SuperdropKdKd">ConstEffHydroProb::operator() (C++ function)</a>
 </li>
         <li><a href="libs/superdrops/collisions/breakup_nfrags.html#_CPPv411ConstNFrags">ConstNFrags (C++ struct)</a>
 </li>
@@ -2668,10 +2681,18 @@
 </li>
         <li><a href="libs/grids/cartesiandomain/movement/add_supers_to_domain.html#_CPPv4N21LognormalDistribution7numconcE">LognormalDistribution::numconc (C++ member)</a>
 </li>
-        <li><a href="libs/superdrops/collisions/lowlistprob.html#_CPPv4I_15VelocityFormulaE13LowListBuProb">LowListBuProb (C++ struct)</a>
+        <li><a href="libs/superdrops/collisions/long1974prob.html#_CPPv412Long1974Prob">Long1974Prob (C++ struct)</a>
+</li>
+        <li><a href="libs/superdrops/collisions/long1974prob.html#_CPPv4N12Long1974Prob7coaleffE">Long1974Prob::coaleff (C++ member)</a>
+</li>
+        <li><a href="libs/superdrops/collisions/long1974prob.html#_CPPv4N12Long1974Prob12Long1974ProbEKd">Long1974Prob::Long1974Prob (C++ function)</a>, <a href="libs/superdrops/collisions/long1974prob.html#_CPPv4N12Long1974Prob12Long1974ProbEv">[1]</a>
 </li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="libs/superdrops/collisions/long1974prob.html#_CPPv4NK12Long1974ProbclERK9SuperdropRK9SuperdropKdKd">Long1974Prob::operator() (C++ function)</a>
+</li>
+        <li><a href="libs/superdrops/collisions/lowlistprob.html#_CPPv4I_15VelocityFormulaE13LowListBuProb">LowListBuProb (C++ struct)</a>
+</li>
         <li><a href="libs/superdrops/collisions/lowlistprob.html#_CPPv4N13LowListBuProb2llE">LowListBuProb::ll (C++ member)</a>
 </li>
         <li><a href="libs/superdrops/collisions/lowlistprob.html#_CPPv4N13LowListBuProb13LowListBuProbE16TerminalVelocity">LowListBuProb::LowListBuProb (C++ function)</a>
@@ -3217,6 +3238,22 @@
 </li>
         <li><a href="libs/grids/cartesiandomain/collect_data_for_collective_dataset.html#_CPPv4I_21CollectDataForDatasetI17CollectiveDatasetI7FSStore22CartesianDecompositionEE_21CollectDataForDatasetI17CollectiveDatasetI7FSStore22CartesianDecompositionEEErsDaK12CollectData1K12CollectData2">operator&gt;&gt; (C++ function)</a>, <a href="libs/observers/collect_data_for_simple_dataset.html#_CPPv4I_21CollectDataForDatasetI13SimpleDatasetI7FSStoreEE_21CollectDataForDatasetI13SimpleDatasetI7FSStoreEEErsDaK12CollectData1K12CollectData2">[1]</a>, <a href="libs/observers/observers.html#_CPPv4rsK8ObserverK8Observer">[2]</a>, <a href="libs/superdrops/microphysical_process.html#_CPPv4rsK20MicrophysicalProcessK20MicrophysicalProcess">[3]</a>
 </li>
+        <li><a href="libs/cleo_python_bindings/optional_collision_prob.html#_CPPv421OptionalCollisionProb">OptionalCollisionProb (C++ class)</a>
+</li>
+        <li><a href="libs/cleo_python_bindings/optional_collision_prob.html#_CPPv4N21OptionalCollisionProb13consteffhydroE">OptionalCollisionProb::consteffhydro (C++ member)</a>
+</li>
+        <li><a href="libs/cleo_python_bindings/optional_collision_prob.html#_CPPv4N21OptionalCollisionProb44get_optional_collision_prob_kernel_from_nameERKNSt6stringE">OptionalCollisionProb::get_optional_collision_prob_kernel_from_name (C++ function)</a>
+</li>
+        <li><a href="libs/cleo_python_bindings/optional_collision_prob.html#_CPPv4N21OptionalCollisionProb6kernelE">OptionalCollisionProb::kernel (C++ member)</a>
+</li>
+        <li><a href="libs/cleo_python_bindings/optional_collision_prob.html#_CPPv4N21OptionalCollisionProb8long1974E">OptionalCollisionProb::long1974 (C++ member)</a>
+</li>
+        <li><a href="libs/cleo_python_bindings/optional_collision_prob.html#_CPPv4NK21OptionalCollisionProbclERK9SuperdropRK9SuperdropKdKd">OptionalCollisionProb::operator() (C++ function)</a>
+</li>
+        <li><a href="libs/cleo_python_bindings/optional_collision_prob.html#_CPPv4N21OptionalCollisionProb21OptionalCollisionProbERKNSt6stringEKd">OptionalCollisionProb::OptionalCollisionProb (C++ function)</a>, <a href="libs/cleo_python_bindings/optional_collision_prob.html#_CPPv4N21OptionalCollisionProb21OptionalCollisionProbEv">[1]</a>
+</li>
+        <li><a href="libs/cleo_python_bindings/optional_collision_prob.html#_CPPv4N21OptionalCollisionProb10simmel2002E">OptionalCollisionProb::simmel2002 (C++ member)</a>
+</li>
         <li><a href="libs/configuration/optional_config_params.html#_CPPv420OptionalConfigParams">OptionalConfigParams (C++ struct)</a>
 </li>
         <li><a href="libs/configuration/optional_config_params.html#_CPPv4N20OptionalConfigParams17addsuperstodomainE">OptionalConfigParams::addsuperstodomain (C++ member)</a>
@@ -3285,6 +3322,12 @@
 </li>
         <li><a href="libs/configuration/optional_config_params.html#_CPPv4N20OptionalConfigParams16CollisionsParamsE">OptionalConfigParams::CollisionsParams (C++ struct)</a>
 </li>
+        <li><a href="libs/configuration/optional_config_params.html#_CPPv4N20OptionalConfigParams16CollisionsParams12constcolleffE">OptionalConfigParams::CollisionsParams::constcolleff (C++ member)</a>
+</li>
+        <li><a href="libs/configuration/optional_config_params.html#_CPPv4N20OptionalConfigParams16CollisionsParams18ConstCollEffParamsE">OptionalConfigParams::CollisionsParams::ConstCollEffParams (C++ struct)</a>
+</li>
+        <li><a href="libs/configuration/optional_config_params.html#_CPPv4N20OptionalConfigParams16CollisionsParams18ConstCollEffParams7colleffE">OptionalConfigParams::CollisionsParams::ConstCollEffParams::colleff (C++ member)</a>
+</li>
         <li><a href="libs/configuration/optional_config_params.html#_CPPv4NK20OptionalConfigParams16CollisionsParams12print_paramsEv">OptionalConfigParams::CollisionsParams::print_params (C++ function)</a>
 </li>
         <li><a href="libs/configuration/optional_config_params.html#_CPPv4N20OptionalConfigParams16CollisionsParams4seedE">OptionalConfigParams::CollisionsParams::seed (C++ member)</a>
@@ -3335,6 +3378,8 @@
 </li>
         <li><a href="libs/configuration/optional_config_params.html#_CPPv4N20OptionalConfigParams16fromfiledynamicsE">OptionalConfigParams::fromfiledynamics (C++ member)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="libs/configuration/optional_config_params.html#_CPPv4N20OptionalConfigParams22FromFileDynamicsParamsE">OptionalConfigParams::FromFileDynamicsParams (C++ struct)</a>
 </li>
         <li><a href="libs/configuration/optional_config_params.html#_CPPv4N20OptionalConfigParams22FromFileDynamicsParams6fspathE">OptionalConfigParams::FromFileDynamicsParams::fspath (C++ type)</a>
@@ -3345,8 +3390,6 @@
 </li>
         <li><a href="libs/configuration/optional_config_params.html#_CPPv4NK20OptionalConfigParams22FromFileDynamicsParams12print_paramsEv">OptionalConfigParams::FromFileDynamicsParams::print_params (C++ function)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="libs/configuration/optional_config_params.html#_CPPv4N20OptionalConfigParams22FromFileDynamicsParams5qcondE">OptionalConfigParams::FromFileDynamicsParams::qcond (C++ member)</a>
 </li>
         <li><a href="libs/configuration/optional_config_params.html#_CPPv4N20OptionalConfigParams22FromFileDynamicsParams4qvapE">OptionalConfigParams::FromFileDynamicsParams::qvap (C++ member)</a>
@@ -3394,6 +3437,8 @@
         <li><a href="libs/configuration/optional_config_params.html#_CPPv4N20OptionalConfigParams15python_bindingsE">OptionalConfigParams::python_bindings (C++ member)</a>
 </li>
         <li><a href="libs/configuration/optional_config_params.html#_CPPv4N20OptionalConfigParams20PythonBindingsParamsE">OptionalConfigParams::PythonBindingsParams (C++ struct)</a>
+</li>
+        <li><a href="libs/configuration/optional_config_params.html#_CPPv4N20OptionalConfigParams20PythonBindingsParams16collision_kernelE">OptionalConfigParams::PythonBindingsParams::collision_kernel (C++ member)</a>
 </li>
         <li><a href="libs/configuration/optional_config_params.html#_CPPv4N20OptionalConfigParams20PythonBindingsParams17enable_collisionsE">OptionalConfigParams::PythonBindingsParams::enable_collisions (C++ member)</a>
 </li>
@@ -5027,7 +5072,7 @@
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 08 December 2026</div>
+              Last updated on 09 December 2026</div>
           </div>
           <div class="right-details">
             

@@ -327,7 +327,9 @@
 <li class="toctree-l4"><a class="reference internal" href="../../libs/superdrops/collisions/constprob.html">Const Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../libs/superdrops/collisions/golovinprob.html">Golovin Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../libs/superdrops/collisions/hydrodynamicprob.html">Hydrodynamic Prob</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../libs/superdrops/collisions/consteffhydroprob.html">Const-Eff Hydro Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../libs/superdrops/collisions/simmelhydroprob.html">Simmel Hydro Prob</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../libs/superdrops/collisions/long1974prob.html">Long 1974 Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../libs/superdrops/collisions/lowlistprob.html">Low List Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../libs/superdrops/collisions/shuffle.html">Thread-Safe Superdroplet Shuffling Algorithms</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../libs/superdrops/collisions/urbg.html">Randomness Generation</a></li>
@@ -444,6 +446,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../libs/cleo_python_bindings/cleo_python_bindings.html">CLEO Python Bindings</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../libs/cleo_python_bindings/cleo_python_bindings_aliases.html">CLEO Python Bindings Aliases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../libs/cleo_python_bindings/optional_collision_prob.html">Optional Collision Prob</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../libs/cleo_python_bindings/optional_terminal_velocity.html">Optional Terminal Velocity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../libs/cleo_python_bindings/py_cartesiandomain.html">Py CartesianDomain</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../libs/cleo_python_bindings/py_configuration.html">Py Configuration</a></li>
@@ -704,17 +707,17 @@ and plot it, e.g. from your Cleo directory:</p>
 <span class="gp">$ </span>sbatch<span class="w"> </span>scripts/jupiter/cpu.sh<span class="w"> </span>inputs,run,plot<span class="w"> </span>shima2009
 </pre></div>
 </div>
-<p class="sd-card-text">By default the golovin executable and two examples using the simmel executable will be compiled and
-run. You can change this by editing <code class="docutils literal notranslate"><span class="pre">--kernels</span> <span class="pre">golovin</span> <span class="pre">simmel1</span> <span class="pre">simmel2</span></code> in the <code class="docutils literal notranslate"><span class="pre">shima2009</span></code> entry
-of <code class="docutils literal notranslate"><span class="pre">scripts/common/examples.sh</span></code>.</p>
+<p class="sd-card-text">By default the golovin executable and two examples using the <code class="docutils literal notranslate"><span class="pre">simmelcolls</span></code> executable will be
+compiled and run. You can change this by editing <code class="docutils literal notranslate"><span class="pre">--kernels</span> <span class="pre">golovin</span> <span class="pre">hydro1</span> <span class="pre">hydro2</span></code> in
+the <code class="docutils literal notranslate"><span class="pre">shima2009</span></code> entry of <code class="docutils literal notranslate"><span class="pre">scripts/common/examples.sh</span></code>.</p>
 <p class="sd-card-text"><strong>Golovin</strong></p>
 <p class="sd-card-text">This example models collision-coalescence using Golovin’s kernel.</p>
 <p class="sd-card-text">The plot produced, by default called <code class="docutils literal notranslate"><span class="pre">${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/golovin_validation.png</span></code>, should be
 comparable to Fig.2(a) of Shima et al. 2009 <span class="bibtex-citation" id="id18">[<a class="reference internal" href="../../references.html#id35" title="S. Shima, K. Kusano, A. Kawano, T. Sugiyama, and S. Kawahara. The super-droplet method for the numerical simulation of clouds and precipitation: a particle-based and probabilistic microphysics model coupled with a non-hydrostatic model. Quarterly Journal of the Royal Meteorological Society, 135(642):1307-1320, 2009. URL: https://rmets.onlinelibrary.wiley.com/doi/abs/10.1002/qj.441, arXiv:https://rmets.onlinelibrary.wiley.com/doi/pdf/10.1002/qj.441, doi:https://doi.org/10.1002/qj.441.">Shima <em>et al.</em>, 2009</a>]</span>.</p>
 <p class="sd-card-text"><strong>Hydro1 and Hydro2</strong></p>
-<p class="sd-card-text">These examples model collision-coalescence using Long’s collision efficiency as given by equation
-13 of Simmel et al. 2002 <span class="bibtex-citation" id="id19">[<a class="reference internal" href="../../references.html#id36" title="Martin Simmel, Thomas Trautmann, and Gerd Tetzlaff. Numerical solution of the stochastic collection equation—comparison of the linear discrete method with other methods. Atmospheric Research, 61(2):135-148, 2002. URL: https://www.sciencedirect.com/science/article/pii/S0169809501001314, doi:https://doi.org/10.1016/S0169-8095(01)00131-4.">Simmel <em>et al.</em>, 2002</a>]</span>. The two examples use almost identical initial
-conditions and collision timesteps, as in Shima et al. 2009 <span class="bibtex-citation" id="id20">[<a class="reference internal" href="../../references.html#id35" title="S. Shima, K. Kusano, A. Kawano, T. Sugiyama, and S. Kawahara. The super-droplet method for the numerical simulation of clouds and precipitation: a particle-based and probabilistic microphysics model coupled with a non-hydrostatic model. Quarterly Journal of the Royal Meteorological Society, 135(642):1307-1320, 2009. URL: https://rmets.onlinelibrary.wiley.com/doi/abs/10.1002/qj.441, arXiv:https://rmets.onlinelibrary.wiley.com/doi/pdf/10.1002/qj.441, doi:https://doi.org/10.1002/qj.441.">Shima <em>et al.</em>, 2009</a>]</span>.</p>
+<p class="sd-card-text">These examples model collision-coalescence using Long’s collision efficiency as given by
+equation 13 of Simmel et al. 2002 <span class="bibtex-citation" id="id19">[<a class="reference internal" href="../../references.html#id36" title="Martin Simmel, Thomas Trautmann, and Gerd Tetzlaff. Numerical solution of the stochastic collection equation—comparison of the linear discrete method with other methods. Atmospheric Research, 61(2):135-148, 2002. URL: https://www.sciencedirect.com/science/article/pii/S0169809501001314, doi:https://doi.org/10.1016/S0169-8095(01)00131-4.">Simmel <em>et al.</em>, 2002</a>]</span>. The two examples use almost identical
+initial conditions and collision timesteps, as in Shima et al. 2009 <span class="bibtex-citation" id="id20">[<a class="reference internal" href="../../references.html#id35" title="S. Shima, K. Kusano, A. Kawano, T. Sugiyama, and S. Kawahara. The super-droplet method for the numerical simulation of clouds and precipitation: a particle-based and probabilistic microphysics model coupled with a non-hydrostatic model. Quarterly Journal of the Royal Meteorological Society, 135(642):1307-1320, 2009. URL: https://rmets.onlinelibrary.wiley.com/doi/abs/10.1002/qj.441, arXiv:https://rmets.onlinelibrary.wiley.com/doi/pdf/10.1002/qj.441, doi:https://doi.org/10.1002/qj.441.">Shima <em>et al.</em>, 2009</a>]</span>.</p>
 <p class="sd-card-text">The plots produced, by default called <code class="docutils literal notranslate"><span class="pre">${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/hydro_validation_1.png</span></code> and
 <code class="docutils literal notranslate"><span class="pre">${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/hydro_validation_2.png</span></code>, should be comparable to
 Fig.2(b) and Fig.2(c) of Shima et al. 2009 <span class="bibtex-citation" id="id21">[<a class="reference internal" href="../../references.html#id35" title="S. Shima, K. Kusano, A. Kawano, T. Sugiyama, and S. Kawahara. The super-droplet method for the numerical simulation of clouds and precipitation: a particle-based and probabilistic microphysics model coupled with a non-hydrostatic model. Quarterly Journal of the Royal Meteorological Society, 135(642):1307-1320, 2009. URL: https://rmets.onlinelibrary.wiley.com/doi/abs/10.1002/qj.441, arXiv:https://rmets.onlinelibrary.wiley.com/doi/pdf/10.1002/qj.441, doi:https://doi.org/10.1002/qj.441.">Shima <em>et al.</em>, 2009</a>]</span>.</p>
@@ -732,7 +735,8 @@ and plot it, e.g. from your Cleo directory:</p>
 </pre></div>
 </div>
 <p class="sd-card-text">By default kernels including collision-coalescence, breakup and rebound will be compiled and
-run. You can change this by editing <code class="docutils literal notranslate"><span class="pre">--kernels</span> <span class="pre">simmel</span> <span class="pre">lowlist</span> <span class="pre">szakallurbich</span> <span class="pre">testikstraub</span></code> in the
+run. You can change this by editing
+<code class="docutils literal notranslate"><span class="pre">--kernels</span> <span class="pre">constcoal</span> <span class="pre">consteffhydro</span> <span class="pre">long1974</span> <span class="pre">simmel</span> <span class="pre">lowlist</span> <span class="pre">szakallurbich</span> <span class="pre">testikstraub</span></code> in the
 <code class="docutils literal notranslate"><span class="pre">breakup</span></code> entry of <code class="docutils literal notranslate"><span class="pre">scripts/common/examples.sh</span></code>.</p>
 </div>
 </details></div>
@@ -977,7 +981,7 @@ with <code class="docutils literal notranslate"><span class="pre">cleopy</span><
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 08 December 2026</div>
+              Last updated on 09 December 2026</div>
           </div>
           <div class="right-details">
             

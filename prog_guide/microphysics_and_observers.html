@@ -327,7 +327,9 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/constprob.html">Const Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/golovinprob.html">Golovin Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/hydrodynamicprob.html">Hydrodynamic Prob</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/consteffhydroprob.html">Const-Eff Hydro Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/simmelhydroprob.html">Simmel Hydro Prob</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/long1974prob.html">Long 1974 Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/lowlistprob.html">Low List Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/shuffle.html">Thread-Safe Superdroplet Shuffling Algorithms</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/urbg.html">Randomness Generation</a></li>
@@ -444,6 +446,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/cleo_python_bindings/cleo_python_bindings.html">CLEO Python Bindings</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/cleo_python_bindings/cleo_python_bindings_aliases.html">CLEO Python Bindings Aliases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../libs/cleo_python_bindings/optional_collision_prob.html">Optional Collision Prob</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/cleo_python_bindings/optional_terminal_velocity.html">Optional Terminal Velocity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/cleo_python_bindings/py_cartesiandomain.html">Py CartesianDomain</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/cleo_python_bindings/py_configuration.html">Py Configuration</a></li>
@@ -611,7 +614,7 @@ and monitors also have their own null elements, <code class="docutils literal no
 </section>
 <section id="worked-example-combining-two-microphysical-processes">
 <h2>Worked Example: Combining Two Microphysical Processes<a class="headerlink" href="#worked-example-combining-two-microphysical-processes" title="Link to this heading">¶</a></h2>
-<p>This is (lightly trimmed) real code from <code class="docutils literal notranslate"><span class="pre">examples/rainshaft1d/src/main_rshaft1d.cpp</span></code>:</p>
+<p>This is (lightly trimmed/edited) real code from <code class="docutils literal notranslate"><span class="pre">examples/rainshaft1d/src/main_rshaft1d.cpp</span></code>:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kr">inline</span><span class="w"> </span><span class="n">MicrophysicalProcess</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">create_microphysics</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Config</span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="p">,</span>
 <span class="w">                                                     </span><span class="k">const</span><span class="w"> </span><span class="n">Timesteps</span><span class="o">&amp;</span><span class="w"> </span><span class="n">tsteps</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="c1">// (1) condensation/evaporation, with its own constant sub-timestep</span>
@@ -653,8 +656,8 @@ own <code class="docutils literal notranslate"><span class="pre">next_step</span
 </section>
 <section id="worked-example-combining-observers">
 <h2>Worked Example: Combining Observers<a class="headerlink" href="#worked-example-combining-observers" title="Link to this heading">¶</a></h2>
-<p>Also from <code class="docutils literal notranslate"><span class="pre">main_rshaft1d.cpp</span></code>, combining several observers, including a helper function that
-itself builds one observer out of several smaller “data-collector” pieces:</p>
+<p>From <code class="docutils literal notranslate"><span class="pre">examples/rainshaft1d/src/main_rshaft1d.cpp</span></code>, combining several observers, including a
+helper function that itself builds one observer out of several smaller “data-collector” pieces:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Dataset</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Store</span><span class="o">&gt;</span>
 <span class="kr">inline</span><span class="w"> </span><span class="n">Observer</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">create_superdrops_observer</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">interval</span><span class="p">,</span><span class="w"> </span><span class="n">Dataset</span><span class="o">&amp;</span><span class="w"> </span><span class="n">dataset</span><span class="p">,</span>
 <span class="w">                                                </span><span class="n">Store</span><span class="o">&amp;</span><span class="w"> </span><span class="n">store</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">maxchunk</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -782,7 +785,7 @@ spot anything wrong or out of date.</p>
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 08 December 2026</div>
+              Last updated on 09 December 2026</div>
           </div>
           <div class="right-details">
             

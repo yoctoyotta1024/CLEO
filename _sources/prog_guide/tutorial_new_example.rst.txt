@@ -135,16 +135,17 @@ breakup parameters, other coupled-dynamics settings, etc.):
         atol : X                                          # absolute tolerance for implicit Euler integration
       coalescence:
         constcoaleff:
-          coaleff: X                                       # constant coalescence efficiency
+          coaleff: X                                      # constant coalescence efficiency
+                                                          # (for SimmelHydroProb, Long1974Prob, and ConstCoalBuReFlag)
 
     ### Coupled Dynamics Parameters ###
     coupled_dynamics:
-      type : fromfile                                      # type of coupled dynamics to configure
-      press : /path/to/dimlessthermo_press.dat             # binary filename for pressure
-      temp : /path/to/dimlessthermo_temp.dat               # binary filename for temperature
-      qvap : /path/to/dimlessthermo_qvap.dat               # binary filename for vapour mixing ratio
-      qcond : /path/to/dimlessthermo_qcond.dat             # binary filename for liquid mixing ratio
-      wvel : /path/to/dimlessthermo_wvel.dat               # binary filename for vertical (coord3) velocity
+      type : fromfile                                     # type of coupled dynamics to configure
+      press : /path/to/dimlessthermo_press.dat            # binary filename for pressure
+      temp : /path/to/dimlessthermo_temp.dat              # binary filename for temperature
+      qvap : /path/to/dimlessthermo_qvap.dat              # binary filename for vapour mixing ratio
+      qcond : /path/to/dimlessthermo_qcond.dat            # binary filename for liquid mixing ratio
+      wvel : /path/to/dimlessthermo_wvel.dat              # binary filename for vertical (coord3) velocity
 
 .. tip::
    Occasionally a simulation will fail due to the Newton Raphson method for condensation /

@@ -203,6 +203,7 @@ collision-coalscence probabilitiy which Cleo has implemented, e.g. using:
       // const PairProbability auto coalprob = GolovinProb();
       // const PairProbability auto coalprob = LowListCoalProb(RogersGKTerminalVelocity{});
       // const PairProbability auto coalprob = SimmelHydroProb();  // assumes coaleff = 1.0
+      // const PairProbability auto coalprob = Long1974Prob();  // assumes coaleff = 1.0
       const PairProbability auto coalprob =
           SimmelHydroProb(config.get_coalescence().constcoaleff.coaleff);
 

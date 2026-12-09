@@ -327,7 +327,9 @@
 <li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/constprob.html">Const Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/golovinprob.html">Golovin Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/hydrodynamicprob.html">Hydrodynamic Prob</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/consteffhydroprob.html">Const-Eff Hydro Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/simmelhydroprob.html">Simmel Hydro Prob</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/long1974prob.html">Long 1974 Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/lowlistprob.html">Low List Prob</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/shuffle.html">Thread-Safe Superdroplet Shuffling Algorithms</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../libs/superdrops/collisions/urbg.html">Randomness Generation</a></li>
@@ -444,6 +446,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/cleo_python_bindings/cleo_python_bindings.html">CLEO Python Bindings</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/cleo_python_bindings/cleo_python_bindings_aliases.html">CLEO Python Bindings Aliases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../libs/cleo_python_bindings/optional_collision_prob.html">Optional Collision Prob</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/cleo_python_bindings/optional_terminal_velocity.html">Optional Terminal Velocity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/cleo_python_bindings/py_cartesiandomain.html">Py CartesianDomain</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../libs/cleo_python_bindings/py_configuration.html">Py Configuration</a></li>
@@ -618,16 +621,17 @@ breakup parameters, other coupled-dynamics settings, etc.):</p>
 <span class="w">    </span><span class="nt">atol </span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">X</span><span class="w">                                          </span><span class="c1"># absolute tolerance for implicit Euler integration</span>
 <span class="w">  </span><span class="nt">coalescence</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">constcoaleff</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">coaleff</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">X</span><span class="w">                                       </span><span class="c1"># constant coalescence efficiency</span>
+<span class="w">      </span><span class="nt">coaleff</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">X</span><span class="w">                                      </span><span class="c1"># constant coalescence efficiency</span>
+<span class="w">                                                      </span><span class="c1"># (for SimmelHydroProb, Long1974Prob, and ConstCoalBuReFlag)</span>
 
 <span class="c1">### Coupled Dynamics Parameters ###</span>
 <span class="nt">coupled_dynamics</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">type </span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fromfile</span><span class="w">                                      </span><span class="c1"># type of coupled dynamics to configure</span>
-<span class="w">  </span><span class="nt">press </span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/dimlessthermo_press.dat</span><span class="w">             </span><span class="c1"># binary filename for pressure</span>
-<span class="w">  </span><span class="nt">temp </span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/dimlessthermo_temp.dat</span><span class="w">               </span><span class="c1"># binary filename for temperature</span>
-<span class="w">  </span><span class="nt">qvap </span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/dimlessthermo_qvap.dat</span><span class="w">               </span><span class="c1"># binary filename for vapour mixing ratio</span>
-<span class="w">  </span><span class="nt">qcond </span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/dimlessthermo_qcond.dat</span><span class="w">             </span><span class="c1"># binary filename for liquid mixing ratio</span>
-<span class="w">  </span><span class="nt">wvel </span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/dimlessthermo_wvel.dat</span><span class="w">               </span><span class="c1"># binary filename for vertical (coord3) velocity</span>
+<span class="w">  </span><span class="nt">type </span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fromfile</span><span class="w">                                     </span><span class="c1"># type of coupled dynamics to configure</span>
+<span class="w">  </span><span class="nt">press </span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/dimlessthermo_press.dat</span><span class="w">            </span><span class="c1"># binary filename for pressure</span>
+<span class="w">  </span><span class="nt">temp </span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/dimlessthermo_temp.dat</span><span class="w">              </span><span class="c1"># binary filename for temperature</span>
+<span class="w">  </span><span class="nt">qvap </span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/dimlessthermo_qvap.dat</span><span class="w">              </span><span class="c1"># binary filename for vapour mixing ratio</span>
+<span class="w">  </span><span class="nt">qcond </span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/dimlessthermo_qcond.dat</span><span class="w">            </span><span class="c1"># binary filename for liquid mixing ratio</span>
+<span class="w">  </span><span class="nt">wvel </span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/dimlessthermo_wvel.dat</span><span class="w">              </span><span class="c1"># binary filename for vertical (coord3) velocity</span>
 </pre></div>
 </div>
 <div class="admonition tip">
@@ -1145,7 +1149,7 @@ spot anything wrong or out of date.</p>
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 08 December 2026</div>
+              Last updated on 09 December 2026</div>
           </div>
           <div class="right-details">
             
