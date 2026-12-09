@@ -16,7 +16,7 @@ add_executable(golcolls EXCLUDE_FROM_ALL "main_golcolls.cpp")
 add_executable(berrycolls EXCLUDE_FROM_ALL "main_berrycolls.cpp")
 add_executable(constcoalcolls EXCLUDE_FROM_ALL "main_constcoalcolls.cpp")
 add_executable(consteffhydrocolls EXCLUDE_FROM_ALL "main_consteffhydrocolls.cpp")
-add_executable(long1974colls EXCLUDE_FROM_ALL "main_long1974colls.cpp")
+add_executable(longcolls EXCLUDE_FROM_ALL "main_longcolls.cpp")
 add_executable(simmelcolls EXCLUDE_FROM_ALL "main_simmelcolls.cpp")
 add_executable(lowlistcolls EXCLUDE_FROM_ALL "main_lowlistcolls.cpp")
 add_executable(straubcolls EXCLUDE_FROM_ALL "main_straubcolls.cpp")
@@ -28,7 +28,7 @@ target_link_libraries(golcolls PRIVATE cartesiandomain "${CLEOLIBS}")
 target_link_libraries(berrycolls PRIVATE cartesiandomain "${CLEOLIBS}")
 target_link_libraries(constcoalcolls PRIVATE cartesiandomain "${CLEOLIBS}")
 target_link_libraries(consteffhydrocolls PRIVATE cartesiandomain "${CLEOLIBS}")
-target_link_libraries(long1974colls PRIVATE cartesiandomain "${CLEOLIBS}")
+target_link_libraries(longcolls PRIVATE cartesiandomain "${CLEOLIBS}")
 target_link_libraries(simmelcolls PRIVATE cartesiandomain "${CLEOLIBS}")
 target_link_libraries(lowlistcolls PRIVATE cartesiandomain "${CLEOLIBS}")
 target_link_libraries(straubcolls PRIVATE cartesiandomain "${CLEOLIBS}")
@@ -39,7 +39,7 @@ target_link_libraries(golcolls PRIVATE Kokkos::kokkos)
 target_link_libraries(berrycolls PRIVATE Kokkos::kokkos)
 target_link_libraries(constcoalcolls PRIVATE Kokkos::kokkos)
 target_link_libraries(consteffhydrocolls PRIVATE Kokkos::kokkos)
-target_link_libraries(long1974colls PRIVATE Kokkos::kokkos)
+target_link_libraries(longcolls PRIVATE Kokkos::kokkos)
 target_link_libraries(simmelcolls PRIVATE Kokkos::kokkos)
 target_link_libraries(lowlistcolls PRIVATE Kokkos::kokkos)
 target_link_libraries(straubcolls PRIVATE Kokkos::kokkos)
@@ -66,7 +66,7 @@ set_target_properties(consteffhydrocolls PROPERTIES
   CMAKE_CXX_STANDARD_REQUIRED ON
   CMAKE_CXX_EXTENSIONS ON
   CXX_STANDARD 20)
-set_target_properties(long1974colls PROPERTIES
+set_target_properties(longcolls PROPERTIES
   CMAKE_CXX_STANDARD_REQUIRED ON
   CMAKE_CXX_EXTENSIONS ON
   CXX_STANDARD 20)

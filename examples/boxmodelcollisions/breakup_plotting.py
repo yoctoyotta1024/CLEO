@@ -69,7 +69,7 @@ def parse_arguments():
             "berry",
             "constcoal",
             "consteffhydro",
-            "long1974",
+            "long",
             "simmel",
             "lowlist",
             "straub",
@@ -164,7 +164,7 @@ def plot_allkernels_results(
         ### coalescence-only kernels have cold colours
         "berry": ["Berry (coal only)", "black", 0.8],
         "consteffhydro": ["Const E_coll (coal only)", "purple", 0.8],
-        "long1974": ["Long (coal only)", "mediumblue", 0.8],
+        "long": ["Long (coal only)", "mediumblue", 0.8],
         "simmel": ["Simmel (coal only)", "grey", 0.8],
         ### kernels including breakup have hot colours
         "constcoal": ["Const E_coal", "brown", 1.0],
