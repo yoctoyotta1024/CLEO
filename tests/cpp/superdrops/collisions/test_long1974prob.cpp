@@ -27,29 +27,13 @@
 #include <iomanip>
 #include <string>
 
-#include "cleoconstants.hpp"
+#include "./collision_test_helpers.hpp"
 #include "superdrops/collisions/long1974prob.hpp"
 #include "superdrops/collisions/simmelhydroprob.hpp"
-#include "superdrops/superdrop.hpp"
 
-namespace dlc = dimless_constants;
-
-/* returns a (pure water) super-droplet with radius [micro-m] */
-Superdrop make_drop(const double radius_microns) {
-  const auto radius = radius_microns * 1e-6 / dlc::R0;  // dimensionless radius
-  const auto attrs = SuperdropAttrs(SoluteProperties{}, 1, radius, 0.0);
-  return Superdrop(0, 0.0, 0.0, 0.0, attrs, Superdrop::IDType{0});
-}
-
-/* returns kernel [cm^3 s^-1] of a probability for two droplets with radii [micro-m]. Since
-prob_jk = K * delta_t/delta_vol, K = prob_jk for delta_t = 1 s and delta_vol = 1 m^3 */
-template <typename Prob>
-double kernel_cgs(const Prob& prob, const double radius1_microns, const double radius2_microns) {
-  const auto drop1 = make_drop(radius1_microns);
-  const auto drop2 = make_drop(radius2_microns);
-  const auto kernel = prob(drop1, drop2, 1.0, 1.0);  // [m^3 s^-1]
-  return kernel * 1e6;                               // [cm^3 s^-1]
-}
+using collision_test_helpers::kernel_cgs;
+using collision_test_helpers::make_drop;
+using collision_test_helpers::reldiff;
 
 /* Long 1974 eqn (11a,b): kernel [cm^3 s^-1] for droplets of volumes x, y [cm^3] where x is the
 volume of the larger droplet, which has radius R [micro-m] */
@@ -67,9 +51,6 @@ double long1974_eqn11(const double radius1_microns, const double radius2_microns
   }
   return 5.78e3 * (x + y);  // eqn (11b), for R > 50 micro-m
 }
-
-/* relative difference of a from b */
-double reldiff(const double a, const double b) { return std::abs(a - b) / std::abs(b); }
 
 TEST(Long1974Prob, MatchesEquation11) {
   const auto prob = Long1974Prob();
