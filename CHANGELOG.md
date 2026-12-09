@@ -2,6 +2,45 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.80.0](https://github.com/yoctoyotta1024/CLEO/compare/f4a35d6f991ec3b83f4a540cb199d84738bdbcdd..v0.80.0) - 2026-12-09
+#### Features
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) bubble3d, constthermo2d, and rainshaft1d example now all use Long 1974 hydrodynamic kernel instead of Simmel et al. 2002 - ([cdab72d](https://github.com/yoctoyotta1024/CLEO/commit/cdab72d3b6542a442f07934fd817efacc2622ec2)) - clara.bayley
+- add long1974 and consteffhydro kernels to breakup example - ([2e71f91](https://github.com/yoctoyotta1024/CLEO/commit/2e71f911d7d8c7032e3694f055af292d417ae7d8)) - clara.bayley
+- add long1974 and consteffhydro kernel executables - ([3b31dce](https://github.com/yoctoyotta1024/CLEO/commit/3b31dce9ffdae06b9ca38a2602d0da01ca6f9388)) - clara.bayley
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) add option to switch collision kernel in python bindings; default kernel is now long1974 - ([772b7ed](https://github.com/yoctoyotta1024/CLEO/commit/772b7ed4164c4aec6e49c71ede00e90945f7cc48)) - clara.bayley
+- add colleff as optional parameter to Cleo configuration - ([0ff2eca](https://github.com/yoctoyotta1024/CLEO/commit/0ff2ecaba7bfddab8b39d0db71ba9a39d9f97be7)) - clara.bayley
+- new collision-coalescence probability with constant collision effiency in hydrodynamic formula - ([a917c63](https://github.com/yoctoyotta1024/CLEO/commit/a917c63d75f1b2b254ba123974c87b42502d48b4)) - clara.bayley
+- new collision-coalescence probability according to Long 1974 - ([5c89e48](https://github.com/yoctoyotta1024/CLEO/commit/5c89e488593bda0da7d935278e244bf38a3e5263)) - clara.bayley
+#### Bug Fixes
+- rlim is inclusive in Long 1974 paper - ([7f8698a](https://github.com/yoctoyotta1024/CLEO/commit/7f8698aa0f2d07c6debdda072aec941ae12b0c16)) - clara.bayley
+#### Documentation
+- update to use Long1974Prob as example instead of SimmelHydroProb - ([aaa6cd1](https://github.com/yoctoyotta1024/CLEO/commit/aaa6cd1caf5e855a45b07486dedad7613d22dc42)) - clara.bayley
+- update examples information and add optional collision prob API - ([cc50686](https://github.com/yoctoyotta1024/CLEO/commit/cc50686c05e31a739800b9a350d8115261fde0d3)) - clara.bayley
+- add ConstEffHydroProb API - ([34c8180](https://github.com/yoctoyotta1024/CLEO/commit/34c818095d7bd4a7ba7a18b9615531f04dc49798)) - clara.bayley
+- add Long1974 API - ([84f9b6a](https://github.com/yoctoyotta1024/CLEO/commit/84f9b6addab79235d606665ff7337659156218f1)) - clara.bayley
+- make consistent with renaming LongHydroProb to SimmelHydroProb - ([113cc82](https://github.com/yoctoyotta1024/CLEO/commit/113cc825331a1d4a618806001d3002229a001974)) - clara.bayley
+#### Continuous Integration
+- add new executable build tests for Long1974 and ConstEffHydro colls - ([54f4051](https://github.com/yoctoyotta1024/CLEO/commit/54f405197db7880c87f18147f200a47cd21bf71e)) - clara.bayley
+#### Refactoring
+- simmel2002 is default collision kernel of python bindings - ([e15f926](https://github.com/yoctoyotta1024/CLEO/commit/e15f9266208ac41a9e66902bbb0f5808608c0047)) - clara.bayley
+- revert to using simmel prob - ([8639bc5](https://github.com/yoctoyotta1024/CLEO/commit/8639bc5781c3ef1a05ca258512fc58fce0d0a19f)) - clara.bayley
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) use Long 1974 formulation not Simmel et al. 2002 in Low and List prob calcs - ([3213d04](https://github.com/yoctoyotta1024/CLEO/commit/3213d0453a20fd237b76ca0c410341642e8a8548)) - clara.bayley
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) run shima2009 with Long 1974 not Simmel Hydrodynamic kernel formulation - ([14e0307](https://github.com/yoctoyotta1024/CLEO/commit/14e0307909faae260e2f16cdb5a6a0ec5dee8029)) - clara.bayley
+- demonstrate use of Long1974Prob in roughpaper - ([88d140e](https://github.com/yoctoyotta1024/CLEO/commit/88d140eda62ca417fc68b61b939629a62272001e)) - clara.bayley
+- demonstrate use of ConstEffHydroProb in roughpaper - ([a61078c](https://github.com/yoctoyotta1024/CLEO/commit/a61078ced2223f95024744ac734ced08008b192d)) - clara.bayley
+- use consteffhydro kernel in python bindings example - ([8c0b965](https://github.com/yoctoyotta1024/CLEO/commit/8c0b96588298e95faa973b54b58b3f5b853d4e41)) - clara.bayley
+- demonstrate colleff parameter in roughpaper config - ([22490fa](https://github.com/yoctoyotta1024/CLEO/commit/22490faa6b7c24fb12dcdeb81ea4e6eafe3b983d)) - clara.bayley
+- rename long -> simmel in box model collisions examples - ([7f55d5c](https://github.com/yoctoyotta1024/CLEO/commit/7f55d5ccec0b654a1b50e264517284343e3da21f)) - clara.bayley
+- make Low and List probs compatible with SimmelHydroProb renaming - ([d7d6caa](https://github.com/yoctoyotta1024/CLEO/commit/d7d6caa38c7c29e4197e161fece9f0b60cd69cc4)) - clara.bayley
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) rename LongHydroProb -> SimmelHydroProb - ([73064bb](https://github.com/yoctoyotta1024/CLEO/commit/73064bb8e3628dd936a3a257c45862b3bdb6062e)) - clara.bayley
+#### Miscellaneous Chores
+- (**deps**) bump https://github.com/astral-sh/uv-pre-commit - ([f4a35d6](https://github.com/yoctoyotta1024/CLEO/commit/f4a35d6f991ec3b83f4a540cb199d84738bdbcdd)) - dependabot[bot]
+- include terminalvelocity.hpp explicitly - ([7a10304](https://github.com/yoctoyotta1024/CLEO/commit/7a103049a470c10c6ab3640e4f1bd3df1be44650)) - clara.bayley
+- make python bindings compatible with renaming LongHydroProb to SimmelHydroProb - ([e64ed2c](https://github.com/yoctoyotta1024/CLEO/commit/e64ed2c4831a0cc33e65c8a6908c294730e2c7a6)) - clara.bayley
+- make examples and roughpaper compatible with renaming LongHydroProb to SimmelHydroProb - ([2553de4](https://github.com/yoctoyotta1024/CLEO/commit/2553de48cb9f79042156828fb7d141203c31cc5f)) - clara.bayley
+
+- - -
+
 ## [v0.79.1](https://github.com/yoctoyotta1024/CLEO/compare/5f5cceaa29a2ef5135ca51b32be5d70864f6c234..v0.79.1) - 2026-12-07
 #### Bug Fixes
 - pass URBG by reference so shuffle advances the RNG state - ([2cbcf73](https://github.com/yoctoyotta1024/CLEO/commit/2cbcf732418a37d9515188bbf0200ed84dd72617)) - Harshada Balasubramanian
