@@ -283,8 +283,8 @@ The Examples
 
     By default kernels including collision-coalescence, breakup and rebound will be compiled and
     run. You can change this by editing
-    ``--kernels constcoal consteffhydro long1974 simmel lowlist szakallurbich testikstraub`` in the
-    ``breakup`` entry of ``scripts/common/examples.sh``.
+    ``--kernels constcoal consteffhydro long1974 berry simmel lowlist szakallurbich testikstraub``
+    in the ``breakup`` entry of ``scripts/common/examples.sh``.
 
 
 .. dropdown:: Divergence Free Motion

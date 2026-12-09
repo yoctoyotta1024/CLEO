@@ -26,6 +26,7 @@ Contents:
    consteffhydroprob
    simmelhydroprob
    long1974prob
+   berryhydroprob
    lowlistprob
    shuffle
    urbg
