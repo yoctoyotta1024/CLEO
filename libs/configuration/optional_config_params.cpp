@@ -450,7 +450,7 @@ void OptionalConfigParams::PythonBindingsParams::set_params(const YAML::Node& co
         collision_kernel != "consteffhydro" && collision_kernel != "berry1967") {
       throw std::invalid_argument(
           "collision_kernel '" + collision_kernel +
-          "' not recognised, please choose from: simmel2002, long1974, consteffhydro, berry1967");
+          "' not recognised, please choose from: berry1967, simmel2002, long1974, consteffhydro");
     }
   }
 

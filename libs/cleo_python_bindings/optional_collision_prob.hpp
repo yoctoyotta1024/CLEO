@@ -37,48 +37,48 @@
  * struct.
  *
  * The kernel used is chosen at run time from:
+ * - "berry1967": BerryHydroProb, i.e. the hydrodynamic kernel with Berry 1967's collision
+ *   efficiency (as in PySDM's "Hydrodynamic" kernel) and Rogers et al. 1993 / Gunn–Kinzer
+ *   terminal velocities
  * - "simmel2002": SimmelHydroProb, i.e. Long's hydrodynamic kernel according to Simmel et al. 2002
  * - "long1974": Long1974Prob, i.e. Long 1974's polynomial kernel
  * - "consteffhydro": ConstEffHydroProb, i.e. the hydrodynamic kernel with a constant collision
  *   efficiency and Rogers et al. 1993 / Gunn–Kinzer terminal velocities
- * - "berry1967": BerryHydroProb, i.e. the hydrodynamic kernel with Berry 1967's collection
- *   efficiency (as in PySDM's "Hydrodynamic" kernel) and Rogers et al. 1993 / Gunn–Kinzer
- *   terminal velocities
  *
  */
 class OptionalCollisionProb {
  private:
   int kernel;                                                /**< which kernel to use */
-  SimmelHydroProb simmel2002;                                /**< kernel = 0; "simmel2002" */
-  Long1974Prob long1974;                                     /**< kernel = 1; "long1974" */
-  ConstEffHydroProb<RogersGKTerminalVelocity> consteffhydro; /**< kernel = 2; "consteffhydro" */
-  BerryHydroProb<RogersGKTerminalVelocity> berry1967;        /**< kernel = 3; "berry1967" */
+  BerryHydroProb<RogersGKTerminalVelocity> berry1967;        /**< kernel = 0; "berry1967" */
+  SimmelHydroProb simmel2002;                                /**< kernel = 1; "simmel2002" */
+  Long1974Prob long1974;                                     /**< kernel = 2; "long1974" */
+  ConstEffHydroProb<RogersGKTerminalVelocity> consteffhydro; /**< kernel = 3; "consteffhydro" */
 
   /**
    * @brief Returns integer for the kernel option corresponding to a name, e.g. from a config file.
    *
-   * @param name The name of the kernel, either "simmel2002", "long1974",
-   * "consteffhydro" or "berry1967".
+   * @param name The name of the kernel, either "berry1967", "simmel2002",
+   * "long1974", or "consteffhydro".
    * @return integer for the kernel option.
    */
   int get_optional_collision_prob_kernel_from_name(const std::string& name) {
-    if (name == "simmel2002") {
+    if (name == "berry1967") {
       return 0;
-    } else if (name == "long1974") {
+    } else if (name == "simmel2002") {
       return 1;
-    } else if (name == "consteffhydro") {
+    } else if (name == "long1974") {
       return 2;
-    } else if (name == "berry1967") {
+    } else if (name == "consteffhydro") {
       return 3;
     }
     throw std::invalid_argument(
         "collision kernel '" + name +
-        "' not recognised, please choose from: simmel2002, long1974, consteffhydro, berry1967");
+        "' not recognised, please choose from: berry1967, simmel2002, long1974, consteffhydro");
   }
 
  public:
-  /* default OptionalCollisionProb is SimmelHydroProb */
-  OptionalCollisionProb() : OptionalCollisionProb("simmel2002", 0.0) {}
+  /* default OptionalCollisionProb is BerryHydroProb */
+  OptionalCollisionProb() : OptionalCollisionProb("berry1967", 0.0) {}
 
   /**
    * @param kernel_name The name of the kernel to use (see
@@ -87,10 +87,10 @@ class OptionalCollisionProb {
    */
   OptionalCollisionProb(const std::string& kernel_name, const double colleff)
       : kernel(get_optional_collision_prob_kernel_from_name(kernel_name)),
+        berry1967(RogersGKTerminalVelocity{}),
         simmel2002(),
         long1974(),
-        consteffhydro(RogersGKTerminalVelocity{}, colleff),
-        berry1967(RogersGKTerminalVelocity{}) {}
+        consteffhydro(RogersGKTerminalVelocity{}, colleff) {}
 
   /**
    * @brief Returns the probability of collision-coalescence of a pair of droplets according
@@ -101,14 +101,14 @@ class OptionalCollisionProb {
                     const double VOLUME) const {
     switch (kernel) {
       case 1:
-        return long1974(drop1, drop2, DELT, VOLUME);
+        return simmel2002(drop1, drop2, DELT, VOLUME);
       case 2:
-        return consteffhydro(drop1, drop2, DELT, VOLUME);
+        return long1974(drop1, drop2, DELT, VOLUME);
       case 3:
-        return berry1967(drop1, drop2, DELT, VOLUME);
+        return consteffhydro(drop1, drop2, DELT, VOLUME);
       case 0:
       default:
-        return simmel2002(drop1, drop2, DELT, VOLUME);
+        return berry1967(drop1, drop2, DELT, VOLUME);
     }
   }
 };
