@@ -103,7 +103,7 @@ python_bindings:
   enable_terminal_velocity : true                      # true enables terminal velocity in superdroplet motion
   enable_condensation : false                          # true enables condensation in microphysics
   enable_collisions : false                            # true enables collisions in microphysics
-  collision_kernel : consteffhydro                     # collision-coalescence kernel: "simmel2002", "long1974" or "consteffhydro"
+  collision_kernel : consteffhydro                     # collision-coalescence kernel: "berry1967", "simmel2002", "long1974", or "consteffhydro"
   enable_observers:                                    # true for the following set enables various observers
     time : true
     gbxindex : true                                    # currently only true is allowed for gbxindex observer

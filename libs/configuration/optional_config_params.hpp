@@ -112,7 +112,8 @@ struct OptionalConfigParams {
     void set_params(const YAML::Node& config);
     void print_params() const;
     struct ConstCoalEffParams {
-      /* const. coalescence efficiency (for SimmelHydroProb, Long1974Prob, and ConstCoalBuReFlag) */
+      /* const. coalescence efficiency (for ConstCoalBuReFlag, and, optionally,
+       * for BerryHydroProb, SimmelHydroProb, and Long1974Prob) */
       double coaleff = NaNVals::dbl();
     } constcoaleff;
   } coalescence;
@@ -207,8 +208,8 @@ struct OptionalConfigParams {
         false;                        /**< true enables terminal velocity in superdroplet motion */
     bool enable_condensation = false; /**< true enables condensation in microphysics */
     bool enable_collisions = false;   /**< true enables collisions in microphysics */
-    /* collision-coalescence kernel: "simmel2002", "long1974" or "consteffhydro" */
-    std::string collision_kernel = "simmel2002";
+    /* collision-coalescence kernel: "berry1967", "simmel2002", "long1974", or "consteffhydro" */
+    std::string collision_kernel = "berry1967";
     struct Observers {
       bool time = false;
       bool gbxindex = true;

@@ -23,22 +23,21 @@
 
 #include <Kokkos_Core.hpp>
 
+#include "./berryhydroprob.hpp"
 #include "./collisionkinetics.hpp"
-#include "./simmelhydroprob.hpp"
 #include "superdrops/superdrop.hpp"
 
 /*
  * Probability of collision-coalescence of a pair of droplets as formulated in
  * Shima et al. 2009 equation 3, prob_jk = K(drop1, drop2) * delta_t/delta_vol.
- * Here K(drop1, drop2) is the hydrodynamic kernel with efficiency,
- * eff = colleff * coaleff, where:
- * - colleff = Long's collision efficiency as given by equation 13 of Simmel et al. 2002.
+ * Here K(drop1, drop2) = K_hydro(drop1, drop2) * coaleff, where:
+ * - K_hydro(drop1, drop2) is the hydrodynamic kernel as given by equation 9(a,b) of Berry 1967.
  * - coaleff = Low and List 1982(a), equations (4.5) and (4.6) (see also McFarquhar 2004).
  */
 template <VelocityFormula TerminalVelocity>
 struct LowListCoalProb {
  private:
-  SimmelHydroProb simmelprob;
+  BerryHydroProb<TerminalVelocity> berryprob;
   TerminalVelocity terminalv;
 
   /* returns coaleff, the coalescence efficiency of two droplets (given that they have collided)
@@ -90,7 +89,7 @@ struct LowListCoalProb {
   }
 
  public:
-  explicit LowListCoalProb(TerminalVelocity tv) : simmelprob(), terminalv(tv) {}
+  explicit LowListCoalProb(TerminalVelocity tv) : berryprob(tv), terminalv(tv) {}
 
   KOKKOS_FUNCTION
   double get_coaleff(const Superdrop& drop1, const Superdrop& drop2) const {
@@ -98,9 +97,9 @@ struct LowListCoalProb {
   }
 
   KOKKOS_FUNCTION
-  double get_simmelprob(const Superdrop& drop1, const Superdrop& drop2, const double DELT,
-                        const double VOLUME) const {
-    return simmelprob(drop1, drop2, DELT, VOLUME);
+  double get_berryprob(const Superdrop& drop1, const Superdrop& drop2, const double DELT,
+                       const double VOLUME) const {
+    return berryprob(drop1, drop2, DELT, VOLUME);
   }
 
   /* returns probability of collision-coalescence for a pair of droplets according
@@ -109,16 +108,15 @@ struct LowListCoalProb {
   KOKKOS_FUNCTION
   double operator()(const Superdrop& drop1, const Superdrop& drop2, const double DELT,
                     const double VOLUME) const {
-    return simmelprob(drop1, drop2, DELT, VOLUME) * coaleff(drop1, drop2);
+    return berryprob(drop1, drop2, DELT, VOLUME) * coaleff(drop1, drop2);
   }
 };
 
 /*
  * Probability of collision-breakup of a pair of droplets as formulated in
  * Shima et al. 2009 equation 3, prob_jk = K(drop1, drop2) * delta_t/delta_vol.
- * Here K(drop1, drop2) is the hydrodynamic kernel with efficiency,
- * eff = colleff * coaleff, where:
- * - colleff = Long's collision efficiency as given by equation 13 of Simmel et al. 2002.
+ * Here K(drop1, drop2) = K_hydro(drop1, drop2) * bueff, where:
+ * - K_hydro(drop1, drop2) is the hydrodynamic kernel as given by equation 9(a,b) of Berry 1967.
  * - bueff = breakup efficiency, bueff = 1-coaleff, where coaleff is from equations (4.5) and
  * (4.6) of  Low and List 1982(a) (see also McFarquhar 2004).
  */
@@ -137,8 +135,8 @@ struct LowListBuProb {
   double operator()(const Superdrop& drop1, const Superdrop& drop2, const double DELT,
                     const double VOLUME) const {
     const auto bueff = double{1.0 - ll.get_coaleff(drop1, drop2)};
-    const auto simmelprob = double{ll.get_simmelprob(drop1, drop2, DELT, VOLUME)};
-    return simmelprob * bueff;
+    const auto berryprob = double{ll.get_berryprob(drop1, drop2, DELT, VOLUME)};
+    return berryprob * bueff;
   }
 };
 

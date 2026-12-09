@@ -35,9 +35,9 @@ jobs:
     needs: setup
     uses: ./.github/workflows/consteffhydrocolls.yml
 
-  long1974colls:
+  longcolls:
     needs: setup
-    uses: ./.github/workflows/long1974colls.yml
+    uses: ./.github/workflows/longcolls.yml
 
   berrycolls:
     needs: setup

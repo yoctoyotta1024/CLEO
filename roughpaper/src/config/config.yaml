@@ -68,8 +68,8 @@ microphysics:
     # seed: 1023                                         # fixed seed for random number generator in collisions (for reproducibility of serial builds only)
   coalescence:
     constcoaleff:
-      coaleff: 0.95                                    # constant coalescence efficiency
-                                                       # (for SimmelHydroProb, Long1974Prob, and ConstCoalBuReFlag)
+      coaleff: 0.95                                      # constant coalescence efficiency (for ConstCoalBuReFlag, and,
+                                                         # optionally, for BerryHydroProb, SimmelHydroProb, and Long1974Prob)
   # breakup:
   #   constnfrags:
   #     nfrags: 5.0                                      # average no. of fragments per droplet breakup

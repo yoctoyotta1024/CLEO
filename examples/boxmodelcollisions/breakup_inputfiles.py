@@ -42,7 +42,7 @@ def parse_arguments():
             "berry",
             "constcoal",
             "consteffhydro",
-            "long1974",
+            "long",
             "simmel",
             "lowlist",
             "straub",

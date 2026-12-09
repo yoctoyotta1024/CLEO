@@ -1,4 +1,4 @@
-name: long1974colls
+name: longcolls
 
 on: workflow_call
 
@@ -9,4 +9,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/compile_cleo
-        with: { target: long1974colls }
+        with: { target: longcolls }

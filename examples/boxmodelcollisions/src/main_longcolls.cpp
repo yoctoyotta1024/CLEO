@@ -3,7 +3,7 @@
  *
  *
  * ----- CLEO -----
- * File: main_long1974colls.cpp
+ * File: main_longcolls.cpp
  * Project: src
  * Created Date: Tuesday 8th December 2026
  * Author: Clara Bayley (CB)
@@ -16,7 +16,7 @@
  * runs the CLEO super-droplet model (SDM) for 0-D box model with Long 1974's
  * piecewise polynomial approximation to the hydrodynamic kernel (Long 1974, eqn 11)
  * After make/compiling, execute for example via:
- * ./src/long1974colls ../src/config/config.yaml
+ * ./src/longcolls ../src/config/config.yaml
  */
 
 #include "./main_impl.hpp"
