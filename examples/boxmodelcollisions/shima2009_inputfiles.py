@@ -14,7 +14,7 @@ https://opensource.org/licenses/BSD-3-Clause
 -----
 File Description:
 Script for generating input files for CLEO 0-D box model for collisions
-using the Golovin or Hydrodynamic (Simmel et al. 2002) kernel
+using the Golovin or Hydrodynamic (Berry 1967 collision efficiency) kernel
 comparably to Shima et al. 2009 Fig. 2
 """
 

@@ -14,7 +14,7 @@ https://opensource.org/licenses/BSD-3-Clause
 -----
 File Description:
 Script generates input files, runs CLEO 0-D box model executables for collisions
-with selected collision kernels (e.g. Golovin's or Hydrodynamic) to create data.
+with selected collision kernels, e.g. Golovin's kernel or Berry 1967's Hydrodynamic kernel.
 Then plots results comparable to Shima et al. 2009 Fig. 2
 """
 
@@ -126,8 +126,8 @@ if "hydro2" in kernels:
 
 executables = {
     "golovin": "golcolls",
-    "hydro1": "simmelcolls",
-    "hydro2": "simmelcolls",
+    "hydro1": "berrycolls",
+    "hydro2": "berrycolls",
 }
 
 
