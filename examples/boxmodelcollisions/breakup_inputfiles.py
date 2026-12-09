@@ -40,6 +40,8 @@ def parse_arguments():
         type=str,
         choices=[
             "constcoal",
+            "consteffhydro",
+            "long1974",
             "simmel",
             "lowlist",
             "straub",

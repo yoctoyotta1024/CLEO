@@ -257,9 +257,9 @@ The Examples
       $ scripts/jupiter/cpu.sh configure,compile shima2009
       $ sbatch scripts/jupiter/cpu.sh inputs,run,plot shima2009
 
-    By default the golovin executable and two examples using the simmel executable will be compiled and
-    run. You can change this by editing ``--kernels golovin simmel1 simmel2`` in the ``shima2009`` entry
-    of ``scripts/common/examples.sh``.
+    By default the golovin executable and two examples using the ``simmelcolls`` executable will be
+    compiled and run. You can change this by editing ``--kernels golovin hydro1 hydro2`` in
+    the ``shima2009`` entry of ``scripts/common/examples.sh``.
 
     **Golovin**
 
@@ -270,9 +270,9 @@ The Examples
 
     **Hydro1 and Hydro2**
 
-    These examples model collision-coalescence using Long's collision efficiency as given by equation
-    13 of Simmel et al. 2002 :cite:`simmel2002`. The two examples use almost identical initial
-    conditions and collision timesteps, as in Shima et al. 2009 :cite:p:`shima2009`.
+    These examples model collision-coalescence using Long's collision efficiency as given by
+    equation 13 of Simmel et al. 2002 :cite:`simmel2002`. The two examples use almost identical
+    initial conditions and collision timesteps, as in Shima et al. 2009 :cite:p:`shima2009`.
 
     The plots produced, by default called ``${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/hydro_validation_1.png`` and
     ``${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/hydro_validation_2.png``, should be comparable to
@@ -292,7 +292,8 @@ The Examples
       $ sbatch scripts/jupiter/cpu.sh inputs,run,plot breakup
 
     By default kernels including collision-coalescence, breakup and rebound will be compiled and
-    run. You can change this by editing ``--kernels simmel lowlist szakallurbich testikstraub`` in the
+    run. You can change this by editing
+    ``--kernels constcoal consteffhydro long1974 simmel lowlist szakallurbich testikstraub`` in the
     ``breakup`` entry of ``scripts/common/examples.sh``.
 
 

@@ -235,12 +235,19 @@ void OptionalConfigParams::CondensationParams::print_params() const {
 
 void OptionalConfigParams::CollisionsParams::set_params(const YAML::Node& config) {
   const YAML::Node node = config["microphysics"]["collisions"];
-  seed = node["seed"].as<uint64_t>();
+
+  if (node["seed"]) {
+    seed = node["seed"].as<uint64_t>();
+  }
+
+  if (node["constcolleff"]) {
+    constcolleff.colleff = node["constcolleff"]["colleff"].as<double>();
+  }
 }
 
 void OptionalConfigParams::CollisionsParams::print_params() const {
   std::cout << "\n-------- Collisions Configuration Parameters --------------"
-            << "\nseed: " << seed
+            << "\nseed: " << seed << "\nConstCollEff colleff: " << constcolleff.colleff
             << "\n---------------------------------------------------------\n";
 }
 
@@ -437,6 +444,16 @@ void OptionalConfigParams::PythonBindingsParams::set_params(const YAML::Node& co
     enable_collisions = node["enable_collisions"].as<bool>();
   }
 
+  if (node["collision_kernel"]) {
+    collision_kernel = node["collision_kernel"].as<std::string>();
+    if (collision_kernel != "simmel2002" && collision_kernel != "long1974" &&
+        collision_kernel != "consteffhydro") {
+      throw std::invalid_argument(
+          "collision_kernel '" + collision_kernel +
+          "' not recognised, please choose from: simmel2002, long1974, consteffhydro");
+    }
+  }
+
   if (node["enable_observers"]) {
     const YAML::Node obs_node = node["enable_observers"];
     if (obs_node["time"]) {
@@ -471,6 +488,7 @@ void OptionalConfigParams::PythonBindingsParams::print_params() const {
             << "\nenable_terminal_velocity: " << enable_terminal_velocity
             << "\nenable_condensation: " << enable_condensation
             << "\nenable_collisions: " << enable_collisions
+            << "\ncollision_kernel: " << collision_kernel
             << "\nenable_observers.time: " << enable_observers.time
             << "\nenable_observers.gbxindex: " << enable_observers.gbxindex
             << "\nenable_observers.totnsupers: " << enable_observers.totnsupers

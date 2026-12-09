@@ -67,8 +67,10 @@
 #include "superdrops/collisions/coalbure.hpp"
 #include "superdrops/collisions/coalbure_flag.hpp"
 #include "superdrops/collisions/coalescence.hpp"
+#include "superdrops/collisions/consteffhydroprob.hpp"
 #include "superdrops/collisions/constprob.hpp"
 #include "superdrops/collisions/golovinprob.hpp"
+#include "superdrops/collisions/long1974prob.hpp"
 #include "superdrops/collisions/lowlistprob.hpp"
 #include "superdrops/collisions/simmelhydroprob.hpp"
 #include "superdrops/condensation.hpp"
@@ -139,42 +141,45 @@ inline MicrophysicalProcess auto config_condensation(const Config& config,
                       c.rtol, c.atol, c.MINSUBTSTEP, &realtime2dimless);
 }
 
-// /* examples of possible configurations for collision-coalescence */
+/* examples of possible configurations for collision-coalescence */
+inline MicrophysicalProcess auto config_collisions(const Config& config, const Timesteps& tsteps) {
+  // const PairProbability auto coalprob = GolovinProb();
+  // const PairProbability auto coalprob = LowListCoalProb(RogersGKTerminalVelocity{});
+  // const PairProbability auto coalprob = SimmelHydroProb();  // assumes coaleff = 1.0
+  // const PairProbability auto coalprob =
+  //     SimmelHydroProb(config.get_coalescence().constcoaleff.coaleff);
+  // const PairProbability auto coalprob =
+  //     ConstEffHydroProb(RogersGKTerminalVelocity{},
+  //     config.get_collisions().constcolleff.colleff);
+  const PairProbability auto coalprob = Long1974Prob(config.get_coalescence().constcoaleff.coaleff);
+
+  const MicrophysicalProcess auto coal = CollCoal(tsteps.get_collstep(), &step2realtime, coalprob);
+
+  // const auto seed = config.get_collisions().seed;
+  // const MicrophysicalProcess auto coal =
+  //     CollCoal(tsteps.get_collstep(), &step2realtime, coalprob, seed);
+
+  return coal;
+}
+
+// /* examples of possible configurations for coalescence, rebound and breakup */
 // inline MicrophysicalProcess auto config_collisions(const Config& config, const Timesteps& tsteps)
 // {
-//   // const PairProbability auto coalprob = GolovinProb();
-//   // const PairProbability auto coalprob = LowListCoalProb(RogersGKTerminalVelocity{});
-//   // const PairProbability auto coalprob = SimmelHydroProb();  // assumes coaleff = 1.0
-//   const PairProbability auto coalprob =
-//       SimmelHydroProb(config.get_coalescence().constcoaleff.coaleff);
+//   const PairProbability auto collprob = SimmelHydroProb();
 
-//   const MicrophysicalProcess auto coal = CollCoal(tsteps.get_collstep(), &step2realtime,
-//   coalprob);
+//   const NFragments auto nfrags = ConstNFrags(config.get_breakup().constnfrags.nfrags);
+//   // const NFragments auto nfrags = CollisionKineticEnergyNFrags(RogersGKTerminalVelocity{});
 
-//   // const auto seed = config.get_collisions().seed;
-//   // const MicrophysicalProcess auto coal =
-//   //     CollCoal(tsteps.get_collstep(), &step2realtime, coalprob, seed);
+//   const CoalBuReFlag auto coalbure_flag = TSCoalBuReFlag(RogersGKTerminalVelocity{});
+//   // const CoalBuReFlag auto coalbure_flag = SUCoalBuReFlag(RogersGKTerminalVelocity{});
+//   // const CoalBuReFlag auto coalbure_flag = StraubCoalBuReFlag(RogersGKTerminalVelocity{});
+//   // const CoalBuReFlag auto coalbure_flag =
+//   //     ConstCoalBuReFlag{config.get_coalescence().constcoaleff.coaleff};
 
-//   return coal;
+//   const MicrophysicalProcess auto colls =
+//       CoalBuRe(tsteps.get_collstep(), &step2realtime, collprob, nfrags, coalbure_flag);
+//   return colls;
 // }
-
-/* examples of possible configurations for coalescence, rebound and breakup */
-inline MicrophysicalProcess auto config_collisions(const Config& config, const Timesteps& tsteps) {
-  const PairProbability auto collprob = SimmelHydroProb();
-
-  const NFragments auto nfrags = ConstNFrags(config.get_breakup().constnfrags.nfrags);
-  // const NFragments auto nfrags = CollisionKineticEnergyNFrags(RogersGKTerminalVelocity{});
-
-  const CoalBuReFlag auto coalbure_flag = TSCoalBuReFlag(RogersGKTerminalVelocity{});
-  // const CoalBuReFlag auto coalbure_flag = SUCoalBuReFlag(RogersGKTerminalVelocity{});
-  // const CoalBuReFlag auto coalbure_flag = StraubCoalBuReFlag(RogersGKTerminalVelocity{});
-  // const CoalBuReFlag auto coalbure_flag =
-  //     ConstCoalBuReFlag{config.get_coalescence().constcoaleff.coaleff};
-
-  const MicrophysicalProcess auto colls =
-      CoalBuRe(tsteps.get_collstep(), &step2realtime, collprob, nfrags, coalbure_flag);
-  return colls;
-}
 
 // /* examples of possible configurations for coalescence and breakup seperately */
 // inline MicrophysicalProcess auto config_collisions(const Config& config, const Timesteps& tsteps)

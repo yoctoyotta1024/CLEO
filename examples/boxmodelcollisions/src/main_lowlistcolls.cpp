@@ -23,6 +23,7 @@
 #include "superdrops/collisions/breakup_nfrags.hpp"
 #include "superdrops/collisions/coalescence.hpp"
 #include "superdrops/collisions/lowlistprob.hpp"
+#include "superdrops/terminalvelocity.hpp"
 
 struct LowListCreateMicrophysics {
   MicrophysicalProcess auto operator()(const Config& config, const Timesteps& tsteps) const {

@@ -26,6 +26,7 @@
 #include "superdrops/collisions/coalbure_flag.hpp"
 #include "superdrops/collisions/coalescence.hpp"
 #include "superdrops/collisions/simmelhydroprob.hpp"
+#include "superdrops/terminalvelocity.hpp"
 
 struct SzakallUrbichCreateMicrophysics {
   MicrophysicalProcess auto operator()(const Config& config, const Timesteps& tsteps) const {
