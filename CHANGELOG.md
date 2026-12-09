@@ -2,6 +2,26 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.82.0](https://github.com/yoctoyotta1024/CLEO/compare/f134f3e5bb38d8a7b2ae69dd9fc152e2a333fa94..v0.82.0) - 2026-12-09
+#### Features
+- add berry1967 as option for collision kernel of python bindings - ([f134f3e](https://github.com/yoctoyotta1024/CLEO/commit/f134f3e5bb38d8a7b2ae69dd9fc152e2a333fa94)) - clara.bayley, Claude Opus 5.5
+#### Documentation
+- update breakup example kernels from using Simmel et al. 2002 to Berry 1967 - ([21471a9](https://github.com/yoctoyotta1024/CLEO/commit/21471a9dff041c20e4beba7de8fd2b54826aada2)) - clara.bayley
+- update examples information for Berry 1967 kernel in shima2009 - ([ce51720](https://github.com/yoctoyotta1024/CLEO/commit/ce51720efa4cbe72a6632b2f7b8d83fd1613b873)) - clara.bayley, Claude Opus 5.5
+#### Refactoring
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) use Berry kernel in Low and List breakup formulation - ([885f5a7](https://github.com/yoctoyotta1024/CLEO/commit/885f5a7d08d9df6d5a8de387f0f04a3f459ecc7b)) - clara.bayley
+- use uses Berry kernel in bubble3d example - ([afbc4c2](https://github.com/yoctoyotta1024/CLEO/commit/afbc4c2c281197ec1475b4b6da7b462294dab73f)) - clara.bayley
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) use Berry in breakup example executables kernels - ([3065b27](https://github.com/yoctoyotta1024/CLEO/commit/3065b27ceb0803d6cd971551e41fda3a43938df1)) - clara.bayley
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) rename long1974 -> long in breakup example and longcolls executable - ([e521a9c](https://github.com/yoctoyotta1024/CLEO/commit/e521a9c517cd0bf9ec95e847eb58d42df7110113)) - clara.bayley
+- make colours easier to distinguish - ([da9027b](https://github.com/yoctoyotta1024/CLEO/commit/da9027b85673746f91db9538f02cb49ac570b44a)) - clara.bayley
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) set berry1967 as default kernel for python bindings - ([ef88a67](https://github.com/yoctoyotta1024/CLEO/commit/ef88a67ed3ec2fb1ba83e751bfcc502e3f6cdf22)) - clara.bayley
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) run shima2009 hydro1 and hydro2 with Berry 1967 kernel instead of Simmel et al. 2002 - ([913fc59](https://github.com/yoctoyotta1024/CLEO/commit/913fc5996004853f82391fc7f4dc5157087f18fc)) - clara.bayley, Claude Opus 5.5
+#### Miscellaneous Chores
+- delete unwanted scratch dir in roughpaper - ([ab338c8](https://github.com/yoctoyotta1024/CLEO/commit/ab338c85c0917ea15c0a254a8e3c02a0dd8640aa)) - clara.bayley
+- correct comment - ([8e6c56e](https://github.com/yoctoyotta1024/CLEO/commit/8e6c56ed016db161a3354269add783fac84ae2d3)) - clara.bayley
+
+- - -
+
 ## [v0.81.0](https://github.com/yoctoyotta1024/CLEO/compare/e2cbe48d81d730e0f58da593baf73fb9f1a23a27..v0.81.0) - 2026-12-09
 #### Features
 - add berry kernel to breakup example - ([d85b4f9](https://github.com/yoctoyotta1024/CLEO/commit/d85b4f9155648c55a43311e0d7c99244727493a9)) - clara.bayley, Claude Opus 5.5
