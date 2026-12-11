@@ -22,7 +22,7 @@ jobs:
           command: >-
             uv run python examples/boxmodelcollisions/shima2009/shima2009.py ${PWD} ${PWD}/build
             examples/boxmodelcollisions/shima2009/shima2009_config.yaml
-            --kernels golovin --do_inputfiles
+            --kernels golovin --do_inputfiles --ensemble_size=30
 
   run_x86_gnu:
     name: run:x86:gnu
@@ -33,7 +33,7 @@ jobs:
       - uses: ./.github/actions/run_cleo
         with:
           target: golcolls
-          config: build/tmp/shima2009_golovin_config.yaml
+          config: build/tmp/shima2009_golovin_config_seed{seed}.yaml
           input_artifact: inputs_golcolls
           nseeds: 30
           output_artifact: run_golcolls

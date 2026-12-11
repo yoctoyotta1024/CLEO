@@ -6,7 +6,7 @@ inputs:
     description: executable to run
     required: true
   config:
-    description: config file passed to the executable
+    description: config file passed to the executable; with nseeds, {seed} in the path is replaced by each seed
     required: true
   ranks:
     description: numbers of MPI ranks to run with, e.g. "1 2 4 8"
@@ -78,9 +78,10 @@ runs:
             mv build/bin build/bin_$n
           else
             for seed in $(seq 1 ${{ inputs.nseeds }}); do
-              sed -i "s/seed: [0-9]*/seed: $seed/" ${{ inputs.config }}
+              config=$(echo "${{ inputs.config }}" | sed "s/{seed}/$seed/")  # own config per seed if the path has {seed}
+              sed -i "s/seed: [0-9]*/seed: $seed/" $config
               mkdir -p build/bin
-              mpiexec --oversubscribe --bind-to none -n $n --host localhost:64 $exe ${{ inputs.config }}
+              mpiexec --oversubscribe --bind-to none -n $n --host localhost:64 $exe $config
               mv build/bin build/bin_${n}_seed$seed
             done
           fi
