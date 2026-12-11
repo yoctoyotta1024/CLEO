@@ -16,6 +16,14 @@ set(BUILD_GMOCK OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
 # one executable for all of CLEO's C++ unit tests
-add_executable(cleo_unit_tests main.cpp test_kokkos.cpp superdrops/collisions/test_shuffle.cpp)
-target_link_libraries(cleo_unit_tests PRIVATE GTest::gtest Kokkos::kokkos superdrops)
+# to add a test: add its .cpp file to SOURCES and the CLEO library it tests to LINKLIBS
+set(SOURCES
+"main.cpp"
+"test_kokkos.cpp"
+"superdrops/collisions/test_shuffle.cpp"
+)
+add_executable(cleo_unit_tests ${SOURCES})
+
+set(LINKLIBS superdrops)
+target_link_libraries(cleo_unit_tests PRIVATE GTest::gtest Kokkos::kokkos ${LINKLIBS})
 add_test(NAME cleo_unit_tests COMMAND cleo_unit_tests)
