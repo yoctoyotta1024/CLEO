@@ -168,10 +168,11 @@ To build and run the tests, add ``-DCLEO_BUILD_TESTS=ON`` to your usual CMake co
   $ cmake --build ./build --target cleo_unit_tests
   $ ctest --test-dir ./build --output-on-failure
 
-To add a new test, write a ``TEST(...)`` in a new ``test_xxx.cpp`` file and add the file to
-``cleo_unit_tests`` in ``tests/cpp/CMakeLists.txt``. The ``tests/cpp/`` directory mirrors ``libs/``,
-i.e. tests for ``libs/<path>/xxx.cpp`` go in ``tests/cpp/<path>/test_xxx.cpp``. Python tests are in
-``tests/`` and are run with ``pytest``, e.g. ``uv run pytest tests/``.
+To add a new test, write a ``TEST(...)`` in a new ``test_xxx.cpp`` file, add the file to ``SOURCES``
+in ``tests/cpp/CMakeLists.txt`` and, if it is not there yet, the library it tests to ``LINKLIBS``.
+The ``tests/cpp/`` directory mirrors ``libs/``, i.e. tests for ``libs/<path>/xxx.cpp`` go in
+``tests/cpp/<path>/test_xxx.cpp``. Python tests are in ``tests/`` and are run with ``pytest``,
+e.g. ``uv run pytest tests/``.
 
 
 .. _contrib_our_docs:
