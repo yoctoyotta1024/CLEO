@@ -94,18 +94,147 @@ To build an example from scratch, delete its build directory (e.g.
 so that CMake configures Cleo again without reusing its old cache.
 
 
+.. _configure_jobscript:
+
+Configure Your Job Script
+###########################
+
+Every example is run with the same job script, ``scripts/[machine]/cpu.sh`` (or, on an HPC,
+``scripts/[machine]/gpu.sh`` to use GPUs). Before using it for the first time, you will need to
+set the paths in the section at the top of the script marked ``paths (EDIT THESE FOR YOUR SITE)``,
+e.g. on a vanilla machine:
+
+.. code-block:: console
+
+  export CLEO_PATH2CLEO="${CLEO_PATH2CLEO:-$(pwd)}"
+  export CLEO_PYTHON="${CLEO_PYTHON:-${CLEO_PATH2CLEO}/.venv/bin/python3}"
+  export CLEO_YACYAXTROOT="${CLEO_YACYAXTROOT:-<PATH/TO/YACYAXT/INSTALL>}"
+
+You will need to configure the job script(s) in the following ways:
+
+* Set the path to your YAC and YAXT installations:
+
+  replace ``<PATH/TO/YACYAXT/INSTALL>`` with the path to the directory containing a directory for
+  each compiler (e.g. ``gcc/``), each with your yac and yaxt directories inside (see
+  :ref:`how to install YAC and YAXT<install_yac>`).
+
+* Use your Python version:
+
+  by default ``CLEO_PYTHON`` is the Python interpreter in the ``.venv`` which ``uv`` creates in
+  your Cleo directory. If you use a different one, replace this path with the path to your Python
+  interpreter. (*hint*: if you used ``uv`` to install python for Cleo, you can find the
+  interpreter path via ``uv python find``.)
+
+* On an HPC, set your Slurm options:
+
+  replace the ``<...>`` placeholders in the ``#SBATCH`` lines at the top of the job script (see
+  :ref:`your machine<examples_machines>` for which ones). You may also want to change e.g. the
+  ``--time``. *Note*: the number of threads each example uses is set by ``num_threads`` in its
+  configuration file (e.g. 128 for the constant 2-D thermodynamics example), so make sure it is
+  not larger than the job script's ``--cpus-per-task``.
+
+Instead of editing the job script, you can also set these variables in your terminal, or add them
+to your ``.bashrc`` or ``.bash_profile`` file, before using the job script, e.g.
+
+.. code-block:: console
+
+  export CLEO_YACYAXTROOT=your/path/to/yacyaxtroot
+
+The job script stops with an error if any of these paths are still set to their ``<...>``
+placeholders. *Note*: unless you export ``CLEO_PATH2CLEO``, it is the directory you execute (or
+submit) the job script from, so then execute (or submit) it from your Cleo directory.
+
+You can optionally configure the job script in the following ways:
+
+* Choose which examples to run:
+
+  edit the ``examples`` list in the ``configuration`` section of the job script. Each entry
+  states an example, its build configuration and its compiler, e.g. ``"as2017 serial gcc"``. You
+  can instead choose one example when you execute the job script (see below).
+
+* Choose your build configuration and compiler:
+
+  choose which parallelism to utilise via the ``buildtype`` (``serial``, ``threads``, ``openmp``
+  or ``cuda``), and which compilers to use via the ``compilername``. The options and defaults
+  depend on :ref:`your machine<examples_machines>`.
+
+* Choose your build directory:
+
+  by default each example is built in its own directory inside your Cleo directory, e.g. the
+  Arabas and Shima 2017 example in ``[CLEO_PATH2CLEO]/build_adia0d/as2017/``. To use a different
+  directory, set ``CLEO_PATH2BUILD`` in the job script's optional settings (or export it) to that
+  exact directory. Because every example would then share it, this only works when you run a
+  single example.
+
+
+.. _execute_jobscript:
+
+Execute Your Job Script
+#########################
+
+From your Cleo directory (or anywhere, if you exported ``CLEO_PATH2CLEO``), execute the job
+script, or on an HPC submit it to Slurm with ``sbatch``:
+
+.. code-block:: console
+
+  $ scripts/[machine]/cpu.sh [steps] [example] [buildtype] [compilername]
+
+All the arguments are optional:
+
+* ``steps``: a comma-separated list of the steps to do (see above), or ``all`` (the default).
+
+* ``example``: the example to run. If it is not given, every example in the job script's
+  ``examples`` list is run.
+
+* ``buildtype`` and ``compilername``: the build configuration and compiler for the example. If
+  they are not given, your machine's defaults are used, except that ``gpu.sh`` always uses the
+  ``cuda`` build configuration.
+
+For example, to configure Cleo, compile the executable, generate the input files, run and plot
+the constant 2-D thermodynamics example:
+
+.. tab-set::
+  :sync-group: machine
+
+  .. tab-item:: Vanilla
+    :sync: vanilla
+
+    .. code-block:: console
+
+      $ scripts/vanilla/cpu.sh all constthermo2d
+
+  .. tab-item:: Levante
+    :sync: levante
+
+    .. code-block:: console
+
+      $ sbatch scripts/levante/cpu.sh all constthermo2d
+
+  .. tab-item:: JUPITER
+    :sync: jupiter
+
+    .. code-block:: console
+
+      $ scripts/jupiter/cpu.sh configure,compile constthermo2d
+      $ sbatch scripts/jupiter/cpu.sh inputs,run,plot constthermo2d
+
+and then, having changed e.g. the example's configuration file, to recompile, generate the input
+files, run and plot it again without reconfiguring Cleo, use the steps
+``compile,inputs,run,plot`` instead of ``all`` (or, on JUPITER, ``compile`` on a login node and then
+submit ``inputs,run,plot``).
+
+
 The Examples On Your Machine
 ###############################
 
-Now you understand the bash scripts, you can try to run the examples which are
-compatible with your machine:
+Now you understand the bash scripts, check what is specific to your machine and then try to run
+the examples:
 
 .. toctree::
    :maxdepth: 1
 
-   examples_vanilla
-   examples_levante
-   examples_jupiter
+   examples_machines
+   examples_list
 
 
 A little bit of extra information....
