@@ -63,3 +63,7 @@ following commands:
 *Note:* these commands do not update any manually-installed dependencies, e.g. Kokkos or YAC, nor
 the packages installed in a mamba environment (controlled by ``environment.yml``). These commands
 also do not update any of the CI ``uses`` dependencies, e.g. for GitHub ``actions`` or ``astral-sh``.
+
+To update the YAXT or YAC version used in CI, change it everywhere in ``.github/actions/setup_yac``
+(download and cache key) *and* in the cache keys of ``.github/actions/restore_yac``. If the cache key
+is not changed, CI keeps using the old cached build.
