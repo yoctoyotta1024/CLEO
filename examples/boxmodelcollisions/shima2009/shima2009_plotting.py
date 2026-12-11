@@ -156,7 +156,9 @@ def plot_shima2009_plot_validation_figure(
     plt.show()
 
 
-def main(path2CLEO, savefigpath, grid_filename, setupfile, dataset, kernel):
+def main(
+    path2CLEO, savefigpath, grid_filename, setupfile, dataset, kernel, ensemble_size=1
+):
     if "golovin" == kernel or "hydro1" == kernel:
         numconc = 2**23  # total no. conc of real droplets [m^-3]
         volexpr0 = 30.531e-6  # peak of volume exponential distribution [m]
