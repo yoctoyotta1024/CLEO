@@ -89,10 +89,6 @@ dependencies (e.g. Kokkos) when it configures Cleo. On machines whose compute no
 internet access, such as JUPITER, first do ``configure,compile`` on a login node, and then submit a
 job which does ``inputs,run,plot``.
 
-To build an example from scratch, delete its build directory (e.g.
-``rm -rf [CLEO_PATH2CLEO]/build_const2d``) and then do the ``configure`` step (e.g. with ``all``),
-so that CMake configures Cleo again without reusing its old cache.
-
 
 .. _configure_jobscript:
 
@@ -254,12 +250,22 @@ directly. It takes the same arguments on every machine:
       [path2CLEO] [path2build] [build_flags] [yacyaxtroot] [enabledebug] \
       [stacksize_limit] [steps]
 
-All the arguments are optional; use ``""`` to keep an argument's default. ``path2build`` is the
-example's exact build directory (by default its directory inside your Cleo directory, e.g.
-``build_colls0d/shima2009``) and
-``steps`` is a comma-separated list of the steps above, or ``all``. E.g. to only configure and
-compile the Shima et al. 2009 example with OpenMP and in debug mode on a vanilla machine, from
-your Cleo directory:
+All the arguments are optional; use ``""`` to keep an argument's default:
+
+* ``example``, ``buildtype``, ``compilername``: as for the job scripts.
+* ``path2CLEO``: your Cleo directory (default: ``CLEO_PATH2CLEO``).
+* ``path2build``: the example's exact build directory (default: its directory inside your Cleo
+  directory, e.g. ``build_colls0d/shima2009``).
+* ``build_flags``: CMake flags which replace the example's own (default: the example's flags in
+  ``scripts/common/examples.sh``).
+* ``yacyaxtroot``: the directory containing your YAC and YAXT installations for each compiler
+  (default: ``CLEO_YACYAXTROOT``).
+* ``enabledebug``: ``true`` or ``false`` (the default) to build Cleo in debug mode.
+* ``stacksize_limit``: the stack size limit (``ulimit -s``) in kB (default: your machine's).
+* ``steps``: a comma-separated list of the steps above, or ``all`` (the default).
+
+E.g. to only configure and compile the Shima et al. 2009 example with OpenMP and in debug mode on
+a vanilla machine, from your Cleo directory:
 
 .. code-block:: console
 
