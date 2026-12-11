@@ -62,6 +62,12 @@ parser.add_argument(
     action="store_true",  # default is False
     help="Plot results of example",
 )
+parser.add_argument(
+    "--ensemble_size",
+    type=int,
+    default=1,
+    help="Number of runs, each with its own seed 1..ensemble_size, plotted together",
+)
 args = parser.parse_args()
 
 # %%
@@ -71,6 +77,7 @@ path2CLEO = args.path2CLEO
 path2build = args.path2build
 src_config_filename = args.src_config_filename
 kernels = args.kernels
+ensemble_size = args.ensemble_size
 
 ### --- additional/derived arguments --- ###
 tmppath = path2build / "tmp"
@@ -208,6 +215,42 @@ def inputfiles(
     subprocess.run(cmd, check=True)
 
 
+def ensemble_outputs(config_filename, ensemble_size):
+    """setup file and dataset of each run: as in the config, or for an ensemble
+    one bin/seed{seed}/ folder per run (with {seed} left in for the plotting script)"""
+    yaml = YAML()
+    with open(config_filename, "r") as file:
+        config = yaml.load(file)
+    setupfile = Path(config["outputdata"]["setup_filename"])
+    dataset = Path(config["outputdata"]["zarrbasedir"])
+    if ensemble_size > 1:
+        setupfile = setupfile.parent / "seed{seed}" / setupfile.name
+        dataset = dataset.parent / "seed{seed}" / dataset.name
+    return setupfile, dataset
+
+
+def run_ensemble(executable, config_filename, ensemble_size):
+    """run the executable once per seed 1..ensemble_size, each into its own folder"""
+    from cleopy import editconfigfile
+
+    setupfile, dataset = ensemble_outputs(config_filename, ensemble_size)
+    for seed in range(1, ensemble_size + 1):
+        seed_setupfile = Path(str(setupfile).replace("{seed}", str(seed)))
+        seed_dataset = Path(str(dataset).replace("{seed}", str(seed)))
+        seed_setupfile.parent.mkdir(exist_ok=True)
+        seed_config = config_filename.parent / f"seed{seed}_{config_filename.name}"
+        shutil.copy(config_filename, seed_config)
+        editconfigfile.edit_config_params(
+            seed_config,
+            {
+                "seed": seed,
+                "setup_filename": str(seed_setupfile),
+                "zarrbasedir": str(seed_dataset),
+            },
+        )
+        run_executable(executable, seed_config)
+
+
 def run_executable(executable, config_filename):
     ### --- delete any existing output dataset and setup files --- ###
     yaml = YAML()
@@ -222,7 +265,7 @@ def run_executable(executable, config_filename):
     subprocess.run(cmd, check=True)
 
 
-def plot_results(path2CLEO, config_filename, savefigpath, kernel):
+def plot_results(path2CLEO, config_filename, savefigpath, kernel, ensemble_size):
     plotting_script = (
         path2CLEO
         / "examples"
@@ -236,8 +279,7 @@ def plot_results(path2CLEO, config_filename, savefigpath, kernel):
     with open(config_filename, "r") as file:
         config = yaml.load(file)
     grid_filename = Path(config["inputfiles"]["grid_filename"])
-    setupfile = Path(config["outputdata"]["setup_filename"])
-    dataset = Path(config["outputdata"]["zarrbasedir"])
+    setupfile, dataset = ensemble_outputs(config_filename, ensemble_size)
 
     # equivalent to ``import shima2009_plotting`` followed by
     # ``shima2009_plotting.main(path2CLEO, savefigpath, ...)``
@@ -250,6 +292,7 @@ def plot_results(path2CLEO, config_filename, savefigpath, kernel):
         f"--setupfile={setupfile}",
         f"--dataset={dataset}",
         f"--kernel={kernel}",
+        f"--ensemble_size={ensemble_size}",
     ]
     print(" ".join([str(c) for c in cmd]))
     subprocess.run(cmd, check=True)
@@ -283,7 +326,10 @@ for kernel, [config_filename, config_params] in kernel_configs.items():
         executable = (
             path2build / "examples" / "boxmodelcollisions" / "src" / executables[kernel]
         )
-        run_executable(executable, config_filename)
+        if ensemble_size == 1:
+            run_executable(executable, config_filename)
+        else:
+            run_ensemble(executable, config_filename, ensemble_size)
 
     if args.do_plot_results:
-        plot_results(path2CLEO, config_filename, savefigpath, kernel)
+        plot_results(path2CLEO, config_filename, savefigpath, kernel, ensemble_size)

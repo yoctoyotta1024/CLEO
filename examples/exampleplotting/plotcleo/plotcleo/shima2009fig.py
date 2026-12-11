@@ -90,6 +90,106 @@ def plot_validation_figure(
     return fig, ax
 
 
+def plot_ensemble_validation_figure(
+    witherr,
+    times,
+    ensemble,
+    t2plts,
+    domainvol,
+    n_a,
+    r_a,
+    smoothsig,
+    xlims=None,
+    savename="",
+    withgol=False,
+    minshade=5,
+):
+    """like plot_validation_figure, but for an ensemble of runs (one per seed) in one plot.
+    times and ensemble are lists with the time and superdrops of each run.
+    Ensembles larger than minshade are drawn as their mean with mean +/- 1 std shaded,
+    smaller ensembles as one line per run."""
+    if xlims is None:
+        xlims = [10, 5000]
+    variables2slice = ["time", "radius", "xi"]
+    sliced = [
+        superdrops.time_slice(
+            t2plts, variables2slice, attach_time=True, time=time.secs, time_units="s"
+        )
+        for time, superdrops in zip(times, ensemble)
+    ]
+
+    nbins = 500
+    radii = [ak.nan_to_none(superdrops["radius"]) for superdrops in ensemble]
+    rspan = [
+        min(ak.min(r) for r in radii),
+        max(ak.max(r) for r in radii),
+    ]  # same bins for all runs
+
+    fig, ax, ax_err = setup_validation_figure(witherr, xlims)
+    isshaded = len(ensemble) > minshade
+    RHO_L = ensemble[0].RHO_L()
+
+    for n in range(len(sliced[0].time())):
+        t = sliced[0].time()[n]
+        tlab = f"t = {t:.2f}" + sliced[0].time_units()
+        c = "C" + str(n)
+
+        hists = []  # [run, bin]
+        for superdrops_timeslice in sliced:
+            hist, hcens = calc_massdens_distrib(
+                rspan,
+                nbins,
+                domainvol,
+                superdrops_timeslice["xi"][n],
+                superdrops_timeslice["radius"][n],
+                ensemble[0],
+                smoothsig,
+            )
+            hists.append(hist)
+        hists = np.asarray(hists)
+        mean, std = hists.mean(axis=0), hists.std(axis=0)
+
+        golsol, golcens = golovin_analytical(rspan, t, nbins, n_a, r_a, RHO_L)
+        if withgol:
+            plot_golovin_analytical_solution(ax, golcens, golsol, n, c)
+
+        if isshaded:
+            ax.plot(hcens, mean, label=tlab, color=c)
+            ax.fill_between(hcens, mean - std, mean + std, color=c, alpha=0.3, lw=0)
+        else:
+            for i, hist in enumerate(hists):
+                ax.plot(hcens, hist, label=tlab if i == 0 else None, color=c, lw=0.8)
+
+        if witherr:
+            if isshaded:
+                ax_err.plot(hcens, mean - golsol, c=c)
+                ax_err.fill_between(
+                    hcens,
+                    mean - std - golsol,
+                    mean + std - golsol,
+                    color=c,
+                    alpha=0.3,
+                    lw=0,
+                )
+            else:
+                for hist in hists:
+                    ax_err.plot(hcens, hist - golsol, c=c, lw=0.8)
+
+    title = f"ensemble of {len(ensemble)} runs"
+    if isshaded:
+        title += ": mean (line) and mean $\\pm$ 1 std (shaded)"
+    ax.set_title(title)
+    ax.legend()
+
+    fig.tight_layout()
+
+    if savename != "":
+        fig.savefig(savename, dpi=400, bbox_inches="tight", facecolor="w", format="png")
+        print("Figure .png saved as: " + str(savename))
+
+    return fig, ax
+
+
 def setup_validation_figure(witherr, xlims):
     if witherr:
         gd = {"height_ratios": [5, 1]}
