@@ -6,13 +6,22 @@ inputs:
     description: executable to run
     required: true
   config:
-    description: config file passed to the executable
+    description: config file passed to the executable; with nseeds, {seed} in the path is replaced by each seed
     required: true
   ranks:
     description: numbers of MPI ranks to run with, e.g. "1 2 4 8"
     default: "1"
   extra_packages:
     description: additional apt packages to install
+    default: ""
+  nseeds:
+    description: number of runs, each with its own seed 1..nseeds (empty = one run, seed from config)
+    default: ""
+  input_artifact:
+    description: name of an artifact from an input job to download into build/
+    default: ""
+  output_artifact:
+    description: if set, upload the run outputs (build/bin_*) under this name for analysis jobs
     default: ""
   input_files:
     description: command that creates the input files
@@ -35,8 +44,15 @@ runs:
     - name: Download Executable
       uses: actions/download-artifact@v8
       with:
-        name: ${{ inputs.target }}
+        name: build_${{ inputs.target }}
         path: build/examples
+
+    - name: Download Input Files
+      if: inputs.input_artifact != ''
+      uses: actions/download-artifact@v8
+      with:
+        name: ${{ inputs.input_artifact }}
+        path: build
 
     - name: Input Files
       if: inputs.input_files != ''
@@ -49,11 +65,32 @@ runs:
         exe=$(ls build/examples/*/src/${{ inputs.target }})
         chmod +x $exe
         for n in ${{ inputs.ranks }}; do
-          mpiexec --oversubscribe --bind-to none -n $n --host localhost:64 $exe ${{ inputs.config }}
-          mv build/bin build/bin_$n
+          if [ -z "${{ inputs.nseeds }}" ]; then
+            mkdir -p build/bin
+            mpiexec --oversubscribe --bind-to none -n $n --host localhost:64 $exe ${{ inputs.config }}
+            mv build/bin build/bin_$n
+          else
+            for seed in $(seq 1 ${{ inputs.nseeds }}); do
+              config=$(echo "${{ inputs.config }}" | sed "s/{seed}/$seed/")  # own config per seed if the path has {seed}
+              sed -i "s/seed: [0-9]*/seed: $seed/" $config
+              mkdir -p build/bin
+              mpiexec --oversubscribe --bind-to none -n $n --host localhost:64 $exe $config
+              mv build/bin build/bin_${n}_seed$seed
+            done
+          fi
         done
 
     - name: Check
       if: inputs.check != ''
       shell: bash
       run: ${{ inputs.check }}
+
+    - name: Upload Run Outputs
+      if: inputs.output_artifact != ''
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ inputs.output_artifact }}
+        path: build/bin_*
+        include-hidden-files: true  # zarr metadata files (.zarray, .zattrs, .zgroup) start with a dot
+        if-no-files-found: error
+        retention-days: 1

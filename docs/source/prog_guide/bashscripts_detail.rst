@@ -6,7 +6,7 @@ The Bash Scripts in Detail
 This page is an optional read for anyone who wants to change the bash scripts in ``scripts/``,
 e.g. to change the compiler flags, add a new example or add a new machine. To simply run the
 examples, see :ref:`how the bash scripts work<how_bashscripts_work>` and the page for
-:ref:`your machine<examples>` instead.
+:ref:`your machine<examples_machines>` instead.
 
 The scripts are designed so that everything which is the same on every machine is written once,
 in ``scripts/common/``, and everything which is specific to a machine is in that machine's
@@ -250,7 +250,8 @@ Adding a New Machine
 5. In the job script(s), set ``CLEO_MACHINE``, the Slurm options, the environment and the
    ``examples`` list.
 
-6. Update ``helpers/install_yac.sh`` for the machine, and add a page for it to these docs.
+6. Update ``helpers/install_yac.sh`` for the machine, and add it to these docs: a section in
+   :ref:`your machine<examples_machines>` and a tab for each example in :ref:`the examples<examples_list>`.
 
 
 Safety Checks and Things to Know

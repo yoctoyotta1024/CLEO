@@ -62,6 +62,13 @@ parser.add_argument(
     action="store_true",  # default is False
     help="Plot results of example",
 )
+parser.add_argument(
+    "--ensemble_size",
+    type=int,
+    default=1,
+    help="Number of runs, each with its own seed 1..ensemble_size and its own initial "
+    "superdroplets, plotted together",
+)
 args = parser.parse_args()
 
 # %%
@@ -71,6 +78,7 @@ path2CLEO = args.path2CLEO
 path2build = args.path2build
 src_config_filename = args.src_config_filename
 kernels = args.kernels
+ensemble_size = args.ensemble_size
 
 ### --- additional/derived arguments --- ###
 tmppath = path2build / "tmp"
@@ -208,6 +216,89 @@ def inputfiles(
     subprocess.run(cmd, check=True)
 
 
+def seed_config(config_filename, seed):
+    """config file of one ensemble member, e.g. tmp/shima2009_golovin_config_seed3.yaml"""
+    return config_filename.with_name(
+        f"{config_filename.stem}_seed{seed}{config_filename.suffix}"
+    )
+
+
+def ensemble_inputfiles(
+    path2CLEO,
+    path2build,
+    tmppath,
+    sharepath,
+    binpath,
+    src_config_filename,
+    config_filename,
+    config_params,
+    kernel,
+    ensemble_size,
+):
+    """one config and one initial superdroplets file per seed 1..ensemble_size.
+    The grid is the same for every run, so it is not generated again here."""
+    initsupers = Path(config_params["initsupers_filename"])
+    for seed in range(1, ensemble_size + 1):
+        seed_initsupers = initsupers.with_name(
+            f"{initsupers.stem}_seed{seed}{initsupers.suffix}"
+        )
+        seed_params = config_params | {
+            "seed": seed,
+            "initsupers_filename": str(seed_initsupers),
+        }
+        inputfiles(
+            path2CLEO,
+            path2build,
+            tmppath,
+            sharepath,
+            binpath,
+            None,
+            src_config_filename,
+            seed_config(config_filename, seed),
+            seed_params,
+            kernel,
+            True,  # gen_config
+            False,  # gen_gbxs
+            True,  # gen_supers
+            [False, False],  # isfigures
+        )
+
+
+def ensemble_outputs(config_filename, ensemble_size):
+    """setup file and dataset of each run: as in the config, or for an ensemble
+    one bin/seed{seed}/ folder per run (with {seed} left in for the plotting script)"""
+    yaml = YAML()
+    with open(config_filename, "r") as file:
+        config = yaml.load(file)
+    setupfile = Path(config["outputdata"]["setup_filename"])
+    dataset = Path(config["outputdata"]["zarrbasedir"])
+    if ensemble_size > 1:
+        setupfile = setupfile.parent / "seed{seed}" / setupfile.name
+        dataset = dataset.parent / "seed{seed}" / dataset.name
+    return setupfile, dataset
+
+
+def run_ensemble(executable, config_filename, ensemble_size):
+    """run the executable once per seed 1..ensemble_size with that seed's config
+    (from ensemble_inputfiles), each into its own folder"""
+    from cleopy import editconfigfile
+
+    setupfile, dataset = ensemble_outputs(config_filename, ensemble_size)
+    for seed in range(1, ensemble_size + 1):
+        seed_setupfile = Path(str(setupfile).replace("{seed}", str(seed)))
+        seed_dataset = Path(str(dataset).replace("{seed}", str(seed)))
+        seed_setupfile.parent.mkdir(exist_ok=True)
+        seed_config_filename = seed_config(config_filename, seed)
+        editconfigfile.edit_config_params(
+            seed_config_filename,
+            {
+                "setup_filename": str(seed_setupfile),
+                "zarrbasedir": str(seed_dataset),
+            },
+        )
+        run_executable(executable, seed_config_filename)
+
+
 def run_executable(executable, config_filename):
     ### --- delete any existing output dataset and setup files --- ###
     yaml = YAML()
@@ -222,7 +313,7 @@ def run_executable(executable, config_filename):
     subprocess.run(cmd, check=True)
 
 
-def plot_results(path2CLEO, config_filename, savefigpath, kernel):
+def plot_results(path2CLEO, config_filename, savefigpath, kernel, ensemble_size):
     plotting_script = (
         path2CLEO
         / "examples"
@@ -236,8 +327,7 @@ def plot_results(path2CLEO, config_filename, savefigpath, kernel):
     with open(config_filename, "r") as file:
         config = yaml.load(file)
     grid_filename = Path(config["inputfiles"]["grid_filename"])
-    setupfile = Path(config["outputdata"]["setup_filename"])
-    dataset = Path(config["outputdata"]["zarrbasedir"])
+    setupfile, dataset = ensemble_outputs(config_filename, ensemble_size)
 
     # equivalent to ``import shima2009_plotting`` followed by
     # ``shima2009_plotting.main(path2CLEO, savefigpath, ...)``
@@ -250,6 +340,7 @@ def plot_results(path2CLEO, config_filename, savefigpath, kernel):
         f"--setupfile={setupfile}",
         f"--dataset={dataset}",
         f"--kernel={kernel}",
+        f"--ensemble_size={ensemble_size}",
     ]
     print(" ".join([str(c) for c in cmd]))
     subprocess.run(cmd, check=True)
@@ -278,12 +369,28 @@ for kernel, [config_filename, config_params] in kernel_configs.items():
             gen_supers,
             isfigures,
         )
+        if ensemble_size > 1:
+            ensemble_inputfiles(
+                path2CLEO,
+                path2build,
+                tmppath,
+                sharepath,
+                binpath,
+                src_config_filename,
+                config_filename,
+                config_params,
+                kernel,
+                ensemble_size,
+            )
 
     if args.do_run_executable:
         executable = (
             path2build / "examples" / "boxmodelcollisions" / "src" / executables[kernel]
         )
-        run_executable(executable, config_filename)
+        if ensemble_size == 1:
+            run_executable(executable, config_filename)
+        else:
+            run_ensemble(executable, config_filename, ensemble_size)
 
     if args.do_plot_results:
-        plot_results(path2CLEO, config_filename, savefigpath, kernel)
+        plot_results(path2CLEO, config_filename, savefigpath, kernel, ensemble_size)
