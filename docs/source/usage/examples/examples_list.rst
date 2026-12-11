@@ -214,6 +214,12 @@ machine (see :ref:`your machine<examples_machines>` for what is specific to it).
     The plot produced, by default called ``${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/golovin_validation.png``, should be
     comparable to Fig.2(a) of Shima et al. 2009 :cite:p:`shima2009`.
 
+    With ``--ensemble_size N`` (e.g. added to ``script_args`` in the ``shima2009`` entry of
+    ``scripts/common/examples.sh``), the example runs N times, each run with its own random initial
+    super-droplets and its own seed for the collisions, and plots all runs together in one figure
+    (their mean, with mean :math:`\pm` 1 standard deviation shaded). Cleo's CI runs this example
+    with N = 30 and checks it against the analytical solution, see :doc:`../for_develop/ci`.
+
     **Hydro1 and Hydro2**
 
     These examples model collision-coalescence using the hydrodynamic kernel with Berry's
