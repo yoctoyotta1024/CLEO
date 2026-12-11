@@ -66,7 +66,8 @@ parser.add_argument(
     "--ensemble_size",
     type=int,
     default=1,
-    help="Number of runs, each with its own seed 1..ensemble_size, plotted together",
+    help="Number of runs, each with its own seed 1..ensemble_size and its own initial "
+    "superdroplets, plotted together",
 )
 args = parser.parse_args()
 
@@ -215,6 +216,54 @@ def inputfiles(
     subprocess.run(cmd, check=True)
 
 
+def seed_config(config_filename, seed):
+    """config file of one ensemble member, e.g. tmp/shima2009_golovin_config_seed3.yaml"""
+    return config_filename.with_name(
+        f"{config_filename.stem}_seed{seed}{config_filename.suffix}"
+    )
+
+
+def ensemble_inputfiles(
+    path2CLEO,
+    path2build,
+    tmppath,
+    sharepath,
+    binpath,
+    src_config_filename,
+    config_filename,
+    config_params,
+    kernel,
+    ensemble_size,
+):
+    """one config and one initial superdroplets file per seed 1..ensemble_size.
+    The grid is the same for every run, so it is not generated again here."""
+    initsupers = Path(config_params["initsupers_filename"])
+    for seed in range(1, ensemble_size + 1):
+        seed_initsupers = initsupers.with_name(
+            f"{initsupers.stem}_seed{seed}{initsupers.suffix}"
+        )
+        seed_params = config_params | {
+            "seed": seed,
+            "initsupers_filename": str(seed_initsupers),
+        }
+        inputfiles(
+            path2CLEO,
+            path2build,
+            tmppath,
+            sharepath,
+            binpath,
+            None,
+            src_config_filename,
+            seed_config(config_filename, seed),
+            seed_params,
+            kernel,
+            True,  # gen_config
+            False,  # gen_gbxs
+            True,  # gen_supers
+            [False, False],  # isfigures
+        )
+
+
 def ensemble_outputs(config_filename, ensemble_size):
     """setup file and dataset of each run: as in the config, or for an ensemble
     one bin/seed{seed}/ folder per run (with {seed} left in for the plotting script)"""
@@ -230,7 +279,8 @@ def ensemble_outputs(config_filename, ensemble_size):
 
 
 def run_ensemble(executable, config_filename, ensemble_size):
-    """run the executable once per seed 1..ensemble_size, each into its own folder"""
+    """run the executable once per seed 1..ensemble_size with that seed's config
+    (from ensemble_inputfiles), each into its own folder"""
     from cleopy import editconfigfile
 
     setupfile, dataset = ensemble_outputs(config_filename, ensemble_size)
@@ -238,17 +288,15 @@ def run_ensemble(executable, config_filename, ensemble_size):
         seed_setupfile = Path(str(setupfile).replace("{seed}", str(seed)))
         seed_dataset = Path(str(dataset).replace("{seed}", str(seed)))
         seed_setupfile.parent.mkdir(exist_ok=True)
-        seed_config = config_filename.parent / f"seed{seed}_{config_filename.name}"
-        shutil.copy(config_filename, seed_config)
+        seed_config_filename = seed_config(config_filename, seed)
         editconfigfile.edit_config_params(
-            seed_config,
+            seed_config_filename,
             {
-                "seed": seed,
                 "setup_filename": str(seed_setupfile),
                 "zarrbasedir": str(seed_dataset),
             },
         )
-        run_executable(executable, seed_config)
+        run_executable(executable, seed_config_filename)
 
 
 def run_executable(executable, config_filename):
@@ -321,6 +369,19 @@ for kernel, [config_filename, config_params] in kernel_configs.items():
             gen_supers,
             isfigures,
         )
+        if ensemble_size > 1:
+            ensemble_inputfiles(
+                path2CLEO,
+                path2build,
+                tmppath,
+                sharepath,
+                binpath,
+                src_config_filename,
+                config_filename,
+                config_params,
+                kernel,
+                ensemble_size,
+            )
 
     if args.do_run_executable:
         executable = (
