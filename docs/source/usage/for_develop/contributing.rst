@@ -172,7 +172,18 @@ To add a new test, write a ``TEST(...)`` in a new ``test_xxx.cpp`` file, add the
 in ``tests/cpp/CMakeLists.txt`` and, if it is not there yet, the library it tests to ``LINKLIBS``.
 The ``tests/cpp/`` directory mirrors ``libs/``, i.e. tests for ``libs/<path>/xxx.cpp`` go in
 ``tests/cpp/<path>/test_xxx.cpp``. Python tests are in ``tests/`` and are run with ``pytest``,
-e.g. ``uv run pytest tests/``.
+e.g. ``uv run pytest tests/``. In CI, the C++ unit tests run in ``unit_tests / test:x86:gnu`` (see
+:doc:`ci`).
+
+Tests in ``tests/examples/`` check the output of a Cleo example against an analytical solution, e.g.
+``test_golovin.py`` for the Golovin box model (see :doc:`ci`). They need the example's run outputs,
+so they are skipped unless ``CLEO_BUILD`` is set to the build directory with the runs (in
+``bin_1_seed<n>/``, as written by CI), e.g.
+
+.. code-block:: console
+
+  $ CLEO_BUILD=./build PYTHONPATH=examples/exampleplotting/plotcleo \
+      uv run pytest tests/examples/test_golovin.py -s
 
 
 .. _contrib_our_docs:

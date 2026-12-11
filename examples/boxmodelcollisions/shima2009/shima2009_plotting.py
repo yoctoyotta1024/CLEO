@@ -63,7 +63,28 @@ def parse_arguments():
         help="name of kernel example to plot",
         default="golovin",
     )
+    parser.add_argument(
+        "--ensemble_size",
+        type=int,
+        help="number of runs to plot together; if > 1, setupfile and dataset must "
+        "contain {seed}, which is replaced by 1, 2, ..., ensemble_size",
+        default=1,
+    )
     return parser.parse_args()
+
+
+def ensemble_paths(path, ensemble_size):
+    """one path per run: the path itself, or {seed} in the path replaced by 1..ensemble_size"""
+    from pathlib import Path
+
+    if ensemble_size == 1:
+        return [path]
+    if "{seed}" not in str(path):
+        raise ValueError(f"ensemble_size > 1 needs {{seed}} in the path, got: {path}")
+    return [
+        Path(str(path).replace("{seed}", str(seed)))
+        for seed in range(1, ensemble_size + 1)
+    ]
 
 
 def plot_shima2009_plot_validation_figure(
@@ -79,6 +100,7 @@ def plot_shima2009_plot_validation_figure(
     plotwitherr,
     withgol,
     savename,
+    ensemble_size=1,
 ):
     import matplotlib.pyplot as plt
     from plotcleo import shima2009fig
@@ -86,17 +108,38 @@ def plot_shima2009_plot_validation_figure(
     from cleopy.sdmout_src import pygbxsdat, pysetuptxt, pyzarr
 
     # read in constants and intial setup from setup .txt file
+    setupfile = ensemble_paths(setupfile, ensemble_size)[0]  # same for every run
     config = pysetuptxt.get_config(setupfile, nattrs=3, isprint=True)
     consts = pysetuptxt.get_consts(setupfile, isprint=True)
     gbxs = pygbxsdat.get_gridboxes(grid_filename, consts["COORD0"], isprint=True)
-
-    time = pyzarr.get_time(dataset)
-    superdrops = pyzarr.get_supers(dataset, consts)
 
     # make and save plot
     smoothsig = smoothsigconst * (
         config["maxnsupers"] ** (-1 / 5)
     )  # = ~0.2 for guassian smoothing
+
+    if ensemble_size > 1:
+        datasets = ensemble_paths(dataset, ensemble_size)
+        times = [pyzarr.get_time(ds) for ds in datasets]
+        ensemble = [pyzarr.get_supers(ds, consts) for ds in datasets]
+        shima2009fig.plot_ensemble_validation_figure(
+            plotwitherr,
+            times,
+            ensemble,
+            t2plts,
+            gbxs["domainvol"],
+            numconc,
+            volexpr0,
+            smoothsig,
+            xlims=xlims,
+            savename=savename,
+            withgol=withgol,
+        )
+        plt.show()
+        return
+
+    time = pyzarr.get_time(dataset)
+    superdrops = pyzarr.get_supers(dataset, consts)
     shima2009fig.plot_validation_figure(
         plotwitherr,
         time,
@@ -113,7 +156,9 @@ def plot_shima2009_plot_validation_figure(
     plt.show()
 
 
-def main(path2CLEO, savefigpath, grid_filename, setupfile, dataset, kernel):
+def main(
+    path2CLEO, savefigpath, grid_filename, setupfile, dataset, kernel, ensemble_size=1
+):
     if "golovin" == kernel or "hydro1" == kernel:
         numconc = 2**23  # total no. conc of real droplets [m^-3]
         volexpr0 = 30.531e-6  # peak of volume exponential distribution [m]
@@ -153,6 +198,7 @@ def main(path2CLEO, savefigpath, grid_filename, setupfile, dataset, kernel):
         plotwitherr,
         withgol,
         savename,
+        ensemble_size=ensemble_size,
     )
 
 
@@ -167,4 +213,5 @@ if __name__ == "__main__":
         args.setupfile,
         args.dataset,
         args.kernel,
+        args.ensemble_size,
     )
