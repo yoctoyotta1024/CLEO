@@ -220,6 +220,12 @@ machine (see :ref:`your machine<examples_machines>` for what is specific to it).
     (their mean, with mean :math:`\pm` 1 standard deviation shaded). Cleo's CI runs this example
     with N = 30 and checks it against the analytical solution, see :doc:`../for_develop/ci`.
 
+    .. figure:: ../../figs/ci_golovin_validation.png
+      :width: 80%
+      :align: center
+
+      The Golovin example with ``--ensemble_size 30``, as plotted by Cleo's CI.
+
     **Hydro1 and Hydro2**
 
     These examples model collision-coalescence using the hydrodynamic kernel with Berry's

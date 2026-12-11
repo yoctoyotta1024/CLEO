@@ -108,7 +108,7 @@ the collisions:
   3600 s. The test fails if the mean over the 30 runs is above 0.25 g m\ :sup:`-3` / unit lnR at
   any of these times.
 
-.. figure:: ../figs/ci_golovin_validation.png
+.. figure:: ../../figs/ci_golovin_validation.png
    :alt: Mass density distribution of the 30 Golovin runs against the analytical solution
    :align: center
 
