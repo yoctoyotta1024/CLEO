@@ -9,4 +9,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/compile_cleo
-        with: { target: cleo_python_bindings }
+        with: { target: cleo_python_bindings, cmake_flags: -DCLEO_COUPLED_DYNAMICS=numpy -DCLEO_DOMAIN=cartesian }

@@ -5,12 +5,9 @@ inputs:
   target:
     description: make target to compile
     required: true
-  coupled_dynamics:
-    description: value of CLEO_COUPLED_DYNAMICS
-    default: all
   cmake_flags:
-    description: extra flags for cmake
-    default: ""
+    description: the experiment's cmake flags, e.g. "-DCLEO_COUPLED_DYNAMICS=null -DCLEO_DOMAIN=cartesian"
+    required: true
   upload:
     description: upload the executable for a later run job
     default: "false"
@@ -34,8 +31,6 @@ runs:
         -DCMAKE_CXX_FLAGS="-Werror -Wall -pedantic -O3" \
         -DCMAKE_BUILD_TYPE=Release \
         -DKokkos_ENABLE_SERIAL=ON \
-        -DCLEO_COUPLED_DYNAMICS=${{ inputs.coupled_dynamics }} \
-        -DCLEO_DOMAIN=cartesian \
         -DCLEO_FYAMLLIB=/usr/lib/x86_64-linux-gnu \
         -DCLEO_YAXT_ROOT=${{ runner.temp }}/yaxt \
         -DCLEO_YAC_ROOT=${{ runner.temp }}/yac \

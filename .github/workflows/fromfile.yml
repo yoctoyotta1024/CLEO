@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/compile_cleo
-        with: { target: fromfile, coupled_dynamics: fromfile, upload: true }
+        with: { target: fromfile, cmake_flags: -DCLEO_COUPLED_DYNAMICS=fromfile -DCLEO_DOMAIN=cartesian, upload: true }
 
   run_x86_gnu:
     name: run:x86:gnu
