@@ -20,8 +20,8 @@ jobs:
         with:
           name: inputs_golcolls
           command: >-
-            uv run python examples/boxmodelcollisions/shima2009.py ${PWD} ${PWD}/build
-            examples/boxmodelcollisions/src/config/shima2009_config.yaml
+            uv run python examples/boxmodelcollisions/shima2009/shima2009.py ${PWD} ${PWD}/build
+            examples/boxmodelcollisions/shima2009/shima2009_config.yaml
             --kernels golovin --do_inputfiles
 
   run_x86_gnu:
@@ -50,12 +50,12 @@ jobs:
           input_artifact: inputs_golcolls
           run_artifact: run_golcolls
           command: >-
-            uv run python examples/boxmodelcollisions/shima2009_plotting.py
-            --path2CLEO=${PWD} --kernel=golovin --savefigpath=build/bin_1_seed1
+            uv run python examples/boxmodelcollisions/shima2009/shima2009_plotting.py
+            --path2CLEO=${PWD} --kernel=golovin --savefigpath=build --ensemble_size=30
             --grid_filename=build/share/shima2009_dimlessGBxboundaries.dat
-            --setupfile=build/bin_1_seed1/shima2009_golovin_setup.txt
-            --dataset=build/bin_1_seed1/shima2009_golovin_sol.zarr
-          results: build/bin_1_seed1/golovin_validation.png
+            --setupfile=build/bin_1_seed{seed}/shima2009_golovin_setup.txt
+            --dataset=build/bin_1_seed{seed}/shima2009_golovin_sol.zarr
+          results: build/golovin_validation.png
 
   analysis_rms:
     name: analysis:rms
