@@ -14,9 +14,6 @@ inputs:
   extra_packages:
     description: additional apt packages to install
     default: ""
-  cleopy:
-    description: also install uv and cleopy's python environment
-    default: "false"
   nseeds:
     description: number of runs, each with its own seed 1..nseeds (empty = one run, seed from config)
     default: ""
@@ -40,10 +37,6 @@ runs:
       uses: ./.github/actions/setup_cleo
       with:
         extra_packages: ${{ inputs.extra_packages }}
-
-    - name: Setup cleopy
-      if: inputs.cleopy == 'true'
-      uses: ./.github/actions/setup_cleopy
 
     - name: Restore YAC
       uses: ./.github/actions/restore_yac
