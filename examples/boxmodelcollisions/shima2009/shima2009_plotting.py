@@ -118,32 +118,13 @@ def plot_shima2009_plot_validation_figure(
         config["maxnsupers"] ** (-1 / 5)
     )  # = ~0.2 for guassian smoothing
 
-    if ensemble_size > 1:
-        datasets = ensemble_paths(dataset, ensemble_size)
-        times = [pyzarr.get_time(ds) for ds in datasets]
-        ensemble = [pyzarr.get_supers(ds, consts) for ds in datasets]
-        shima2009fig.plot_ensemble_validation_figure(
-            plotwitherr,
-            times,
-            ensemble,
-            t2plts,
-            gbxs["domainvol"],
-            numconc,
-            volexpr0,
-            smoothsig,
-            xlims=xlims,
-            savename=savename,
-            withgol=withgol,
-        )
-        plt.show()
-        return
-
-    time = pyzarr.get_time(dataset)
-    superdrops = pyzarr.get_supers(dataset, consts)
+    datasets = ensemble_paths(dataset, ensemble_size)
+    times = [pyzarr.get_time(ds) for ds in datasets]
+    ensemble = [pyzarr.get_supers(ds, consts) for ds in datasets]
     shima2009fig.plot_validation_figure(
         plotwitherr,
-        time,
-        superdrops,
+        times,
+        ensemble,
         t2plts,
         gbxs["domainvol"],
         numconc,
