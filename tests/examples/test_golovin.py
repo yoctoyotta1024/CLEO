@@ -12,9 +12,9 @@ https://opensource.org/licenses/BSD-3-Clause
 -----
 File Description:
 RMS error of the Golovin runs (one per seed) against the analytical solution.
-Uses the same functions as shima2009_plotting.py. Skipped unless CLEO_BUILD is set,
+Uses the same functions as shima2009_plotting.py. Skipped unless CLEO_PATH2BUILD is set,
 so `pytest tests/` without the runs skips it. Run from the CLEO folder with:
-CLEO_BUILD=build PYTHONPATH=examples/exampleplotting/plotcleo uv run pytest tests/examples/test_golovin.py -s
+CLEO_PATH2BUILD=build PYTHONPATH=examples/exampleplotting/plotcleo uv run pytest tests/examples/test_golovin.py -s
 """
 
 import os
@@ -23,9 +23,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-if "CLEO_BUILD" not in os.environ:
+if "CLEO_PATH2BUILD" not in os.environ:
     pytest.skip(
-        "set CLEO_BUILD to the folder with the golovin runs", allow_module_level=True
+        "set CLEO_PATH2BUILD to the folder with the golovin runs",
+        allow_module_level=True,
     )
 
 from plotcleo.shima2009fig import (
@@ -35,7 +36,7 @@ from plotcleo.shima2009fig import (
 
 from cleopy.sdmout_src import pygbxsdat, pysetuptxt, pyzarr
 
-BUILD = Path(os.environ["CLEO_BUILD"])  # where the bin_1_seed* runs are
+BUILD = Path(os.environ["CLEO_PATH2BUILD"])  # where the bin_1_seed* runs are
 GRID = BUILD / "share" / "shima2009_dimlessGBxboundaries.dat"
 # [s], the times in Clara's plot (t=0 is the input, so skipped)
 TIMES = [1200, 2400, 3600]

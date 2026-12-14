@@ -68,5 +68,5 @@ jobs:
           name: analysis_golcolls_rms
           input_artifact: inputs_golcolls
           run_artifact: run_golcolls
-          command: CLEO_BUILD=build uv run pytest tests/examples/test_golovin.py -s
+          command: CLEO_PATH2BUILD=build uv run pytest tests/examples/test_golovin.py -s
           results: build/rms_golovin.md
