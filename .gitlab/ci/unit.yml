@@ -1,0 +1,32 @@
+# Unit stage: CLEO's unit tests built with CUDA, on one Levante A100
+
+unit_tests:a100:gnu:
+  stage: unit
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web" && $CLEO_CI_UNIT != "true"
+      when: never
+    - when: on_success
+  extends: .default
+  variables:
+    GIT_DEPTH: 1
+    CLEO_PATH2CLEO: $CI_PROJECT_DIR
+    CLEO_PATH2BUILD: $CI_PROJECT_DIR/build_unit_tests_cuda
+    CLEO_BUILDTYPE: cuda
+    CLEO_COMPILERNAME: gcc
+    # same resources as the header of scripts/levante/gpu.sh
+    SCHEDULER_PARAMETERS: >-
+      --account=${CLEO_ACCOUNT} --partition=gpu --nodes=1 --gpus=1
+      --ntasks-per-node=1 --cpus-per-task=32 --hint=nomultithread
+      --mem=10G --time=00:30:00
+  script:
+    # configure and compile the unit tests with CUDA, like any example
+    - >
+      scripts/levante/build_compile_run_plot_cleo.sh
+      unit_tests cuda gcc "${CLEO_PATH2CLEO}" "${CLEO_PATH2BUILD}"
+      "" "" false "" configure,compile
+    # run them with Levante's runtime settings (modules, CUDA, MPI)
+    # YAC+YAXT as the script found them: $CLEO_YACYAXTROOT, else $HOME/yacyaxt, plus /gcc
+    - export CLEO_YACYAXTROOT="${CLEO_YACYAXTROOT:-${HOME}/yacyaxt}/gcc"
+    - source scripts/levante/runtime_settings.sh
+    - configure_machine_runtime_settings
+    - ctest --test-dir "${CLEO_PATH2BUILD}" --output-on-failure --verbose  # verbose shows "start on Cuda"
