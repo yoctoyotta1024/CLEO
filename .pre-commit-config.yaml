@@ -6,6 +6,7 @@ repos:
     hooks:
     -   id: check-yaml
         name: Check YAML file formatting
+        args: [--allow-multiple-documents]  # .gitlab-ci.yml has a spec: header document
     -   id: check-added-large-files
         name: No large Files
         description: Checks that you did not unconsciously upload some enormous file
