@@ -170,6 +170,14 @@ load_example_config() {
       script_args="${src_config_filename} --kernels golovin hydro1 hydro2"
       ;;
 
+    unit_tests)
+      # not an example: Cleo's unit tests (tests/cpp); only configure and compile
+      # apply, then run them with ctest in the build directory
+      build_subdir=build_unit_tests/
+      build_flags="-DCLEO_COUPLED_DYNAMICS=null -DCLEO_DOMAIN=cartesian -DCLEO_BUILD_TESTS=ON ${cleo_common_flags}"
+      executables="cleo_unit_tests"
+      ;;
+
     *)
       echo "Error: unknown example '${example}'."
       exit 1
