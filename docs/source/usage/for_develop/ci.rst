@@ -71,7 +71,7 @@ How to Add an Experiment
                results: <plot files>              # e.g. build/bin_1/*.png
 
    ``run_cleo`` can also download input files (``input_files``), check the output (``check``) or run
-   an ensemble (``nseeds``); see ``fromfile.yml`` and ``golcolls.yml`` for full examples, and
+   an ensemble (``ensemble_size``); see ``fromfile.yml`` and ``golcolls.yml`` for full examples, and
    ``.github/actions/*/action.yml`` for all inputs.
 
 2. Add it to ``ci.yml``:
@@ -96,8 +96,7 @@ exponential distribution in volume (total number concentration :math:`2^{23}\,\m
 radius :math:`30.531\,\mu\mathrm{m}`), represented by 4096 superdroplets, and collide for one hour.
 
 Because the initial superdroplets and the collisions are random, one run is noisy. CI therefore
-runs an ensemble of 30 runs, each with its own random initial superdroplets and its own seed for
-the collisions:
+runs an ensemble of 30 runs, each with its own random initial superdroplets:
 
 * ``analysis:plot`` plots the mass density distribution of all 30 runs, as their mean with
   mean :math:`\pm` 1 standard deviation shaded, against the analytical solution at
