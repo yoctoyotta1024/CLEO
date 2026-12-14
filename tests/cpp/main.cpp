@@ -25,7 +25,8 @@ int main(int argc, char** argv) {
   ::testing::InitGoogleTest(&argc, argv);
   Kokkos::initialize(argc, argv);
 
-  std::cout << "CLEO unit tests: start\n";
+  // where the tests run, e.g. Cuda, OpenMP or Serial
+  std::cout << "CLEO unit tests: start on " << Kokkos::DefaultExecutionSpace::name() << "\n";
   const auto result = RUN_ALL_TESTS();
 
   const auto& unit_test = *::testing::UnitTest::GetInstance();
