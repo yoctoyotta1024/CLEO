@@ -107,3 +107,6 @@ the collisions:
   each run's mass density distribution against the analytical solution at t = 1200, 2400 and
   3600 s. The test fails if the mean over the 30 runs is above 0.25 g m\ :sup:`-3` / unit lnR at
   any of these times.
+
+The figure and the RMS errors of every run are in the ``analysis_golcolls_plot`` and
+``analysis_golcolls_rms`` artifacts on the run's Summary page.
