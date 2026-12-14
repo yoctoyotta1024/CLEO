@@ -177,12 +177,12 @@ e.g. ``uv run pytest tests/``. In CI, the C++ unit tests run in ``unit_tests / t
 
 Tests in ``tests/examples/`` check the output of a Cleo example against an analytical solution, e.g.
 ``test_golovin.py`` for the Golovin box model (see :doc:`ci`). They need the example's run outputs,
-so they are skipped unless ``CLEO_BUILD`` is set to the build directory with the runs (in
+so they are skipped unless ``CLEO_PATH2BUILD`` is set to the build directory with the runs (in
 ``bin_1_seed<n>/``, as written by CI), e.g.
 
 .. code-block:: console
 
-  $ CLEO_BUILD=./build PYTHONPATH=examples/exampleplotting/plotcleo \
+  $ CLEO_PATH2BUILD=./build PYTHONPATH=examples/exampleplotting/plotcleo \
       uv run pytest tests/examples/test_golovin.py -s
 
 

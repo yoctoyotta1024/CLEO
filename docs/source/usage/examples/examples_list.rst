@@ -217,8 +217,7 @@ machine (see :ref:`your machine<examples_machines>` for what is specific to it).
     With ``--ensemble_size N`` (e.g. added to ``script_args`` in the ``shima2009`` entry of
     ``scripts/common/examples.sh``), the example runs N times, each run with its own random initial
     super-droplets and its own seed for the collisions, and plots all runs together in one figure
-    (their mean, with mean :math:`\pm` 1 standard deviation shaded). Cleo's CI runs this example
-    with N = 30 and checks it against the analytical solution, see :doc:`../for_develop/ci`.
+    (their mean, with mean :math:`\pm` 1 standard deviation shaded).
 
     **Hydro1 and Hydro2**
 
