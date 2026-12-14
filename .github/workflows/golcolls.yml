@@ -33,9 +33,9 @@ jobs:
       - uses: ./.github/actions/run_cleo
         with:
           target: golcolls
-          config: build/tmp/shima2009_golovin_config_seed{seed}.yaml
+          config: build/tmp/shima2009_golovin_config_run{run}.yaml
           input_artifact: inputs_golcolls
-          nseeds: 30
+          ensemble_size: 30
           output_artifact: run_golcolls
 
   analysis_plot:
@@ -53,8 +53,8 @@ jobs:
             uv run python examples/boxmodelcollisions/shima2009/shima2009_plotting.py
             --path2CLEO=${PWD} --kernel=golovin --savefigpath=build --ensemble_size=30
             --grid_filename=build/share/shima2009_dimlessGBxboundaries.dat
-            --setupfile=build/bin_1_seed{seed}/shima2009_golovin_setup.txt
-            --dataset=build/bin_1_seed{seed}/shima2009_golovin_sol.zarr
+            --setupfile=build/bin_1_run{run}/shima2009_golovin_setup.txt
+            --dataset=build/bin_1_run{run}/shima2009_golovin_sol.zarr
           results: build/golovin_validation.png
 
   analysis_rms:

@@ -11,7 +11,7 @@ License: BSD 3-Clause "New" or "Revised" License
 https://opensource.org/licenses/BSD-3-Clause
 -----
 File Description:
-RMS error of the Golovin runs (one per seed) against the analytical solution.
+RMS error of each run of the Golovin ensemble against the analytical solution.
 Uses the same functions as shima2009_plotting.py. Skipped unless CLEO_PATH2BUILD is set,
 so `pytest tests/` without the runs skips it. Run from the CLEO folder with:
 CLEO_PATH2BUILD=build PYTHONPATH=examples/exampleplotting/plotcleo uv run pytest tests/examples/test_golovin.py -s
@@ -36,7 +36,7 @@ from plotcleo.shima2009fig import (
 
 from cleopy.sdmout_src import pygbxsdat, pysetuptxt, pyzarr
 
-BUILD = Path(os.environ["CLEO_PATH2BUILD"])  # where the bin_1_seed* runs are
+BUILD = Path(os.environ["CLEO_PATH2BUILD"])  # where the bin_1_run* runs are
 GRID = BUILD / "share" / "shima2009_dimlessGBxboundaries.dat"
 # [s], the times in Clara's plot (t=0 is the input, so skipped)
 TIMES = [1200, 2400, 3600]
@@ -107,7 +107,7 @@ def write_table(runs, table):
 @pytest.fixture(scope="module")
 def table():
     """RMS of every run at every time, computed once for all tests"""
-    runs = sorted(BUILD.glob("bin_1_seed*"), key=lambda r: int(r.name.split("seed")[1]))
+    runs = sorted(BUILD.glob("bin_1_run*"), key=lambda r: int(r.name.split("run")[1]))
     assert runs, f"no runs found in {BUILD}"
     table = np.array([rms_errors(run) for run in runs])  # [run, time]
     write_table(runs, table)

@@ -67,23 +67,22 @@ def parse_arguments():
         "--ensemble_size",
         type=int,
         help="number of runs to plot together; if > 1, setupfile and dataset must "
-        "contain {seed}, which is replaced by 1, 2, ..., ensemble_size",
+        "contain {run}, which is replaced by 1, 2, ..., ensemble_size",
         default=1,
     )
     return parser.parse_args()
 
 
 def ensemble_paths(path, ensemble_size):
-    """one path per run: the path itself, or {seed} in the path replaced by 1..ensemble_size"""
+    """one path per run: the path itself, or {run} in the path replaced by 1..ensemble_size"""
     from pathlib import Path
 
     if ensemble_size == 1:
         return [path]
-    if "{seed}" not in str(path):
-        raise ValueError(f"ensemble_size > 1 needs {{seed}} in the path, got: {path}")
+    if "{run}" not in str(path):
+        raise ValueError(f"ensemble_size > 1 needs {{run}} in the path, got: {path}")
     return [
-        Path(str(path).replace("{seed}", str(seed)))
-        for seed in range(1, ensemble_size + 1)
+        Path(str(path).replace("{run}", str(n))) for n in range(1, ensemble_size + 1)
     ]
 
 

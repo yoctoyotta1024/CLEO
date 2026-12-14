@@ -6,7 +6,7 @@ inputs:
     description: executable to run
     required: true
   config:
-    description: config file passed to the executable; with nseeds, {seed} in the path is replaced by each seed
+    description: config file passed to the executable; with ensemble_size, {run} in the path is replaced by 1..ensemble_size
     required: true
   ranks:
     description: numbers of MPI ranks to run with, e.g. "1 2 4 8"
@@ -14,8 +14,8 @@ inputs:
   extra_packages:
     description: additional apt packages to install
     default: ""
-  nseeds:
-    description: number of runs, each with its own seed 1..nseeds (empty = one run, seed from config)
+  ensemble_size:
+    description: number of runs of the ensemble (empty = one run)
     default: ""
   input_artifact:
     description: name of an artifact from an input job to download into build/
@@ -65,17 +65,17 @@ runs:
         exe=$(ls build/examples/*/src/${{ inputs.target }})
         chmod +x $exe
         for n in ${{ inputs.ranks }}; do
-          if [ -z "${{ inputs.nseeds }}" ]; then
+          if [ -z "${{ inputs.ensemble_size }}" ]; then
             mkdir -p build/bin
             mpiexec --oversubscribe --bind-to none -n $n --host localhost:64 $exe ${{ inputs.config }}
             mv build/bin build/bin_$n
           else
-            for seed in $(seq 1 ${{ inputs.nseeds }}); do
-              config=$(echo "${{ inputs.config }}" | sed "s/{seed}/$seed/")  # own config per seed if the path has {seed}
-              sed -i "s/seed: [0-9]*/seed: $seed/" $config
+            for run in $(seq 1 ${{ inputs.ensemble_size }}); do
+              config=$(echo "${{ inputs.config }}" | sed "s/{run}/$run/")  # own config per run if the path has {run}
+              sed -i "s/seed: [0-9]*/seed: $run/" $config
               mkdir -p build/bin
               mpiexec --oversubscribe --bind-to none -n $n --host localhost:64 $exe $config
-              mv build/bin build/bin_${n}_seed$seed
+              mv build/bin build/bin_${n}_run$run
             done
           fi
         done

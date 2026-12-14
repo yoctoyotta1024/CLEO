@@ -66,8 +66,7 @@ parser.add_argument(
     "--ensemble_size",
     type=int,
     default=1,
-    help="Number of runs, each with its own seed 1..ensemble_size and its own initial "
-    "superdroplets, plotted together",
+    help="Number of runs, each with its own initial superdroplets, plotted together",
 )
 args = parser.parse_args()
 
@@ -141,30 +140,30 @@ executables = {
 
 # %%
 ### ------------------------- FUNCTION DEFINITIONS ------------------------- ###
-def seeds(ensemble_size):
-    """seed of each run: None (the seed in the config) for one run, else 1..ensemble_size"""
+def runs(ensemble_size):
+    """number of each run: None for a single run, else 1..ensemble_size"""
     return [None] if ensemble_size == 1 else list(range(1, ensemble_size + 1))
 
 
-def member_filename(filename, seed):
-    """file of one run of an ensemble, e.g. shima2009_golovin_config_seed3.yaml"""
+def run_filename(filename, n):
+    """file of run n of an ensemble, e.g. shima2009_golovin_config_run3.yaml"""
     filename = Path(filename)
-    if seed is None:
+    if n is None:
         return filename
-    return filename.with_name(f"{filename.stem}_seed{seed}{filename.suffix}")
+    return filename.with_name(f"{filename.stem}_run{n}{filename.suffix}")
 
 
-def output_paths(config_filename, seed):
+def output_paths(config_filename, n):
     """setup file and dataset of one run: as in its config, or for a run of an
-    ensemble in its own folder bin/seed<seed>/"""
+    ensemble in its own folder bin/run<n>/"""
     yaml = YAML()
     with open(config_filename, "r") as file:
         config = yaml.load(file)
     setupfile = Path(config["outputdata"]["setup_filename"])
     dataset = Path(config["outputdata"]["zarrbasedir"])
-    if seed is not None and setupfile.parent.name != f"seed{seed}":
-        setupfile = setupfile.parent / f"seed{seed}" / setupfile.name
-        dataset = dataset.parent / f"seed{seed}" / dataset.name
+    if n is not None and setupfile.parent.name != f"run{n}":
+        setupfile = setupfile.parent / f"run{n}" / setupfile.name
+        dataset = dataset.parent / f"run{n}" / dataset.name
     return setupfile, dataset
 
 
@@ -185,7 +184,7 @@ def inputfiles(
     isfigures,
     ensemble_size=1,
 ):
-    """For an ensemble, each run gets its own config with its own seed and initial
+    """For an ensemble, each run gets its own config and its own initial
     superdroplets file. The grid is the same for every run, so it is made only once."""
     from cleopy import editconfigfile
 
@@ -199,14 +198,14 @@ def inputfiles(
     if savefigpath is not None:
         savefigpath.mkdir(exist_ok=True)
 
-    for seed in seeds(ensemble_size):
-        isfirst = seed in (None, 1)  # grid and figures only for the first run
-        run_config_filename = member_filename(config_filename, seed)
+    for n in runs(ensemble_size):
+        isfirst = n in (None, 1)  # grid and figures only for the first run
+        run_config_filename = run_filename(config_filename, n)
         run_config_params = config_params
-        if seed is not None:
-            initsupers = member_filename(config_params["initsupers_filename"], seed)
+        if n is not None:
+            initsupers = run_filename(config_params["initsupers_filename"], n)
             run_config_params = config_params | {
-                "seed": seed,
+                "seed": n,
                 "initsupers_filename": str(initsupers),
             }
 
@@ -259,13 +258,13 @@ def inputfiles(
 
 def run_executable(executable, config_filename, ensemble_size=1):
     """For an ensemble, runs the executable once per run with that run's config,
-    each into its own folder bin/seed<seed>/"""
+    each into its own folder bin/run<n>/"""
     from cleopy import editconfigfile
 
-    for seed in seeds(ensemble_size):
-        run_config_filename = member_filename(config_filename, seed)
-        setupfile, dataset = output_paths(run_config_filename, seed)
-        if seed is not None:
+    for n in runs(ensemble_size):
+        run_config_filename = run_filename(config_filename, n)
+        setupfile, dataset = output_paths(run_config_filename, n)
+        if n is not None:
             setupfile.parent.mkdir(exist_ok=True)
             editconfigfile.edit_config_params(
                 run_config_filename,
@@ -292,16 +291,16 @@ def plot_results(path2CLEO, config_filename, savefigpath, kernel, ensemble_size=
     )
     python = sys.executable
 
-    seed = seeds(ensemble_size)[0]
-    run_config_filename = member_filename(config_filename, seed)
+    n = runs(ensemble_size)[0]
+    run_config_filename = run_filename(config_filename, n)
     yaml = YAML()
     with open(run_config_filename, "r") as file:
         config = yaml.load(file)
     grid_filename = Path(config["inputfiles"]["grid_filename"])
-    setupfile, dataset = output_paths(run_config_filename, seed)
-    if seed is not None:  # the plotting script replaces {seed} by 1..ensemble_size
-        setupfile = setupfile.parent.parent / "seed{seed}" / setupfile.name
-        dataset = dataset.parent.parent / "seed{seed}" / dataset.name
+    setupfile, dataset = output_paths(run_config_filename, n)
+    if n is not None:  # the plotting script replaces {run} by 1..ensemble_size
+        setupfile = setupfile.parent.parent / "run{run}" / setupfile.name
+        dataset = dataset.parent.parent / "run{run}" / dataset.name
 
     # equivalent to ``import shima2009_plotting`` followed by
     # ``shima2009_plotting.main(path2CLEO, savefigpath, ...)``
