@@ -1,142 +1,13 @@
-.. _examples_levante:
-
-Examples on Levante
-===================
-
-Having :ref:`installed plotcleo<install_plotcleo>`, the following instructions are intended to guide you
-through running each example using the bash scripts in ``scripts/levante/``. See
-:ref:`how the bash scripts work<how_bashscripts_work>` for an overview of these scripts.
-
-*Note*: the GPU job script, ``scripts/levante/gpu.sh``, chooses a build configuration which uses
-GPUs. It must therefore run on a node in the GPU partition of Levante
-(`see here <https://docs.dkrz.de/doc/levante/running-jobs/partitions-and-limits.html>`_
-for documentation on Levante's partitions).
-
-
-.. _configurebash_levante:
-
-Configure the Bash Scripts
---------------------------
-
-Every example is run with the same job script, ``scripts/levante/cpu.sh``
-(or ``scripts/levante/gpu.sh`` to use GPUs).
-Before using it for the first time, you will need to set the paths in the section at the top of
-the script marked ``paths (EDIT THESE FOR YOUR SITE)``:
-
-.. code-block:: console
-
-  export CLEO_PATH2CLEO="${CLEO_PATH2CLEO:-${SLURM_SUBMIT_DIR:-$(pwd)}}"
-  export CLEO_PYTHON="${CLEO_PYTHON:-${CLEO_PATH2CLEO}/.venv/bin/python3}"
-  export CLEO_YACYAXTROOT="${CLEO_YACYAXTROOT:-<PATH/TO/YACYAXT/INSTALL>}"
-
-You will need to configure ``cpu.sh`` and ``gpu.sh`` in the following ways:
-
-* Set the path to your YAC and YAXT installations:
-
-  replace ``<PATH/TO/YACYAXT/INSTALL>`` with the path to the directory containing a directory for each
-  compiler (e.g. ``gcc/``), each with your yac and yaxt directories inside (see
-  :ref:`how to install YAC and YAXT<install_yac>`).
-
-* Use your Python version:
-
-  by default ``CLEO_PYTHON`` is the Python interpreter in the ``.venv`` which ``uv`` creates in your
-  Cleo directory. If you use a different one, replace this path with the path to your Python
-  interpreter. (*hint*: if you used ``uv`` to install python for Cleo, you can find the interpreter
-  path via ``uv python find``.)
-
-* Set your Slurm options:
-
-  replace ``<YOUR_ACCOUNT>`` and ``<YOUR_EMAIL>`` in the ``#SBATCH`` lines at the top of the job
-  script with your project account and email address. You may also want to change e.g. the
-  ``--time`` or ``--partition``.
-
-  *Note*: the number of threads each example uses is set by ``num_threads`` in its configuration
-  file (e.g. 128 for the constant 2-D thermodynamics example), so make sure it is not larger
-  than the job script's ``--cpus-per-task``.
-
-Instead of editing the job script, you can also set these variables in your terminal, or add them to
-your ``.bashrc`` or ``.bash_profile`` file, before using the job script, e.g.
-
-.. code-block:: console
-
-  export CLEO_YACYAXTROOT=your/path/to/yacyaxtroot
-
-The job script stops with an error if any of these paths are still set to their ``<...>``
-placeholders. *Note*: unless you export ``CLEO_PATH2CLEO``, it is the directory you submit the
-job script from, so then submit it from your Cleo directory.
-
-You can optionally configure the job script in the following ways:
-
-* Choose which examples to run:
-
-  edit the ``examples`` list in the ``configuration`` section of the job script. Each entry
-  states an example, its build configuration and its compiler, e.g. ``"as2017 serial gcc"``. You
-  can instead choose one example when you submit the job script (see below).
-
-* Choose your build configuration:
-
-  choose which parallelism to utilise via the ``buildtype``. The options are
-  ``serial``, ``threads``, ``openmp`` or ``cuda``. The default is ``openmp``. *Note*: setting
-  ``buildtype`` to ``cuda`` requires you to use the GPU job script, ``gpu.sh``, and the ``gcc``
-  compiler.
-
-* Choose your compiler:
-
-  choose which compilers to use via the ``compilername``. The options are ``gcc`` or
-  ``intel`` (both via MPI wrappers). *Note*: the ``cuda`` build configuration requires
-  you use the ``gcc`` compiler.
-
-* Choose your build directory:
-
-  by default each example is built in its own directory inside your Cleo directory, e.g. the
-  Arabas and Shima 2017 example in ``[CLEO_PATH2CLEO]/build_adia0d/as2017/``. To use a different
-  directory, set ``CLEO_PATH2BUILD`` in the job script's optional settings (or export it) to that
-  exact directory. Because every example would then share it, this only works when you run a
-  single example.
-
-* Build from scratch:
-
-  delete the example's build directory, e.g. ``rm -rf [CLEO_PATH2CLEO]/build_const2d``, before
-  configuring Cleo with CMake again, e.g. after changing your compiler or build configuration.
-
-
-.. _executebash_levante:
-
-Execute the Bash Scripts
-------------------------
-
-From your Cleo directory, submit the job script to Slurm:
-
-.. code-block:: console
-
-  $ sbatch scripts/levante/cpu.sh [steps] [example] [buildtype] [compilername]
-
-(or ``gpu.sh`` in place of ``cpu.sh`` to use GPUs). Submit the job script from your Cleo
-directory, because this is how the job script finds Cleo, or export ``CLEO_PATH2CLEO`` first.
-
-All the arguments are optional:
-
-* ``steps``: a comma-separated list of the steps to do, ``configure``, ``compile``, ``inputs``,
-  ``run`` and ``plot``, or ``all`` (the default) for all of them (see
-  :ref:`running the examples<examples>`).
-
-* ``example``: the example to run. If it is not given, every example in the job script's
-  ``examples`` list is run.
-
-* ``buildtype`` and ``compilername``: the build configuration and compiler for the example. If
-  they are not given, the defaults for Levante are used, except that ``gpu.sh`` always uses the
-  ``cuda`` build configuration.
-
-For example, to submit a job which builds Cleo, compiles the executable, and runs and plots the
-Arabas and Shima 2017 example:
-
-.. code-block:: console
-
-  $ sbatch scripts/levante/cpu.sh all as2017
-
+.. _examples_list:
 
 The Examples
-------------
+============
+
+Having :ref:`installed plotcleo<install_plotcleo>` and
+:ref:`configured your job script<configure_jobscript>`, you can run each of the examples below.
+Choose your machine in any of the tabs and every tab on this page will show the commands for that
+machine (see :ref:`your machine<examples_machines>` for what is specific to it).
+
 
 .. dropdown:: Adiabatic Parcel
   :animate: fade-in
@@ -150,13 +21,32 @@ The Examples
   .. dropdown:: a) Arabas and Shima 2017
     :animate: fade-in-slide-down
 
-    1. :ref:`Configure the bash scripts<configurebash_levante>`.
+    Run it with your :ref:`job script<execute_jobscript>`, e.g. from your Cleo directory:
 
-    2. Submit the job script, e.g. from your Cleo directory:
+    .. tab-set::
+      :sync-group: machine
 
-    .. code-block:: console
+      .. tab-item:: Vanilla
+        :sync: vanilla
 
-      $ sbatch scripts/levante/cpu.sh all as2017
+        .. code-block:: console
+
+          $ scripts/vanilla/cpu.sh all as2017
+
+      .. tab-item:: Levante
+        :sync: levante
+
+        .. code-block:: console
+
+          $ sbatch scripts/levante/cpu.sh all as2017
+
+      .. tab-item:: JUPITER
+        :sync: jupiter
+
+        .. code-block:: console
+
+          $ scripts/jupiter/cpu.sh configure,compile as2017
+          $ sbatch scripts/jupiter/cpu.sh inputs,run,plot as2017
 
     The plot produced, by default called ``${CLEO_PATH2CLEO}/build_adia0d/as2017/bin/as2017fig.png``, should be
     similar to figure 5 from Arabas and Shima 2017 :cite:`arabasshima2017`.
@@ -164,13 +54,32 @@ The Examples
   .. dropdown:: b) Cusp Bifurcation
     :animate: fade-in-slide-down
 
-    1. :ref:`Configure the bash scripts<configurebash_levante>`.
+    Run it with your :ref:`job script<execute_jobscript>`, e.g. from your Cleo directory:
 
-    2. Submit the job script, e.g. from your Cleo directory:
+    .. tab-set::
+      :sync-group: machine
 
-    .. code-block:: console
+      .. tab-item:: Vanilla
+        :sync: vanilla
 
-      $ sbatch scripts/levante/cpu.sh all cuspbifurc
+        .. code-block:: console
+
+          $ scripts/vanilla/cpu.sh all cuspbifurc
+
+      .. tab-item:: Levante
+        :sync: levante
+
+        .. code-block:: console
+
+          $ sbatch scripts/levante/cpu.sh all cuspbifurc
+
+      .. tab-item:: JUPITER
+        :sync: jupiter
+
+        .. code-block:: console
+
+          $ scripts/jupiter/cpu.sh configure,compile cuspbifurc
+          $ sbatch scripts/jupiter/cpu.sh inputs,run,plot cuspbifurc
 
     The plots produced, by default called ``${CLEO_PATH2CLEO}/build_adia0d/cuspbifurc/bin/cuspbifurc_validation.png`` and
     ``${CLEO_PATH2CLEO}/build_adia0d/cuspbifurc/bin/cuspbifurc_SDgrowth.png`` illustrate an example of cusp bifurcation, analagous
@@ -267,13 +176,32 @@ The Examples
   .. dropdown:: a) Shima et al. 2009
     :animate: fade-in-slide-down
 
-    1. :ref:`Configure the bash scripts<configurebash_levante>`.
+    Run it with your :ref:`job script<execute_jobscript>`, e.g. from your Cleo directory:
 
-    2. Submit the job script, e.g. from your Cleo directory:
+    .. tab-set::
+      :sync-group: machine
 
-    .. code-block:: console
+      .. tab-item:: Vanilla
+        :sync: vanilla
 
-      $ sbatch scripts/levante/cpu.sh all shima2009
+        .. code-block:: console
+
+          $ scripts/vanilla/cpu.sh all shima2009
+
+      .. tab-item:: Levante
+        :sync: levante
+
+        .. code-block:: console
+
+          $ sbatch scripts/levante/cpu.sh all shima2009
+
+      .. tab-item:: JUPITER
+        :sync: jupiter
+
+        .. code-block:: console
+
+          $ scripts/jupiter/cpu.sh configure,compile shima2009
+          $ sbatch scripts/jupiter/cpu.sh inputs,run,plot shima2009
 
     By default the golovin executable and two examples using the ``berrycolls`` executable will be
     compiled and run. You can change this by editing ``--kernels golovin hydro1 hydro2`` in
@@ -300,13 +228,32 @@ The Examples
   .. dropdown:: b) Breakup
     :animate: fade-in-slide-down
 
-    1. :ref:`Configure the bash scripts<configurebash_levante>`.
+    Run it with your :ref:`job script<execute_jobscript>`, e.g. from your Cleo directory:
 
-    2. Submit the job script, e.g. from your Cleo directory:
+    .. tab-set::
+      :sync-group: machine
 
-    .. code-block:: console
+      .. tab-item:: Vanilla
+        :sync: vanilla
 
-      $ sbatch scripts/levante/cpu.sh all breakup
+        .. code-block:: console
+
+          $ scripts/vanilla/cpu.sh all breakup
+
+      .. tab-item:: Levante
+        :sync: levante
+
+        .. code-block:: console
+
+          $ sbatch scripts/levante/cpu.sh all breakup
+
+      .. tab-item:: JUPITER
+        :sync: jupiter
+
+        .. code-block:: console
+
+          $ scripts/jupiter/cpu.sh configure,compile breakup
+          $ sbatch scripts/jupiter/cpu.sh inputs,run,plot breakup
 
     By default kernels including collision-coalescence, breakup and rebound will be compiled and
     run. You can change this by editing
@@ -316,13 +263,32 @@ The Examples
   .. dropdown:: c) Coalescence
     :animate: fade-in-slide-down
 
-    1. :ref:`Configure the bash scripts<configurebash_levante>`.
+    Run it with your :ref:`job script<execute_jobscript>`, e.g. from your Cleo directory:
 
-    2. Submit the job script, e.g. from your Cleo directory:
+    .. tab-set::
+      :sync-group: machine
 
-    .. code-block:: console
+      .. tab-item:: Vanilla
+        :sync: vanilla
 
-      $ sbatch scripts/levante/cpu.sh all coalescence
+        .. code-block:: console
+
+          $ scripts/vanilla/cpu.sh all coalescence
+
+      .. tab-item:: Levante
+        :sync: levante
+
+        .. code-block:: console
+
+          $ sbatch scripts/levante/cpu.sh all coalescence
+
+      .. tab-item:: JUPITER
+        :sync: jupiter
+
+        .. code-block:: console
+
+          $ scripts/jupiter/cpu.sh configure,compile coalescence
+          $ sbatch scripts/jupiter/cpu.sh inputs,run,plot coalescence
 
     By default four collision-coalescence kernels will be compiled and run. You
     can change this by editing ``--kernels berry simmel long consteffhydro``
@@ -334,13 +300,32 @@ The Examples
 
   This example is run from the ``examples/divfreemotion/divfree2d.py`` script.
 
-  1. :ref:`Configure the bash scripts<configurebash_levante>`.
+  Run it with your :ref:`job script<execute_jobscript>`, e.g. from your Cleo directory:
 
-  2. Submit the job script, e.g. from your Cleo directory:
+  .. tab-set::
+    :sync-group: machine
 
-  .. code-block:: console
+    .. tab-item:: Vanilla
+      :sync: vanilla
 
-    $ sbatch scripts/levante/cpu.sh all divfree2d
+      .. code-block:: console
+
+        $ scripts/vanilla/cpu.sh all divfree2d
+
+    .. tab-item:: Levante
+      :sync: levante
+
+      .. code-block:: console
+
+        $ sbatch scripts/levante/cpu.sh all divfree2d
+
+    .. tab-item:: JUPITER
+      :sync: jupiter
+
+      .. code-block:: console
+
+        $ scripts/jupiter/cpu.sh configure,compile divfree2d
+        $ sbatch scripts/jupiter/cpu.sh inputs,run,plot divfree2d
 
   This example plots the motion of super-droplets without a terminal velocity in a 2-D divergence
   free wind field. It produces a plot showing the motion of a sample of super-droplets, by default
@@ -357,13 +342,32 @@ The Examples
 
     This example is run from the ``examples/rainshaft1d/rainshaft1d.py`` script.
 
-    1. :ref:`Configure the bash scripts<configurebash_levante>`.
+    Run it with your :ref:`job script<execute_jobscript>`, e.g. from your Cleo directory:
 
-    2. Submit the job script, e.g. from your Cleo directory:
+    .. tab-set::
+      :sync-group: machine
 
-    .. code-block:: console
+      .. tab-item:: Vanilla
+        :sync: vanilla
 
-      $ sbatch scripts/levante/cpu.sh all rainshaft1d
+        .. code-block:: console
+
+          $ scripts/vanilla/cpu.sh all rainshaft1d
+
+      .. tab-item:: Levante
+        :sync: levante
+
+        .. code-block:: console
+
+          $ sbatch scripts/levante/cpu.sh all rainshaft1d
+
+      .. tab-item:: JUPITER
+        :sync: jupiter
+
+        .. code-block:: console
+
+          $ scripts/jupiter/cpu.sh configure,compile rainshaft1d
+          $ sbatch scripts/jupiter/cpu.sh inputs,run,plot rainshaft1d
 
     Several plots and animations are produced by this example. If you would like to compare to our
     reference solutions please :ref:`contact us <contact>`.
@@ -376,13 +380,32 @@ The Examples
     outputs, microphysics and boundary conditions, and it produces some different plots.
     It is run from the ``examples/eurec4a1d/eurec4a1d.py`` script.
 
-    1. :ref:`Configure the bash scripts<configurebash_levante>`.
+    Run it with your :ref:`job script<execute_jobscript>`, e.g. from your Cleo directory:
 
-    2. Submit the job script, e.g. from your Cleo directory:
+    .. tab-set::
+      :sync-group: machine
 
-    .. code-block:: console
+      .. tab-item:: Vanilla
+        :sync: vanilla
 
-      $ sbatch scripts/levante/cpu.sh all eurec4a1d
+        .. code-block:: console
+
+          $ scripts/vanilla/cpu.sh all eurec4a1d
+
+      .. tab-item:: Levante
+        :sync: levante
+
+        .. code-block:: console
+
+          $ sbatch scripts/levante/cpu.sh all eurec4a1d
+
+      .. tab-item:: JUPITER
+        :sync: jupiter
+
+        .. code-block:: console
+
+          $ scripts/jupiter/cpu.sh configure,compile eurec4a1d
+          $ sbatch scripts/jupiter/cpu.sh inputs,run,plot eurec4a1d
 
 
 .. dropdown:: Constant 2-D Thermodynamics
@@ -390,23 +413,42 @@ The Examples
 
   This example is run from the ``examples/constthermo2d/constthermo2d.py`` script.
 
-  1. :ref:`Configure the bash scripts<configurebash_levante>`.
+  Run it with your :ref:`job script<execute_jobscript>`, e.g. from your Cleo directory:
 
-  2. Submit the job script, e.g. from your Cleo directory:
+  .. tab-set::
+    :sync-group: machine
 
-  .. code-block:: console
+    .. tab-item:: Vanilla
+      :sync: vanilla
 
-    $ sbatch scripts/levante/cpu.sh all constthermo2d
+      .. code-block:: console
+
+        $ scripts/vanilla/cpu.sh all constthermo2d
+
+    .. tab-item:: Levante
+      :sync: levante
+
+      .. code-block:: console
+
+        $ sbatch scripts/levante/cpu.sh all constthermo2d
+
+    .. tab-item:: JUPITER
+      :sync: jupiter
+
+      .. code-block:: console
+
+        $ scripts/jupiter/cpu.sh configure,compile constthermo2d
+        $ sbatch scripts/jupiter/cpu.sh inputs,run,plot constthermo2d
 
   Several plots and animations are produced by this example. If you would like to compare to our
   reference solutions please :ref:`contact us <contact>`.
 
 
-.. dropdown:: 3-D Thermodynamics From File (CPU only)
+.. dropdown:: 3-D Thermodynamics From File (HPC and CPU only)
   :animate: fade-in
 
-  *Note: currently these examples are not GPU compatible, therefore they can only be run with
-  ``cpu.sh``, not ``gpu.sh``.*
+  *Note: currently these examples cannot be run on a vanilla machine, and they are not GPU
+  compatible, therefore they can only be run with ``cpu.sh``, not ``gpu.sh``.*
 
   The examples, ``fromfile.py`` and ``fromfile_irreg.py``, in ``examples/fromfile/`` and
   ``examples/fromfile_irreg/`` are for a 3-D domain with time varying thermodynamics read from
@@ -417,13 +459,30 @@ The Examples
   .. dropdown:: a) Regular Grid
     :animate: fade-in-slide-down
 
-    1. :ref:`Configure the bash scripts<configurebash_levante>`.
+    Run it with your :ref:`job script<execute_jobscript>`, e.g. from your Cleo directory:
 
-    2. Submit the job script, e.g. from your Cleo directory:
+    .. tab-set::
+      :sync-group: machine
 
-    .. code-block:: console
+      .. tab-item:: Vanilla
+        :sync: vanilla
 
-      $ sbatch scripts/levante/cpu.sh all fromfile
+        Not available on a vanilla machine yet.
+
+      .. tab-item:: Levante
+        :sync: levante
+
+        .. code-block:: console
+
+          $ sbatch scripts/levante/cpu.sh all fromfile
+
+      .. tab-item:: JUPITER
+        :sync: jupiter
+
+        .. code-block:: console
+
+          $ scripts/jupiter/cpu.sh configure,compile fromfile
+          $ sbatch scripts/jupiter/cpu.sh inputs,run,plot fromfile
 
     The plots produced, by default called ``${CLEO_PATH2CLEO}/build_fromfile/bin/ntasks4/fromfile_motion2d_validation.png``
     and ``${CLEO_PATH2CLEO}/build_fromfile/bin/ntasks4/fromfile_maxnsupers_validation.png``, show the motion of a
@@ -432,23 +491,40 @@ The Examples
   .. dropdown:: b) Irregular Grid
     :animate: fade-in-slide-down
 
-    1. :ref:`Configure the bash scripts<configurebash_levante>`.
+    Run it with your :ref:`job script<execute_jobscript>`, e.g. from your Cleo directory:
 
-    2. Submit the job script, e.g. from your Cleo directory:
+    .. tab-set::
+      :sync-group: machine
 
-    .. code-block:: console
+      .. tab-item:: Vanilla
+        :sync: vanilla
 
-      $ sbatch scripts/levante/cpu.sh all fromfile_irreg
+        Not available on a vanilla machine yet.
+
+      .. tab-item:: Levante
+        :sync: levante
+
+        .. code-block:: console
+
+          $ sbatch scripts/levante/cpu.sh all fromfile_irreg
+
+      .. tab-item:: JUPITER
+        :sync: jupiter
+
+        .. code-block:: console
+
+          $ scripts/jupiter/cpu.sh configure,compile fromfile_irreg
+          $ sbatch scripts/jupiter/cpu.sh inputs,run,plot fromfile_irreg
 
     The plots produced are analagous to the regular grid example's, by default in
     ``${CLEO_PATH2CLEO}/build_fromfile_irreg/bin/ntasks4/``.
 
 
-.. dropdown:: 3-D Bubble (CPU and GCC only)
+.. dropdown:: 3-D Bubble (HPC, CPU and GCC only)
   :animate: fade-in
 
-  *Note: currently this example is not GPU compatible, therefore it can only be run with
-  ``cpu.sh``, not ``gpu.sh``. Additionally, this example is not yet compatible with intel compilers
+  *Note: currently this example cannot be run on a vanilla machine, and it is not GPU compatible,
+  therefore it can only be run with ``cpu.sh``, not ``gpu.sh``. Additionally, this example is not yet compatible with intel compilers
   on Levante, therefore it can only be run with ``gcc``, not ``intel``.*
 
   This example is run from the ``examples/bubble3d/bubble3d.py`` script. It couples Cleo to the
@@ -461,15 +537,32 @@ The Examples
   ``path2iconfiles``, and copies the YAC coupling configuration from ``src_yac_config_filename``;
   both of these, along with ``path2experiment``, are also set in the ``bubble3d`` entry of
   ``scripts/common/examples.sh``. You will need to edit these paths to point to your
-  own bubble experiment and ICON grid/data directories on Levante.
+  own bubble experiment and ICON grid/data directories on your machine.
 
-  1. :ref:`Configure the bash scripts<configurebash_levante>`.
+  Run it with your :ref:`job script<execute_jobscript>`, e.g. from your Cleo directory:
 
-  2. Submit the job script, e.g. from your Cleo directory:
+  .. tab-set::
+    :sync-group: machine
 
-  .. code-block:: console
+    .. tab-item:: Vanilla
+      :sync: vanilla
 
-    $ sbatch scripts/levante/cpu.sh all bubble3d
+      Not available on a vanilla machine yet.
+
+    .. tab-item:: Levante
+      :sync: levante
+
+      .. code-block:: console
+
+        $ sbatch scripts/levante/cpu.sh all bubble3d
+
+    .. tab-item:: JUPITER
+      :sync: jupiter
+
+      .. code-block:: console
+
+        $ scripts/jupiter/cpu.sh configure,compile bubble3d
+        $ sbatch scripts/jupiter/cpu.sh inputs,run,plot bubble3d
 
   Plots of the super-droplets' motion and of the thermodynamics are produced, by default called
   ``${CLEO_PATH2CLEO}/build_bubble3d/bin/bubble_motion.png`` and ``${CLEO_PATH2CLEO}/build_bubble3d/bin/bubble_[variable].png``.
@@ -483,13 +576,32 @@ The Examples
 
   This example is run from the ``examples/python_bindings/python_bindings.py`` script.
 
-  1. :ref:`Configure the bash scripts<configurebash_levante>`.
+  Run it with your :ref:`job script<execute_jobscript>`, e.g. from your Cleo directory:
 
-  2. Submit the job script, e.g. from your Cleo directory:
+  .. tab-set::
+    :sync-group: machine
 
-  .. code-block:: console
+    .. tab-item:: Vanilla
+      :sync: vanilla
 
-    $ sbatch scripts/levante/cpu.sh all python_bindings
+      .. code-block:: console
+
+        $ scripts/vanilla/cpu.sh all python_bindings
+
+    .. tab-item:: Levante
+      :sync: levante
+
+      .. code-block:: console
+
+        $ sbatch scripts/levante/cpu.sh all python_bindings
+
+    .. tab-item:: JUPITER
+      :sync: jupiter
+
+      .. code-block:: console
+
+        $ scripts/jupiter/cpu.sh configure,compile python_bindings
+        $ sbatch scripts/jupiter/cpu.sh inputs,run,plot python_bindings
 
   No plots are produced by this example but it should run sucessfully multiple times and produce
   ``no plotting script for python bindings example`` messages. Please note the output during
@@ -512,13 +624,32 @@ The Examples
   Its input files are made by ``roughpaper/roughpaper_inputfiles.py`` and the run is driven by
   ``roughpaper/roughpaper.py``, all in an analogous way to Cleo's actual examples.
 
-  1. :ref:`Configure the bash scripts<configurebash_levante>`.
+  Run it with your :ref:`job script<execute_jobscript>`, e.g. from your Cleo directory:
 
-  2. Submit the job script, e.g. from your Cleo directory:
+  .. tab-set::
+    :sync-group: machine
 
-  .. code-block:: console
+    .. tab-item:: Vanilla
+      :sync: vanilla
 
-    $ sbatch scripts/levante/cpu.sh all roughpaper
+      .. code-block:: console
+
+        $ scripts/vanilla/cpu.sh all roughpaper
+
+    .. tab-item:: Levante
+      :sync: levante
+
+      .. code-block:: console
+
+        $ sbatch scripts/levante/cpu.sh all roughpaper
+
+    .. tab-item:: JUPITER
+      :sync: jupiter
+
+      .. code-block:: console
+
+        $ scripts/jupiter/cpu.sh configure,compile roughpaper
+        $ sbatch scripts/jupiter/cpu.sh inputs,run,plot roughpaper
 
   To adapt the roughpaper setup, edit ``roughpaper/src/main.cpp``, ``roughpaper/src/main_impl.hpp``,
   ``roughpaper/src/config/config.yaml``, ``roughpaper/roughpaper.py``, and

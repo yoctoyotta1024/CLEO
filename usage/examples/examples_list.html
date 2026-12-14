@@ -3,10 +3,10 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="Examples on JUPITER" href="examples_jupiter.html"><link rel="prev" title="Examples on “Vanilla” Machines" href="examples_vanilla.html">
+<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="Programming Guide" href="../../prog_guide/prog_guide.html"><link rel="prev" title="Your Machine" href="examples_machines.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Examples on Levante - Cleo 0.X.Y documentation</title>
+        <title>The Examples - Cleo 0.X.Y documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -208,9 +208,8 @@
 </ul>
 </li>
 <li class="toctree-l1 current has-children"><a class="reference internal" href="examples.html">Examples</a><input aria-label="Toggle navigation of Examples" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="examples_vanilla.html">Examples on “Vanilla” Machines</a></li>
-<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Examples on Levante</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples_jupiter.html">Examples on JUPITER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples_machines.html">Your Machine</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">The Examples</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../prog_guide/prog_guide.html">Programming Guide</a><input aria-label="Toggle navigation of Programming Guide" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -486,7 +485,7 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="../../_sources/usage/examples/examples_levante.rst.txt" title="View this page">
+  <a class="muted-link" href="../../_sources/usage/examples/examples_list.rst.txt" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
@@ -504,114 +503,12 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="examples-on-levante">
-<span id="examples-levante"></span><h1>Examples on Levante<a class="headerlink" href="#examples-on-levante" title="Link to this heading">¶</a></h1>
-<p>Having <a class="reference internal" href="examples.html#install-plotcleo"><span class="std std-ref">installed plotcleo</span></a>, the following instructions are intended to guide you
-through running each example using the bash scripts in <code class="docutils literal notranslate"><span class="pre">scripts/levante/</span></code>. See
-<a class="reference internal" href="examples.html#how-bashscripts-work"><span class="std std-ref">how the bash scripts work</span></a> for an overview of these scripts.</p>
-<p><em>Note</em>: the GPU job script, <code class="docutils literal notranslate"><span class="pre">scripts/levante/gpu.sh</span></code>, chooses a build configuration which uses
-GPUs. It must therefore run on a node in the GPU partition of Levante
-(<a class="reference external" href="https://docs.dkrz.de/doc/levante/running-jobs/partitions-and-limits.html">see here</a>
-for documentation on Levante’s partitions).</p>
-<section id="configure-the-bash-scripts">
-<span id="configurebash-levante"></span><h2>Configure the Bash Scripts<a class="headerlink" href="#configure-the-bash-scripts" title="Link to this heading">¶</a></h2>
-<p>Every example is run with the same job script, <code class="docutils literal notranslate"><span class="pre">scripts/levante/cpu.sh</span></code>
-(or <code class="docutils literal notranslate"><span class="pre">scripts/levante/gpu.sh</span></code> to use GPUs).
-Before using it for the first time, you will need to set the paths in the section at the top of
-the script marked <code class="docutils literal notranslate"><span class="pre">paths</span> <span class="pre">(EDIT</span> <span class="pre">THESE</span> <span class="pre">FOR</span> <span class="pre">YOUR</span> <span class="pre">SITE)</span></code>:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">export CLEO_PATH2CLEO="${CLEO_PATH2CLEO:-${SLURM_SUBMIT_DIR:-$(pwd)}}"</span>
-<span class="go">export CLEO_PYTHON="${CLEO_PYTHON:-${CLEO_PATH2CLEO}/.venv/bin/python3}"</span>
-<span class="go">export CLEO_YACYAXTROOT="${CLEO_YACYAXTROOT:-&lt;PATH/TO/YACYAXT/INSTALL&gt;}"</span>
-</pre></div>
-</div>
-<p>You will need to configure <code class="docutils literal notranslate"><span class="pre">cpu.sh</span></code> and <code class="docutils literal notranslate"><span class="pre">gpu.sh</span></code> in the following ways:</p>
-<ul>
-<li><p>Set the path to your YAC and YAXT installations:</p>
-<p>replace <code class="docutils literal notranslate"><span class="pre">&lt;PATH/TO/YACYAXT/INSTALL&gt;</span></code> with the path to the directory containing a directory for each
-compiler (e.g. <code class="docutils literal notranslate"><span class="pre">gcc/</span></code>), each with your yac and yaxt directories inside (see
-<a class="reference internal" href="../installation/extern.html#install-yac"><span class="std std-ref">how to install YAC and YAXT</span></a>).</p>
-</li>
-<li><p>Use your Python version:</p>
-<p>by default <code class="docutils literal notranslate"><span class="pre">CLEO_PYTHON</span></code> is the Python interpreter in the <code class="docutils literal notranslate"><span class="pre">.venv</span></code> which <code class="docutils literal notranslate"><span class="pre">uv</span></code> creates in your
-Cleo directory. If you use a different one, replace this path with the path to your Python
-interpreter. (<em>hint</em>: if you used <code class="docutils literal notranslate"><span class="pre">uv</span></code> to install python for Cleo, you can find the interpreter
-path via <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">python</span> <span class="pre">find</span></code>.)</p>
-</li>
-<li><p>Set your Slurm options:</p>
-<p>replace <code class="docutils literal notranslate"><span class="pre">&lt;YOUR_ACCOUNT&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;YOUR_EMAIL&gt;</span></code> in the <code class="docutils literal notranslate"><span class="pre">#SBATCH</span></code> lines at the top of the job
-script with your project account and email address. You may also want to change e.g. the
-<code class="docutils literal notranslate"><span class="pre">--time</span></code> or <code class="docutils literal notranslate"><span class="pre">--partition</span></code>.</p>
-<p><em>Note</em>: the number of threads each example uses is set by <code class="docutils literal notranslate"><span class="pre">num_threads</span></code> in its configuration
-file (e.g. 128 for the constant 2-D thermodynamics example), so make sure it is not larger
-than the job script’s <code class="docutils literal notranslate"><span class="pre">--cpus-per-task</span></code>.</p>
-</li>
-</ul>
-<p>Instead of editing the job script, you can also set these variables in your terminal, or add them to
-your <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> or <code class="docutils literal notranslate"><span class="pre">.bash_profile</span></code> file, before using the job script, e.g.</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">export CLEO_YACYAXTROOT=your/path/to/yacyaxtroot</span>
-</pre></div>
-</div>
-<p>The job script stops with an error if any of these paths are still set to their <code class="docutils literal notranslate"><span class="pre">&lt;...&gt;</span></code>
-placeholders. <em>Note</em>: unless you export <code class="docutils literal notranslate"><span class="pre">CLEO_PATH2CLEO</span></code>, it is the directory you submit the
-job script from, so then submit it from your Cleo directory.</p>
-<p>You can optionally configure the job script in the following ways:</p>
-<ul>
-<li><p>Choose which examples to run:</p>
-<p>edit the <code class="docutils literal notranslate"><span class="pre">examples</span></code> list in the <code class="docutils literal notranslate"><span class="pre">configuration</span></code> section of the job script. Each entry
-states an example, its build configuration and its compiler, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;as2017</span> <span class="pre">serial</span> <span class="pre">gcc&quot;</span></code>. You
-can instead choose one example when you submit the job script (see below).</p>
-</li>
-<li><p>Choose your build configuration:</p>
-<p>choose which parallelism to utilise via the <code class="docutils literal notranslate"><span class="pre">buildtype</span></code>. The options are
-<code class="docutils literal notranslate"><span class="pre">serial</span></code>, <code class="docutils literal notranslate"><span class="pre">threads</span></code>, <code class="docutils literal notranslate"><span class="pre">openmp</span></code> or <code class="docutils literal notranslate"><span class="pre">cuda</span></code>. The default is <code class="docutils literal notranslate"><span class="pre">openmp</span></code>. <em>Note</em>: setting
-<code class="docutils literal notranslate"><span class="pre">buildtype</span></code> to <code class="docutils literal notranslate"><span class="pre">cuda</span></code> requires you to use the GPU job script, <code class="docutils literal notranslate"><span class="pre">gpu.sh</span></code>, and the <code class="docutils literal notranslate"><span class="pre">gcc</span></code>
-compiler.</p>
-</li>
-<li><p>Choose your compiler:</p>
-<p>choose which compilers to use via the <code class="docutils literal notranslate"><span class="pre">compilername</span></code>. The options are <code class="docutils literal notranslate"><span class="pre">gcc</span></code> or
-<code class="docutils literal notranslate"><span class="pre">intel</span></code> (both via MPI wrappers). <em>Note</em>: the <code class="docutils literal notranslate"><span class="pre">cuda</span></code> build configuration requires
-you use the <code class="docutils literal notranslate"><span class="pre">gcc</span></code> compiler.</p>
-</li>
-<li><p>Choose your build directory:</p>
-<p>by default each example is built in its own directory inside your Cleo directory, e.g. the
-Arabas and Shima 2017 example in <code class="docutils literal notranslate"><span class="pre">[CLEO_PATH2CLEO]/build_adia0d/as2017/</span></code>. To use a different
-directory, set <code class="docutils literal notranslate"><span class="pre">CLEO_PATH2BUILD</span></code> in the job script’s optional settings (or export it) to that
-exact directory. Because every example would then share it, this only works when you run a
-single example.</p>
-</li>
-<li><p>Build from scratch:</p>
-<p>delete the example’s build directory, e.g. <code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">-rf</span> <span class="pre">[CLEO_PATH2CLEO]/build_const2d</span></code>, before
-configuring Cleo with CMake again, e.g. after changing your compiler or build configuration.</p>
-</li>
-</ul>
-</section>
-<section id="execute-the-bash-scripts">
-<span id="executebash-levante"></span><h2>Execute the Bash Scripts<a class="headerlink" href="#execute-the-bash-scripts" title="Link to this heading">¶</a></h2>
-<p>From your Cleo directory, submit the job script to Slurm:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sbatch<span class="w"> </span>scripts/levante/cpu.sh<span class="w"> </span><span class="o">[</span>steps<span class="o">]</span><span class="w"> </span><span class="o">[</span>example<span class="o">]</span><span class="w"> </span><span class="o">[</span>buildtype<span class="o">]</span><span class="w"> </span><span class="o">[</span>compilername<span class="o">]</span>
-</pre></div>
-</div>
-<p>(or <code class="docutils literal notranslate"><span class="pre">gpu.sh</span></code> in place of <code class="docutils literal notranslate"><span class="pre">cpu.sh</span></code> to use GPUs). Submit the job script from your Cleo
-directory, because this is how the job script finds Cleo, or export <code class="docutils literal notranslate"><span class="pre">CLEO_PATH2CLEO</span></code> first.</p>
-<p>All the arguments are optional:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">steps</span></code>: a comma-separated list of the steps to do, <code class="docutils literal notranslate"><span class="pre">configure</span></code>, <code class="docutils literal notranslate"><span class="pre">compile</span></code>, <code class="docutils literal notranslate"><span class="pre">inputs</span></code>,
-<code class="docutils literal notranslate"><span class="pre">run</span></code> and <code class="docutils literal notranslate"><span class="pre">plot</span></code>, or <code class="docutils literal notranslate"><span class="pre">all</span></code> (the default) for all of them (see
-<a class="reference internal" href="examples.html#examples"><span class="std std-ref">running the examples</span></a>).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">example</span></code>: the example to run. If it is not given, every example in the job script’s
-<code class="docutils literal notranslate"><span class="pre">examples</span></code> list is run.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">buildtype</span></code> and <code class="docutils literal notranslate"><span class="pre">compilername</span></code>: the build configuration and compiler for the example. If
-they are not given, the defaults for Levante are used, except that <code class="docutils literal notranslate"><span class="pre">gpu.sh</span></code> always uses the
-<code class="docutils literal notranslate"><span class="pre">cuda</span></code> build configuration.</p></li>
-</ul>
-<p>For example, to submit a job which builds Cleo, compiles the executable, and runs and plots the
-Arabas and Shima 2017 example:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sbatch<span class="w"> </span>scripts/levante/cpu.sh<span class="w"> </span>all<span class="w"> </span>as2017
-</pre></div>
-</div>
-</section>
-<section id="the-examples">
-<h2>The Examples<a class="headerlink" href="#the-examples" title="Link to this heading">¶</a></h2>
+          <section id="the-examples">
+<span id="examples-list"></span><h1>The Examples<a class="headerlink" href="#the-examples" title="Link to this heading">¶</a></h1>
+<p>Having <a class="reference internal" href="examples.html#install-plotcleo"><span class="std std-ref">installed plotcleo</span></a> and
+<a class="reference internal" href="examples.html#configure-jobscript"><span class="std std-ref">configured your job script</span></a>, you can run each of the examples below.
+Choose your machine in any of the tabs and every tab on this page will show the commands for that
+machine (see <a class="reference internal" href="examples_machines.html#examples-machines"><span class="std std-ref">your machine</span></a> for what is specific to it).</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Adiabatic Parcel</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
@@ -623,12 +520,30 @@ bifurcation and the plots will not be exactly identical to this reference.</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in-slide-down">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">a) Arabas and Shima 2017</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#configurebash-levante"><span class="std std-ref">Configure the bash scripts</span></a>.</p></li>
-<li><p>Submit the job script, e.g. from your Cleo directory:</p></li>
-</ol>
+<p class="sd-card-text">Run it with your <a class="reference internal" href="examples.html#execute-jobscript"><span class="std std-ref">job script</span></a>, e.g. from your Cleo directory:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="vanilla" for="sd-tab-item-0">
+Vanilla</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/vanilla/cpu.sh<span class="w"> </span>all<span class="w"> </span>as2017
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="levante" for="sd-tab-item-1">
+Levante</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sbatch<span class="w"> </span>scripts/levante/cpu.sh<span class="w"> </span>all<span class="w"> </span>as2017
 </pre></div>
+</div>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="jupiter" for="sd-tab-item-2">
+JUPITER</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/jupiter/cpu.sh<span class="w"> </span>configure,compile<span class="w"> </span>as2017
+<span class="gp">$ </span>sbatch<span class="w"> </span>scripts/jupiter/cpu.sh<span class="w"> </span>inputs,run,plot<span class="w"> </span>as2017
+</pre></div>
+</div>
+</div>
 </div>
 <p class="sd-card-text">The plot produced, by default called <code class="docutils literal notranslate"><span class="pre">${CLEO_PATH2CLEO}/build_adia0d/as2017/bin/as2017fig.png</span></code>, should be
 similar to figure 5 from Arabas and Shima 2017 <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../../references.html#id6" title="S. Arabas and S. Shima. On the ccn (de)activation nonlinearities. Nonlinear Processes in Geophysics, 24(3):535–542, 2017. URL: https://npg.copernicus.org/articles/24/535/2017/, doi:10.5194/npg-24-535-2017.">Arabas and Shima, 2017</a>]</span>.</p>
@@ -636,12 +551,30 @@ similar to figure 5 from Arabas and Shima 2017 <span class="bibtex-citation" id=
 </details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in-slide-down">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">b) Cusp Bifurcation</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#configurebash-levante"><span class="std std-ref">Configure the bash scripts</span></a>.</p></li>
-<li><p>Submit the job script, e.g. from your Cleo directory:</p></li>
-</ol>
+<p class="sd-card-text">Run it with your <a class="reference internal" href="examples.html#execute-jobscript"><span class="std std-ref">job script</span></a>, e.g. from your Cleo directory:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="vanilla" for="sd-tab-item-3">
+Vanilla</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/vanilla/cpu.sh<span class="w"> </span>all<span class="w"> </span>cuspbifurc
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-4" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="levante" for="sd-tab-item-4">
+Levante</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sbatch<span class="w"> </span>scripts/levante/cpu.sh<span class="w"> </span>all<span class="w"> </span>cuspbifurc
 </pre></div>
+</div>
+</div>
+<input id="sd-tab-item-5" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-5-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="jupiter" for="sd-tab-item-5">
+JUPITER</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/jupiter/cpu.sh<span class="w"> </span>configure,compile<span class="w"> </span>cuspbifurc
+<span class="gp">$ </span>sbatch<span class="w"> </span>scripts/jupiter/cpu.sh<span class="w"> </span>inputs,run,plot<span class="w"> </span>cuspbifurc
+</pre></div>
+</div>
+</div>
 </div>
 <p class="sd-card-text">The plots produced, by default called <code class="docutils literal notranslate"><span class="pre">${CLEO_PATH2CLEO}/build_adia0d/cuspbifurc/bin/cuspbifurc_validation.png</span></code> and
 <code class="docutils literal notranslate"><span class="pre">${CLEO_PATH2CLEO}/build_adia0d/cuspbifurc/bin/cuspbifurc_SDgrowth.png</span></code> illustrate an example of cusp bifurcation, analagous
@@ -714,12 +647,30 @@ kinetic energy, as for the Testik and Straub kernel.</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in-slide-down">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">a) Shima et al. 2009</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#configurebash-levante"><span class="std std-ref">Configure the bash scripts</span></a>.</p></li>
-<li><p>Submit the job script, e.g. from your Cleo directory:</p></li>
-</ol>
+<p class="sd-card-text">Run it with your <a class="reference internal" href="examples.html#execute-jobscript"><span class="std std-ref">job script</span></a>, e.g. from your Cleo directory:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-6" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-6-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="vanilla" for="sd-tab-item-6">
+Vanilla</label><div class="sd-tab-content docutils" id="sd-tab-item-6-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/vanilla/cpu.sh<span class="w"> </span>all<span class="w"> </span>shima2009
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-7" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-7-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="levante" for="sd-tab-item-7">
+Levante</label><div class="sd-tab-content docutils" id="sd-tab-item-7-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sbatch<span class="w"> </span>scripts/levante/cpu.sh<span class="w"> </span>all<span class="w"> </span>shima2009
 </pre></div>
+</div>
+</div>
+<input id="sd-tab-item-8" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-8-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="jupiter" for="sd-tab-item-8">
+JUPITER</label><div class="sd-tab-content docutils" id="sd-tab-item-8-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/jupiter/cpu.sh<span class="w"> </span>configure,compile<span class="w"> </span>shima2009
+<span class="gp">$ </span>sbatch<span class="w"> </span>scripts/jupiter/cpu.sh<span class="w"> </span>inputs,run,plot<span class="w"> </span>shima2009
+</pre></div>
+</div>
+</div>
 </div>
 <p class="sd-card-text">By default the golovin executable and two examples using the <code class="docutils literal notranslate"><span class="pre">berrycolls</span></code> executable will be
 compiled and run. You can change this by editing <code class="docutils literal notranslate"><span class="pre">--kernels</span> <span class="pre">golovin</span> <span class="pre">hydro1</span> <span class="pre">hydro2</span></code> in
@@ -740,12 +691,30 @@ Fig.2(b) and Fig.2(c) of Shima et al. 2009 <span class="bibtex-citation" id="id2
 </details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in-slide-down">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">b) Breakup</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#configurebash-levante"><span class="std std-ref">Configure the bash scripts</span></a>.</p></li>
-<li><p>Submit the job script, e.g. from your Cleo directory:</p></li>
-</ol>
+<p class="sd-card-text">Run it with your <a class="reference internal" href="examples.html#execute-jobscript"><span class="std std-ref">job script</span></a>, e.g. from your Cleo directory:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-9" name="sd-tab-set-3" type="radio">
+<label aria-controls="sd-tab-item-9-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="vanilla" for="sd-tab-item-9">
+Vanilla</label><div class="sd-tab-content docutils" id="sd-tab-item-9-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/vanilla/cpu.sh<span class="w"> </span>all<span class="w"> </span>breakup
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-10" name="sd-tab-set-3" type="radio">
+<label aria-controls="sd-tab-item-10-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="levante" for="sd-tab-item-10">
+Levante</label><div class="sd-tab-content docutils" id="sd-tab-item-10-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sbatch<span class="w"> </span>scripts/levante/cpu.sh<span class="w"> </span>all<span class="w"> </span>breakup
 </pre></div>
+</div>
+</div>
+<input id="sd-tab-item-11" name="sd-tab-set-3" type="radio">
+<label aria-controls="sd-tab-item-11-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="jupiter" for="sd-tab-item-11">
+JUPITER</label><div class="sd-tab-content docutils" id="sd-tab-item-11-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/jupiter/cpu.sh<span class="w"> </span>configure,compile<span class="w"> </span>breakup
+<span class="gp">$ </span>sbatch<span class="w"> </span>scripts/jupiter/cpu.sh<span class="w"> </span>inputs,run,plot<span class="w"> </span>breakup
+</pre></div>
+</div>
+</div>
 </div>
 <p class="sd-card-text">By default kernels including collision-coalescence, breakup and rebound will be compiled and
 run. You can change this by editing
@@ -755,12 +724,30 @@ in the <code class="docutils literal notranslate"><span class="pre">breakup</spa
 </details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in-slide-down">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">c) Coalescence</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#configurebash-levante"><span class="std std-ref">Configure the bash scripts</span></a>.</p></li>
-<li><p>Submit the job script, e.g. from your Cleo directory:</p></li>
-</ol>
+<p class="sd-card-text">Run it with your <a class="reference internal" href="examples.html#execute-jobscript"><span class="std std-ref">job script</span></a>, e.g. from your Cleo directory:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-12" name="sd-tab-set-4" type="radio">
+<label aria-controls="sd-tab-item-12-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="vanilla" for="sd-tab-item-12">
+Vanilla</label><div class="sd-tab-content docutils" id="sd-tab-item-12-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/vanilla/cpu.sh<span class="w"> </span>all<span class="w"> </span>coalescence
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-13" name="sd-tab-set-4" type="radio">
+<label aria-controls="sd-tab-item-13-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="levante" for="sd-tab-item-13">
+Levante</label><div class="sd-tab-content docutils" id="sd-tab-item-13-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sbatch<span class="w"> </span>scripts/levante/cpu.sh<span class="w"> </span>all<span class="w"> </span>coalescence
 </pre></div>
+</div>
+</div>
+<input id="sd-tab-item-14" name="sd-tab-set-4" type="radio">
+<label aria-controls="sd-tab-item-14-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="jupiter" for="sd-tab-item-14">
+JUPITER</label><div class="sd-tab-content docutils" id="sd-tab-item-14-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/jupiter/cpu.sh<span class="w"> </span>configure,compile<span class="w"> </span>coalescence
+<span class="gp">$ </span>sbatch<span class="w"> </span>scripts/jupiter/cpu.sh<span class="w"> </span>inputs,run,plot<span class="w"> </span>coalescence
+</pre></div>
+</div>
+</div>
 </div>
 <p class="sd-card-text">By default four collision-coalescence kernels will be compiled and run. You
 can change this by editing <code class="docutils literal notranslate"><span class="pre">--kernels</span> <span class="pre">berry</span> <span class="pre">simmel</span> <span class="pre">long</span> <span class="pre">consteffhydro</span></code>
@@ -771,12 +758,30 @@ in the <code class="docutils literal notranslate"><span class="pre">coalescence<
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Divergence Free Motion</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <p class="sd-card-text">This example is run from the <code class="docutils literal notranslate"><span class="pre">examples/divfreemotion/divfree2d.py</span></code> script.</p>
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#configurebash-levante"><span class="std std-ref">Configure the bash scripts</span></a>.</p></li>
-<li><p>Submit the job script, e.g. from your Cleo directory:</p></li>
-</ol>
+<p class="sd-card-text">Run it with your <a class="reference internal" href="examples.html#execute-jobscript"><span class="std std-ref">job script</span></a>, e.g. from your Cleo directory:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-15" name="sd-tab-set-5" type="radio">
+<label aria-controls="sd-tab-item-15-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="vanilla" for="sd-tab-item-15">
+Vanilla</label><div class="sd-tab-content docutils" id="sd-tab-item-15-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/vanilla/cpu.sh<span class="w"> </span>all<span class="w"> </span>divfree2d
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-16" name="sd-tab-set-5" type="radio">
+<label aria-controls="sd-tab-item-16-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="levante" for="sd-tab-item-16">
+Levante</label><div class="sd-tab-content docutils" id="sd-tab-item-16-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sbatch<span class="w"> </span>scripts/levante/cpu.sh<span class="w"> </span>all<span class="w"> </span>divfree2d
 </pre></div>
+</div>
+</div>
+<input id="sd-tab-item-17" name="sd-tab-set-5" type="radio">
+<label aria-controls="sd-tab-item-17-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="jupiter" for="sd-tab-item-17">
+JUPITER</label><div class="sd-tab-content docutils" id="sd-tab-item-17-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/jupiter/cpu.sh<span class="w"> </span>configure,compile<span class="w"> </span>divfree2d
+<span class="gp">$ </span>sbatch<span class="w"> </span>scripts/jupiter/cpu.sh<span class="w"> </span>inputs,run,plot<span class="w"> </span>divfree2d
+</pre></div>
+</div>
+</div>
 </div>
 <p class="sd-card-text">This example plots the motion of super-droplets without a terminal velocity in a 2-D divergence
 free wind field. It produces a plot showing the motion of a sample of super-droplets, by default
@@ -791,12 +796,30 @@ should remain constant over time, as shown in the plot produced and by default c
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">The Original 1-D Rainshaft</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <p class="sd-card-text">This example is run from the <code class="docutils literal notranslate"><span class="pre">examples/rainshaft1d/rainshaft1d.py</span></code> script.</p>
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#configurebash-levante"><span class="std std-ref">Configure the bash scripts</span></a>.</p></li>
-<li><p>Submit the job script, e.g. from your Cleo directory:</p></li>
-</ol>
+<p class="sd-card-text">Run it with your <a class="reference internal" href="examples.html#execute-jobscript"><span class="std std-ref">job script</span></a>, e.g. from your Cleo directory:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-18" name="sd-tab-set-6" type="radio">
+<label aria-controls="sd-tab-item-18-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="vanilla" for="sd-tab-item-18">
+Vanilla</label><div class="sd-tab-content docutils" id="sd-tab-item-18-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/vanilla/cpu.sh<span class="w"> </span>all<span class="w"> </span>rainshaft1d
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-19" name="sd-tab-set-6" type="radio">
+<label aria-controls="sd-tab-item-19-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="levante" for="sd-tab-item-19">
+Levante</label><div class="sd-tab-content docutils" id="sd-tab-item-19-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sbatch<span class="w"> </span>scripts/levante/cpu.sh<span class="w"> </span>all<span class="w"> </span>rainshaft1d
 </pre></div>
+</div>
+</div>
+<input id="sd-tab-item-20" name="sd-tab-set-6" type="radio">
+<label aria-controls="sd-tab-item-20-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="jupiter" for="sd-tab-item-20">
+JUPITER</label><div class="sd-tab-content docutils" id="sd-tab-item-20-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/jupiter/cpu.sh<span class="w"> </span>configure,compile<span class="w"> </span>rainshaft1d
+<span class="gp">$ </span>sbatch<span class="w"> </span>scripts/jupiter/cpu.sh<span class="w"> </span>inputs,run,plot<span class="w"> </span>rainshaft1d
+</pre></div>
+</div>
+</div>
 </div>
 <p class="sd-card-text">Several plots and animations are produced by this example. If you would like to compare to our
 reference solutions please <a class="reference internal" href="../../contact.html#contact"><span class="std std-ref">contact us</span></a>.</p>
@@ -807,12 +830,30 @@ reference solutions please <a class="reference internal" href="../../contact.htm
 <p class="sd-card-text">This example is a variant on the 1-d rainshaft, it runs analagously but with different inputs,
 outputs, microphysics and boundary conditions, and it produces some different plots.
 It is run from the <code class="docutils literal notranslate"><span class="pre">examples/eurec4a1d/eurec4a1d.py</span></code> script.</p>
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#configurebash-levante"><span class="std std-ref">Configure the bash scripts</span></a>.</p></li>
-<li><p>Submit the job script, e.g. from your Cleo directory:</p></li>
-</ol>
+<p class="sd-card-text">Run it with your <a class="reference internal" href="examples.html#execute-jobscript"><span class="std std-ref">job script</span></a>, e.g. from your Cleo directory:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-21" name="sd-tab-set-7" type="radio">
+<label aria-controls="sd-tab-item-21-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="vanilla" for="sd-tab-item-21">
+Vanilla</label><div class="sd-tab-content docutils" id="sd-tab-item-21-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/vanilla/cpu.sh<span class="w"> </span>all<span class="w"> </span>eurec4a1d
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-22" name="sd-tab-set-7" type="radio">
+<label aria-controls="sd-tab-item-22-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="levante" for="sd-tab-item-22">
+Levante</label><div class="sd-tab-content docutils" id="sd-tab-item-22-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sbatch<span class="w"> </span>scripts/levante/cpu.sh<span class="w"> </span>all<span class="w"> </span>eurec4a1d
 </pre></div>
+</div>
+</div>
+<input id="sd-tab-item-23" name="sd-tab-set-7" type="radio">
+<label aria-controls="sd-tab-item-23-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="jupiter" for="sd-tab-item-23">
+JUPITER</label><div class="sd-tab-content docutils" id="sd-tab-item-23-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/jupiter/cpu.sh<span class="w"> </span>configure,compile<span class="w"> </span>eurec4a1d
+<span class="gp">$ </span>sbatch<span class="w"> </span>scripts/jupiter/cpu.sh<span class="w"> </span>inputs,run,plot<span class="w"> </span>eurec4a1d
+</pre></div>
+</div>
+</div>
 </div>
 </div>
 </details></div>
@@ -820,21 +861,39 @@ It is run from the <code class="docutils literal notranslate"><span class="pre">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Constant 2-D Thermodynamics</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <p class="sd-card-text">This example is run from the <code class="docutils literal notranslate"><span class="pre">examples/constthermo2d/constthermo2d.py</span></code> script.</p>
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#configurebash-levante"><span class="std std-ref">Configure the bash scripts</span></a>.</p></li>
-<li><p>Submit the job script, e.g. from your Cleo directory:</p></li>
-</ol>
+<p class="sd-card-text">Run it with your <a class="reference internal" href="examples.html#execute-jobscript"><span class="std std-ref">job script</span></a>, e.g. from your Cleo directory:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-24" name="sd-tab-set-8" type="radio">
+<label aria-controls="sd-tab-item-24-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="vanilla" for="sd-tab-item-24">
+Vanilla</label><div class="sd-tab-content docutils" id="sd-tab-item-24-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/vanilla/cpu.sh<span class="w"> </span>all<span class="w"> </span>constthermo2d
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-25" name="sd-tab-set-8" type="radio">
+<label aria-controls="sd-tab-item-25-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="levante" for="sd-tab-item-25">
+Levante</label><div class="sd-tab-content docutils" id="sd-tab-item-25-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sbatch<span class="w"> </span>scripts/levante/cpu.sh<span class="w"> </span>all<span class="w"> </span>constthermo2d
 </pre></div>
+</div>
+</div>
+<input id="sd-tab-item-26" name="sd-tab-set-8" type="radio">
+<label aria-controls="sd-tab-item-26-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="jupiter" for="sd-tab-item-26">
+JUPITER</label><div class="sd-tab-content docutils" id="sd-tab-item-26-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/jupiter/cpu.sh<span class="w"> </span>configure,compile<span class="w"> </span>constthermo2d
+<span class="gp">$ </span>sbatch<span class="w"> </span>scripts/jupiter/cpu.sh<span class="w"> </span>inputs,run,plot<span class="w"> </span>constthermo2d
+</pre></div>
+</div>
+</div>
 </div>
 <p class="sd-card-text">Several plots and animations are produced by this example. If you would like to compare to our
 reference solutions please <a class="reference internal" href="../../contact.html#contact"><span class="std std-ref">contact us</span></a>.</p>
 </div>
 </details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in">
 <summary class="sd-summary-title sd-card-header">
-<span class="sd-summary-text">3-D Thermodynamics From File (CPU only)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<p class="sd-card-text"><em>Note: currently these examples are not GPU compatible, therefore they can only be run with
-``cpu.sh``, not ``gpu.sh``.</em></p>
+<span class="sd-summary-text">3-D Thermodynamics From File (HPC and CPU only)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><em>Note: currently these examples cannot be run on a vanilla machine, and they are not GPU
+compatible, therefore they can only be run with ``cpu.sh``, not ``gpu.sh``.</em></p>
 <p class="sd-card-text">The examples, <code class="docutils literal notranslate"><span class="pre">fromfile.py</span></code> and <code class="docutils literal notranslate"><span class="pre">fromfile_irreg.py</span></code>, in <code class="docutils literal notranslate"><span class="pre">examples/fromfile/</span></code> and
 <code class="docutils literal notranslate"><span class="pre">examples/fromfile_irreg/</span></code> are for a 3-D domain with time varying thermodynamics read from
 binary files. The <code class="docutils literal notranslate"><span class="pre">fromfile_irreg.py</span></code> example uses an irregular 3-D grid. These examples run
@@ -843,12 +902,28 @@ entries of <code class="docutils literal notranslate"><span class="pre">scripts/
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in-slide-down">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">a) Regular Grid</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#configurebash-levante"><span class="std std-ref">Configure the bash scripts</span></a>.</p></li>
-<li><p>Submit the job script, e.g. from your Cleo directory:</p></li>
-</ol>
+<p class="sd-card-text">Run it with your <a class="reference internal" href="examples.html#execute-jobscript"><span class="std std-ref">job script</span></a>, e.g. from your Cleo directory:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-27" name="sd-tab-set-9" type="radio">
+<label aria-controls="sd-tab-item-27-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="vanilla" for="sd-tab-item-27">
+Vanilla</label><div class="sd-tab-content docutils" id="sd-tab-item-27-content">
+<p>Not available on a vanilla machine yet.</p>
+</div>
+<input id="sd-tab-item-28" name="sd-tab-set-9" type="radio">
+<label aria-controls="sd-tab-item-28-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="levante" for="sd-tab-item-28">
+Levante</label><div class="sd-tab-content docutils" id="sd-tab-item-28-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sbatch<span class="w"> </span>scripts/levante/cpu.sh<span class="w"> </span>all<span class="w"> </span>fromfile
 </pre></div>
+</div>
+</div>
+<input id="sd-tab-item-29" name="sd-tab-set-9" type="radio">
+<label aria-controls="sd-tab-item-29-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="jupiter" for="sd-tab-item-29">
+JUPITER</label><div class="sd-tab-content docutils" id="sd-tab-item-29-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/jupiter/cpu.sh<span class="w"> </span>configure,compile<span class="w"> </span>fromfile
+<span class="gp">$ </span>sbatch<span class="w"> </span>scripts/jupiter/cpu.sh<span class="w"> </span>inputs,run,plot<span class="w"> </span>fromfile
+</pre></div>
+</div>
+</div>
 </div>
 <p class="sd-card-text">The plots produced, by default called <code class="docutils literal notranslate"><span class="pre">${CLEO_PATH2CLEO}/build_fromfile/bin/ntasks4/fromfile_motion2d_validation.png</span></code>
 and <code class="docutils literal notranslate"><span class="pre">${CLEO_PATH2CLEO}/build_fromfile/bin/ntasks4/fromfile_maxnsupers_validation.png</span></code>, show the motion of a
@@ -857,12 +932,28 @@ sample of super-droplets and the number of super-droplets in the domain over tim
 </details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in-slide-down">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">b) Irregular Grid</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#configurebash-levante"><span class="std std-ref">Configure the bash scripts</span></a>.</p></li>
-<li><p>Submit the job script, e.g. from your Cleo directory:</p></li>
-</ol>
+<p class="sd-card-text">Run it with your <a class="reference internal" href="examples.html#execute-jobscript"><span class="std std-ref">job script</span></a>, e.g. from your Cleo directory:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-30" name="sd-tab-set-10" type="radio">
+<label aria-controls="sd-tab-item-30-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="vanilla" for="sd-tab-item-30">
+Vanilla</label><div class="sd-tab-content docutils" id="sd-tab-item-30-content">
+<p>Not available on a vanilla machine yet.</p>
+</div>
+<input id="sd-tab-item-31" name="sd-tab-set-10" type="radio">
+<label aria-controls="sd-tab-item-31-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="levante" for="sd-tab-item-31">
+Levante</label><div class="sd-tab-content docutils" id="sd-tab-item-31-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sbatch<span class="w"> </span>scripts/levante/cpu.sh<span class="w"> </span>all<span class="w"> </span>fromfile_irreg
 </pre></div>
+</div>
+</div>
+<input id="sd-tab-item-32" name="sd-tab-set-10" type="radio">
+<label aria-controls="sd-tab-item-32-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="jupiter" for="sd-tab-item-32">
+JUPITER</label><div class="sd-tab-content docutils" id="sd-tab-item-32-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/jupiter/cpu.sh<span class="w"> </span>configure,compile<span class="w"> </span>fromfile_irreg
+<span class="gp">$ </span>sbatch<span class="w"> </span>scripts/jupiter/cpu.sh<span class="w"> </span>inputs,run,plot<span class="w"> </span>fromfile_irreg
+</pre></div>
+</div>
+</div>
 </div>
 <p class="sd-card-text">The plots produced are analagous to the regular grid example’s, by default in
 <code class="docutils literal notranslate"><span class="pre">${CLEO_PATH2CLEO}/build_fromfile_irreg/bin/ntasks4/</span></code>.</p>
@@ -870,9 +961,9 @@ sample of super-droplets and the number of super-droplets in the domain over tim
 </details></div>
 </details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in">
 <summary class="sd-summary-title sd-card-header">
-<span class="sd-summary-text">3-D Bubble (CPU and GCC only)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<p class="sd-card-text"><em>Note: currently this example is not GPU compatible, therefore it can only be run with
-``cpu.sh``, not ``gpu.sh``. Additionally, this example is not yet compatible with intel compilers
+<span class="sd-summary-text">3-D Bubble (HPC, CPU and GCC only)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><em>Note: currently this example cannot be run on a vanilla machine, and it is not GPU compatible,
+therefore it can only be run with ``cpu.sh``, not ``gpu.sh``. Additionally, this example is not yet compatible with intel compilers
 on Levante, therefore it can only be run with ``gcc``, not ``intel``.</em></p>
 <p class="sd-card-text">This example is run from the <code class="docutils literal notranslate"><span class="pre">examples/bubble3d/bubble3d.py</span></code> script. It couples Cleo to the
 dynamics of ICON’s bubble test case via YAC, so it requires Cleo to be built with the <code class="docutils literal notranslate"><span class="pre">gcc</span></code>
@@ -884,13 +975,29 @@ Additionally, this example reads the ICON grid and data files from the directory
 <code class="docutils literal notranslate"><span class="pre">path2iconfiles</span></code>, and copies the YAC coupling configuration from <code class="docutils literal notranslate"><span class="pre">src_yac_config_filename</span></code>;
 both of these, along with <code class="docutils literal notranslate"><span class="pre">path2experiment</span></code>, are also set in the <code class="docutils literal notranslate"><span class="pre">bubble3d</span></code> entry of
 <code class="docutils literal notranslate"><span class="pre">scripts/common/examples.sh</span></code>. You will need to edit these paths to point to your
-own bubble experiment and ICON grid/data directories on Levante.</p>
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#configurebash-levante"><span class="std std-ref">Configure the bash scripts</span></a>.</p></li>
-<li><p>Submit the job script, e.g. from your Cleo directory:</p></li>
-</ol>
+own bubble experiment and ICON grid/data directories on your machine.</p>
+<p class="sd-card-text">Run it with your <a class="reference internal" href="examples.html#execute-jobscript"><span class="std std-ref">job script</span></a>, e.g. from your Cleo directory:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-33" name="sd-tab-set-11" type="radio">
+<label aria-controls="sd-tab-item-33-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="vanilla" for="sd-tab-item-33">
+Vanilla</label><div class="sd-tab-content docutils" id="sd-tab-item-33-content">
+<p>Not available on a vanilla machine yet.</p>
+</div>
+<input id="sd-tab-item-34" name="sd-tab-set-11" type="radio">
+<label aria-controls="sd-tab-item-34-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="levante" for="sd-tab-item-34">
+Levante</label><div class="sd-tab-content docutils" id="sd-tab-item-34-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sbatch<span class="w"> </span>scripts/levante/cpu.sh<span class="w"> </span>all<span class="w"> </span>bubble3d
 </pre></div>
+</div>
+</div>
+<input id="sd-tab-item-35" name="sd-tab-set-11" type="radio">
+<label aria-controls="sd-tab-item-35-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="jupiter" for="sd-tab-item-35">
+JUPITER</label><div class="sd-tab-content docutils" id="sd-tab-item-35-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/jupiter/cpu.sh<span class="w"> </span>configure,compile<span class="w"> </span>bubble3d
+<span class="gp">$ </span>sbatch<span class="w"> </span>scripts/jupiter/cpu.sh<span class="w"> </span>inputs,run,plot<span class="w"> </span>bubble3d
+</pre></div>
+</div>
+</div>
 </div>
 <p class="sd-card-text">Plots of the super-droplets’ motion and of the thermodynamics are produced, by default called
 <code class="docutils literal notranslate"><span class="pre">${CLEO_PATH2CLEO}/build_bubble3d/bin/bubble_motion.png</span></code> and <code class="docutils literal notranslate"><span class="pre">${CLEO_PATH2CLEO}/build_bubble3d/bin/bubble_[variable].png</span></code>.</p>
@@ -901,12 +1008,30 @@ own bubble experiment and ICON grid/data directories on Levante.</p>
 <p class="sd-card-text"><em>Note: currently this example is not compatible with intel compilers on Levante, therefore it
 can only be run with ``gcc``, not ``intel``.</em></p>
 <p class="sd-card-text">This example is run from the <code class="docutils literal notranslate"><span class="pre">examples/python_bindings/python_bindings.py</span></code> script.</p>
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#configurebash-levante"><span class="std std-ref">Configure the bash scripts</span></a>.</p></li>
-<li><p>Submit the job script, e.g. from your Cleo directory:</p></li>
-</ol>
+<p class="sd-card-text">Run it with your <a class="reference internal" href="examples.html#execute-jobscript"><span class="std std-ref">job script</span></a>, e.g. from your Cleo directory:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-36" name="sd-tab-set-12" type="radio">
+<label aria-controls="sd-tab-item-36-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="vanilla" for="sd-tab-item-36">
+Vanilla</label><div class="sd-tab-content docutils" id="sd-tab-item-36-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/vanilla/cpu.sh<span class="w"> </span>all<span class="w"> </span>python_bindings
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-37" name="sd-tab-set-12" type="radio">
+<label aria-controls="sd-tab-item-37-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="levante" for="sd-tab-item-37">
+Levante</label><div class="sd-tab-content docutils" id="sd-tab-item-37-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sbatch<span class="w"> </span>scripts/levante/cpu.sh<span class="w"> </span>all<span class="w"> </span>python_bindings
 </pre></div>
+</div>
+</div>
+<input id="sd-tab-item-38" name="sd-tab-set-12" type="radio">
+<label aria-controls="sd-tab-item-38-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="jupiter" for="sd-tab-item-38">
+JUPITER</label><div class="sd-tab-content docutils" id="sd-tab-item-38-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/jupiter/cpu.sh<span class="w"> </span>configure,compile<span class="w"> </span>python_bindings
+<span class="gp">$ </span>sbatch<span class="w"> </span>scripts/jupiter/cpu.sh<span class="w"> </span>inputs,run,plot<span class="w"> </span>python_bindings
+</pre></div>
+</div>
+</div>
 </div>
 <p class="sd-card-text">No plots are produced by this example but it should run sucessfully multiple times and produce
 <code class="docutils literal notranslate"><span class="pre">no</span> <span class="pre">plotting</span> <span class="pre">script</span> <span class="pre">for</span> <span class="pre">python</span> <span class="pre">bindings</span> <span class="pre">example</span></code> messages. Please note the output during
@@ -926,12 +1051,30 @@ an example. <code class="docutils literal notranslate"><span class="pre">roughpa
 <code class="docutils literal notranslate"><span class="pre">roughpaper/src/main.cpp</span></code> with the configuration file <code class="docutils literal notranslate"><span class="pre">roughpaper/src/config/config.yaml</span></code>.
 Its input files are made by <code class="docutils literal notranslate"><span class="pre">roughpaper/roughpaper_inputfiles.py</span></code> and the run is driven by
 <code class="docutils literal notranslate"><span class="pre">roughpaper/roughpaper.py</span></code>, all in an analogous way to Cleo’s actual examples.</p>
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#configurebash-levante"><span class="std std-ref">Configure the bash scripts</span></a>.</p></li>
-<li><p>Submit the job script, e.g. from your Cleo directory:</p></li>
-</ol>
+<p class="sd-card-text">Run it with your <a class="reference internal" href="examples.html#execute-jobscript"><span class="std std-ref">job script</span></a>, e.g. from your Cleo directory:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-39" name="sd-tab-set-13" type="radio">
+<label aria-controls="sd-tab-item-39-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="vanilla" for="sd-tab-item-39">
+Vanilla</label><div class="sd-tab-content docutils" id="sd-tab-item-39-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/vanilla/cpu.sh<span class="w"> </span>all<span class="w"> </span>roughpaper
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-40" name="sd-tab-set-13" type="radio">
+<label aria-controls="sd-tab-item-40-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="levante" for="sd-tab-item-40">
+Levante</label><div class="sd-tab-content docutils" id="sd-tab-item-40-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sbatch<span class="w"> </span>scripts/levante/cpu.sh<span class="w"> </span>all<span class="w"> </span>roughpaper
 </pre></div>
+</div>
+</div>
+<input id="sd-tab-item-41" name="sd-tab-set-13" type="radio">
+<label aria-controls="sd-tab-item-41-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="jupiter" for="sd-tab-item-41">
+JUPITER</label><div class="sd-tab-content docutils" id="sd-tab-item-41-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/jupiter/cpu.sh<span class="w"> </span>configure,compile<span class="w"> </span>roughpaper
+<span class="gp">$ </span>sbatch<span class="w"> </span>scripts/jupiter/cpu.sh<span class="w"> </span>inputs,run,plot<span class="w"> </span>roughpaper
+</pre></div>
+</div>
+</div>
 </div>
 <p class="sd-card-text">To adapt the roughpaper setup, edit <code class="docutils literal notranslate"><span class="pre">roughpaper/src/main.cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">roughpaper/src/main_impl.hpp</span></code>,
 <code class="docutils literal notranslate"><span class="pre">roughpaper/src/config/config.yaml</span></code>, <code class="docutils literal notranslate"><span class="pre">roughpaper/roughpaper.py</span></code>, and
@@ -944,8 +1087,7 @@ your own experiment as explained <a class="reference internal" href="../../prog_
 and the output dataset is <code class="docutils literal notranslate"><span class="pre">${CLEO_PATH2CLEO}/build_roughpaper/bin/SDMdata.zarr</span></code>. No plots
 of the results are made.</p>
 </div>
-</details></section>
-<section id="extension">
+</details><section id="extension">
 <h2>Extension<a class="headerlink" href="#extension" title="Link to this heading">¶</a></h2>
 <p>Explore <code class="docutils literal notranslate"><span class="pre">examples/exampleplotting</span></code> which gives examples of how to plot output from Cleo
 with <code class="docutils literal notranslate"><span class="pre">cleopy</span></code> and <code class="docutils literal notranslate"><span class="pre">plotcleo</span></code>, a few examples are demonstrated in the
@@ -963,23 +1105,23 @@ with <code class="docutils literal notranslate"><span class="pre">cleopy</span><
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="examples_jupiter.html">
+          <a class="next-page" href="../../prog_guide/prog_guide.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Examples on JUPITER</div>
+                <div class="title">Programming Guide</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="examples_vanilla.html">
+          <a class="prev-page" href="examples_machines.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Examples on “Vanilla” Machines</div>
+                <div class="title">Your Machine</div>
                 
               </div>
             </a>
@@ -993,7 +1135,7 @@ with <code class="docutils literal notranslate"><span class="pre">cleopy</span><
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 11 December 2026</div>
+              Last updated on 14 December 2026</div>
           </div>
           <div class="right-details">
             
@@ -1014,10 +1156,7 @@ with <code class="docutils literal notranslate"><span class="pre">cleopy</span><
         <div class="toc-tree-container">
           <div class="toc-tree">
             <ul>
-<li><a class="reference internal" href="#">Examples on Levante</a><ul>
-<li><a class="reference internal" href="#configure-the-bash-scripts">Configure the Bash Scripts</a></li>
-<li><a class="reference internal" href="#execute-the-bash-scripts">Execute the Bash Scripts</a></li>
-<li><a class="reference internal" href="#the-examples">The Examples</a></li>
+<li><a class="reference internal" href="#">The Examples</a><ul>
 <li><a class="reference internal" href="#extension">Extension</a></li>
 <li><a class="reference internal" href="#finished">Finished!</a></li>
 </ul>

@@ -208,9 +208,8 @@
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../usage/examples/examples.html">Examples</a><input aria-label="Toggle navigation of Examples" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../usage/examples/examples_vanilla.html">Examples on “Vanilla” Machines</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../usage/examples/examples_levante.html">Examples on Levante</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../usage/examples/examples_jupiter.html">Examples on JUPITER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/examples/examples_machines.html">Your Machine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/examples/examples_list.html">The Examples</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current has-children"><a class="reference internal" href="prog_guide.html">Programming Guide</a><input aria-label="Toggle navigation of Programming Guide" checked="" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
@@ -509,7 +508,7 @@
 <p>This page is an optional read for anyone who wants to change the bash scripts in <code class="docutils literal notranslate"><span class="pre">scripts/</span></code>,
 e.g. to change the compiler flags, add a new example or add a new machine. To simply run the
 examples, see <a class="reference internal" href="../usage/examples/examples.html#how-bashscripts-work"><span class="std std-ref">how the bash scripts work</span></a> and the page for
-<a class="reference internal" href="../usage/examples/examples.html#examples"><span class="std std-ref">your machine</span></a> instead.</p>
+<a class="reference internal" href="../usage/examples/examples_machines.html#examples-machines"><span class="std std-ref">your machine</span></a> instead.</p>
 <p>The scripts are designed so that everything which is the same on every machine is written once,
 in <code class="docutils literal notranslate"><span class="pre">scripts/common/</span></code>, and everything which is specific to a machine is in that machine’s
 directory. Every machine’s directory has the same files, which provide the same functions, so
@@ -774,7 +773,8 @@ the <code class="docutils literal notranslate"><span class="pre">machine</span> 
 <code class="docutils literal notranslate"><span class="pre">machine_default_make_jobs</span></code>. Optionally define <code class="docutils literal notranslate"><span class="pre">machine_check_inputs</span></code> for any extra checks.</p></li>
 <li><p>In the job script(s), set <code class="docutils literal notranslate"><span class="pre">CLEO_MACHINE</span></code>, the Slurm options, the environment and the
 <code class="docutils literal notranslate"><span class="pre">examples</span></code> list.</p></li>
-<li><p>Update <code class="docutils literal notranslate"><span class="pre">helpers/install_yac.sh</span></code> for the machine, and add a page for it to these docs.</p></li>
+<li><p>Update <code class="docutils literal notranslate"><span class="pre">helpers/install_yac.sh</span></code> for the machine, and add it to these docs: a section in
+<a class="reference internal" href="../usage/examples/examples_machines.html#examples-machines"><span class="std std-ref">your machine</span></a> and a tab for each example in <a class="reference internal" href="../usage/examples/examples_list.html#examples-list"><span class="std std-ref">the examples</span></a>.</p></li>
 </ol>
 </section>
 <section id="safety-checks-and-things-to-know">
@@ -827,7 +827,7 @@ default build type is used. <code class="docutils literal notranslate"><span cla
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 11 December 2026</div>
+              Last updated on 14 December 2026</div>
           </div>
           <div class="right-details">
             

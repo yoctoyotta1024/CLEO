@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="Examples on “Vanilla” Machines" href="examples_vanilla.html"><link rel="prev" title="External Libraries" href="../installation/extern.html">
+<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="Your Machine" href="examples_machines.html"><link rel="prev" title="External Libraries" href="../installation/extern.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>Examples - Cleo 0.X.Y documentation</title>
@@ -208,9 +208,8 @@
 </ul>
 </li>
 <li class="toctree-l1 current has-children current-page"><a class="current reference internal" href="#">Examples</a><input aria-label="Toggle navigation of Examples" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="examples_vanilla.html">Examples on “Vanilla” Machines</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples_levante.html">Examples on Levante</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples_jupiter.html">Examples on JUPITER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples_machines.html">Your Machine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples_list.html">The Examples</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../prog_guide/prog_guide.html">Programming Guide</a><input aria-label="Toggle navigation of Programming Guide" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -575,19 +574,123 @@ existing build</p></li>
 dependencies (e.g. Kokkos) when it configures Cleo. On machines whose compute nodes have no
 internet access, such as JUPITER, first do <code class="docutils literal notranslate"><span class="pre">configure,compile</span></code> on a login node, and then submit a
 job which does <code class="docutils literal notranslate"><span class="pre">inputs,run,plot</span></code>.</p>
-<p>To build an example from scratch, delete its build directory (e.g.
-<code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">-rf</span> <span class="pre">[CLEO_PATH2CLEO]/build_const2d</span></code>) and then do the <code class="docutils literal notranslate"><span class="pre">configure</span></code> step (e.g. with <code class="docutils literal notranslate"><span class="pre">all</span></code>),
-so that CMake configures Cleo again without reusing its old cache.</p>
+</section>
+<section id="configure-your-job-script">
+<span id="configure-jobscript"></span><h3>Configure Your Job Script<a class="headerlink" href="#configure-your-job-script" title="Link to this heading">¶</a></h3>
+<p>Every example is run with the same job script, <code class="docutils literal notranslate"><span class="pre">scripts/[machine]/cpu.sh</span></code> (or, on an HPC,
+<code class="docutils literal notranslate"><span class="pre">scripts/[machine]/gpu.sh</span></code> to use GPUs). Before using it for the first time, you will need to
+set the paths in the section at the top of the script marked <code class="docutils literal notranslate"><span class="pre">paths</span> <span class="pre">(EDIT</span> <span class="pre">THESE</span> <span class="pre">FOR</span> <span class="pre">YOUR</span> <span class="pre">SITE)</span></code>,
+e.g. on a vanilla machine:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">export CLEO_PATH2CLEO="${CLEO_PATH2CLEO:-$(pwd)}"</span>
+<span class="go">export CLEO_PYTHON="${CLEO_PYTHON:-${CLEO_PATH2CLEO}/.venv/bin/python3}"</span>
+<span class="go">export CLEO_YACYAXTROOT="${CLEO_YACYAXTROOT:-&lt;PATH/TO/YACYAXT/INSTALL&gt;}"</span>
+</pre></div>
+</div>
+<p>You will need to configure the job script(s) in the following ways:</p>
+<ul>
+<li><p>Set the path to your YAC and YAXT installations:</p>
+<p>replace <code class="docutils literal notranslate"><span class="pre">&lt;PATH/TO/YACYAXT/INSTALL&gt;</span></code> with the path to the directory containing a directory for
+each compiler (e.g. <code class="docutils literal notranslate"><span class="pre">gcc/</span></code>), each with your yac and yaxt directories inside (see
+<a class="reference internal" href="../installation/extern.html#install-yac"><span class="std std-ref">how to install YAC and YAXT</span></a>).</p>
+</li>
+<li><p>Use your Python version:</p>
+<p>by default <code class="docutils literal notranslate"><span class="pre">CLEO_PYTHON</span></code> is the Python interpreter in the <code class="docutils literal notranslate"><span class="pre">.venv</span></code> which <code class="docutils literal notranslate"><span class="pre">uv</span></code> creates in
+your Cleo directory. If you use a different one, replace this path with the path to your Python
+interpreter. (<em>hint</em>: if you used <code class="docutils literal notranslate"><span class="pre">uv</span></code> to install python for Cleo, you can find the
+interpreter path via <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">python</span> <span class="pre">find</span></code>.)</p>
+</li>
+<li><p>On an HPC, set your Slurm options:</p>
+<p>replace the <code class="docutils literal notranslate"><span class="pre">&lt;...&gt;</span></code> placeholders in the <code class="docutils literal notranslate"><span class="pre">#SBATCH</span></code> lines at the top of the job script (see
+<a class="reference internal" href="examples_machines.html#examples-machines"><span class="std std-ref">your machine</span></a> for which ones). You may also want to change e.g. the
+<code class="docutils literal notranslate"><span class="pre">--time</span></code>. <em>Note</em>: the number of threads each example uses is set by <code class="docutils literal notranslate"><span class="pre">num_threads</span></code> in its
+configuration file (e.g. 128 for the constant 2-D thermodynamics example), so make sure it is
+not larger than the job script’s <code class="docutils literal notranslate"><span class="pre">--cpus-per-task</span></code>.</p>
+</li>
+</ul>
+<p>Instead of editing the job script, you can also set these variables in your terminal, or add them
+to your <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> or <code class="docutils literal notranslate"><span class="pre">.bash_profile</span></code> file, before using the job script, e.g.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">export CLEO_YACYAXTROOT=your/path/to/yacyaxtroot</span>
+</pre></div>
+</div>
+<p>The job script stops with an error if any of these paths are still set to their <code class="docutils literal notranslate"><span class="pre">&lt;...&gt;</span></code>
+placeholders. <em>Note</em>: unless you export <code class="docutils literal notranslate"><span class="pre">CLEO_PATH2CLEO</span></code>, it is the directory you execute (or
+submit) the job script from, so then execute (or submit) it from your Cleo directory.</p>
+<p>You can optionally configure the job script in the following ways:</p>
+<ul>
+<li><p>Choose which examples to run:</p>
+<p>edit the <code class="docutils literal notranslate"><span class="pre">examples</span></code> list in the <code class="docutils literal notranslate"><span class="pre">configuration</span></code> section of the job script. Each entry
+states an example, its build configuration and its compiler, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;as2017</span> <span class="pre">serial</span> <span class="pre">gcc&quot;</span></code>. You
+can instead choose one example when you execute the job script (see below).</p>
+</li>
+<li><p>Choose your build configuration and compiler:</p>
+<p>choose which parallelism to utilise via the <code class="docutils literal notranslate"><span class="pre">buildtype</span></code> (<code class="docutils literal notranslate"><span class="pre">serial</span></code>, <code class="docutils literal notranslate"><span class="pre">threads</span></code>, <code class="docutils literal notranslate"><span class="pre">openmp</span></code>
+or <code class="docutils literal notranslate"><span class="pre">cuda</span></code>), and which compilers to use via the <code class="docutils literal notranslate"><span class="pre">compilername</span></code>. The options and defaults
+depend on <a class="reference internal" href="examples_machines.html#examples-machines"><span class="std std-ref">your machine</span></a>.</p>
+</li>
+<li><p>Choose your build directory:</p>
+<p>by default each example is built in its own directory inside your Cleo directory, e.g. the
+Arabas and Shima 2017 example in <code class="docutils literal notranslate"><span class="pre">[CLEO_PATH2CLEO]/build_adia0d/as2017/</span></code>. To use a different
+directory, set <code class="docutils literal notranslate"><span class="pre">CLEO_PATH2BUILD</span></code> in the job script’s optional settings (or export it) to that
+exact directory. Because every example would then share it, this only works when you run a
+single example.</p>
+</li>
+</ul>
+</section>
+<section id="execute-your-job-script">
+<span id="execute-jobscript"></span><h3>Execute Your Job Script<a class="headerlink" href="#execute-your-job-script" title="Link to this heading">¶</a></h3>
+<p>From your Cleo directory (or anywhere, if you exported <code class="docutils literal notranslate"><span class="pre">CLEO_PATH2CLEO</span></code>), execute the job
+script, or on an HPC submit it to Slurm with <code class="docutils literal notranslate"><span class="pre">sbatch</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/<span class="o">[</span>machine<span class="o">]</span>/cpu.sh<span class="w"> </span><span class="o">[</span>steps<span class="o">]</span><span class="w"> </span><span class="o">[</span>example<span class="o">]</span><span class="w"> </span><span class="o">[</span>buildtype<span class="o">]</span><span class="w"> </span><span class="o">[</span>compilername<span class="o">]</span>
+</pre></div>
+</div>
+<p>All the arguments are optional:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">steps</span></code>: a comma-separated list of the steps to do (see above), or <code class="docutils literal notranslate"><span class="pre">all</span></code> (the default).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">example</span></code>: the example to run. If it is not given, every example in the job script’s
+<code class="docutils literal notranslate"><span class="pre">examples</span></code> list is run.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">buildtype</span></code> and <code class="docutils literal notranslate"><span class="pre">compilername</span></code>: the build configuration and compiler for the example. If
+they are not given, your machine’s defaults are used, except that <code class="docutils literal notranslate"><span class="pre">gpu.sh</span></code> always uses the
+<code class="docutils literal notranslate"><span class="pre">cuda</span></code> build configuration.</p></li>
+</ul>
+<p>For example, to configure Cleo, compile the executable, generate the input files, run and plot
+the constant 2-D thermodynamics example:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="vanilla" for="sd-tab-item-0">
+Vanilla</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/vanilla/cpu.sh<span class="w"> </span>all<span class="w"> </span>constthermo2d
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="levante" for="sd-tab-item-1">
+Levante</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sbatch<span class="w"> </span>scripts/levante/cpu.sh<span class="w"> </span>all<span class="w"> </span>constthermo2d
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="machine" data-sync-id="jupiter" for="sd-tab-item-2">
+JUPITER</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/jupiter/cpu.sh<span class="w"> </span>configure,compile<span class="w"> </span>constthermo2d
+<span class="gp">$ </span>sbatch<span class="w"> </span>scripts/jupiter/cpu.sh<span class="w"> </span>inputs,run,plot<span class="w"> </span>constthermo2d
+</pre></div>
+</div>
+</div>
+</div>
+<p>and then, having changed e.g. the example’s configuration file, to recompile, generate the input
+files, run and plot it again without reconfiguring Cleo, use the steps
+<code class="docutils literal notranslate"><span class="pre">compile,inputs,run,plot</span></code> instead of <code class="docutils literal notranslate"><span class="pre">all</span></code> (or, on JUPITER, <code class="docutils literal notranslate"><span class="pre">compile</span></code> on a login node and then
+submit <code class="docutils literal notranslate"><span class="pre">inputs,run,plot</span></code>).</p>
 </section>
 <section id="the-examples-on-your-machine">
 <h3>The Examples On Your Machine<a class="headerlink" href="#the-examples-on-your-machine" title="Link to this heading">¶</a></h3>
-<p>Now you understand the bash scripts, you can try to run the examples which are
-compatible with your machine:</p>
+<p>Now you understand the bash scripts, check what is specific to your machine and then try to run
+the examples:</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="examples_vanilla.html">Examples on “Vanilla” Machines</a></li>
-<li class="toctree-l1"><a class="reference internal" href="examples_levante.html">Examples on Levante</a></li>
-<li class="toctree-l1"><a class="reference internal" href="examples_jupiter.html">Examples on JUPITER</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_machines.html">Your Machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_list.html">The Examples</a></li>
 </ul>
 </div>
 </section>
@@ -603,12 +706,22 @@ directly. It takes the same arguments on every machine:</p>
 <span class="w">    </span><span class="o">[</span>stacksize_limit<span class="o">]</span><span class="w"> </span><span class="o">[</span>steps<span class="o">]</span>
 </pre></div>
 </div>
-<p>All the arguments are optional; use <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> to keep an argument’s default. <code class="docutils literal notranslate"><span class="pre">path2build</span></code> is the
-example’s exact build directory (by default its directory inside your Cleo directory, e.g.
-<code class="docutils literal notranslate"><span class="pre">build_colls0d/shima2009</span></code>) and
-<code class="docutils literal notranslate"><span class="pre">steps</span></code> is a comma-separated list of the steps above, or <code class="docutils literal notranslate"><span class="pre">all</span></code>. E.g. to only configure and
-compile the Shima et al. 2009 example with OpenMP and in debug mode on a vanilla machine, from
-your Cleo directory:</p>
+<p>All the arguments are optional; use <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> to keep an argument’s default:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">example</span></code>, <code class="docutils literal notranslate"><span class="pre">buildtype</span></code>, <code class="docutils literal notranslate"><span class="pre">compilername</span></code>: as for the job scripts.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">path2CLEO</span></code>: your Cleo directory (default: <code class="docutils literal notranslate"><span class="pre">CLEO_PATH2CLEO</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">path2build</span></code>: the example’s exact build directory (default: its directory inside your Cleo
+directory, e.g. <code class="docutils literal notranslate"><span class="pre">build_colls0d/shima2009</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">build_flags</span></code>: CMake flags which replace the example’s own (default: the example’s flags in
+<code class="docutils literal notranslate"><span class="pre">scripts/common/examples.sh</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">yacyaxtroot</span></code>: the directory containing your YAC and YAXT installations for each compiler
+(default: <code class="docutils literal notranslate"><span class="pre">CLEO_YACYAXTROOT</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">enabledebug</span></code>: <code class="docutils literal notranslate"><span class="pre">true</span></code> or <code class="docutils literal notranslate"><span class="pre">false</span></code> (the default) to build Cleo in debug mode.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stacksize_limit</span></code>: the stack size limit (<code class="docutils literal notranslate"><span class="pre">ulimit</span> <span class="pre">-s</span></code>) in kB (default: your machine’s).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">steps</span></code>: a comma-separated list of the steps above, or <code class="docutils literal notranslate"><span class="pre">all</span></code> (the default).</p></li>
+</ul>
+<p>E.g. to only configure and compile the Shima et al. 2009 example with OpenMP and in debug mode on
+a vanilla machine, from your Cleo directory:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>scripts/vanilla/build_compile_run_plot_cleo.sh<span class="w"> </span>shima2009<span class="w"> </span>openmp<span class="w"> </span>gcc<span class="w"> </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="w"> </span>/your/path/to/builds<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="nb">true</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span>configure,compile
 </pre></div>
 </div>
@@ -625,12 +738,12 @@ your Cleo directory:</p>
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="examples_vanilla.html">
+          <a class="next-page" href="examples_machines.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Examples on “Vanilla” Machines</div>
+                <div class="title">Your Machine</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -655,7 +768,7 @@ your Cleo directory:</p>
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 11 December 2026</div>
+              Last updated on 14 December 2026</div>
           </div>
           <div class="right-details">
             
@@ -681,6 +794,8 @@ your Cleo directory:</p>
 <li><a class="reference internal" href="#running-examples-on-different-machines">Running Examples on Different Machines:</a><ul>
 <li><a class="reference internal" href="#the-bash-scripts">The Bash Scripts</a></li>
 <li><a class="reference internal" href="#running-an-example">Running An Example</a></li>
+<li><a class="reference internal" href="#configure-your-job-script">Configure Your Job Script</a></li>
+<li><a class="reference internal" href="#execute-your-job-script">Execute Your Job Script</a></li>
 <li><a class="reference internal" href="#the-examples-on-your-machine">The Examples On Your Machine</a></li>
 </ul>
 </li>
