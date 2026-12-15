@@ -72,7 +72,7 @@ runs:
           else
             for run in $(seq 1 ${{ inputs.ensemble_size }}); do
               config=$(echo "${{ inputs.config }}" | sed "s/{run}/$run/")  # own config per run if the path has {run}
-              sed -i "s/seed: [0-9]*/seed: $run/" $config
+              sed -i "s/seed: [0-9]*/seed: $run/" $config  # set the config's seed (if it has one) to the run number
               mkdir -p build/bin
               mpiexec --oversubscribe --bind-to none -n $n --host localhost:64 $exe $config
               mv build/bin build/bin_${n}_run$run

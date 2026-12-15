@@ -118,12 +118,12 @@ def plot_shima2009_plot_validation_figure(
     )  # = ~0.2 for guassian smoothing
 
     datasets = ensemble_paths(dataset, ensemble_size)
-    times = [pyzarr.get_time(ds) for ds in datasets]
-    ensemble = [pyzarr.get_supers(ds, consts) for ds in datasets]
+    time_runs = [pyzarr.get_time(ds) for ds in datasets]
+    superdrops_runs = [pyzarr.get_supers(ds, consts) for ds in datasets]
     shima2009fig.plot_validation_figure(
         plotwitherr,
-        times,
-        ensemble,
+        time_runs,
+        superdrops_runs,
         t2plts,
         gbxs["domainvol"],
         numconc,

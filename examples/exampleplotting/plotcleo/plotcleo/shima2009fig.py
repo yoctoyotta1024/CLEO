@@ -43,26 +43,26 @@ def plot_validation_figure(
     smaller ones as one line per run."""
     if xlims is None:
         xlims = [10, 5000]
-    times = time if isinstance(time, list) else [time]
-    ensemble = superdrops if isinstance(superdrops, list) else [superdrops]
+    time_runs = time if isinstance(time, list) else [time]
+    superdrops_runs = superdrops if isinstance(superdrops, list) else [superdrops]
 
     variables2slice = ["time", "radius", "xi"]
     timeslices = [
         sd.time_slice(
             t2plts, variables2slice, attach_time=True, time=t.secs, time_units="s"
         )
-        for t, sd in zip(times, ensemble)
+        for t, sd in zip(time_runs, superdrops_runs)
     ]
 
     nbins = 500
-    radii = [ak.nan_to_none(sd["radius"]) for sd in ensemble]
+    radii = [ak.nan_to_none(sd["radius"]) for sd in superdrops_runs]
     rspan = [
         min(ak.min(r) for r in radii),
         max(ak.max(r) for r in radii),
     ]  # same bins for all runs
-    RHO_L = ensemble[0].RHO_L()
-    isshaded = len(ensemble) > minshade
-    lw = 0.8 if len(ensemble) > 1 else None  # thin lines for several runs
+    RHO_L = superdrops_runs[0].RHO_L()
+    isshaded = len(superdrops_runs) > minshade
+    lw = 0.8 if len(superdrops_runs) > 1 else None  # thin lines for several runs
 
     fig, ax, ax_err = setup_validation_figure(witherr, xlims)
 
@@ -77,7 +77,7 @@ def plot_validation_figure(
             plot_golovin_analytical_solution(ax, golcens, golsol, n, c)
 
         hists = []  # [run, bin]
-        for sd, timeslice in zip(ensemble, timeslices):
+        for sd, timeslice in zip(superdrops_runs, timeslices):
             hist, hcens = calc_massdens_distrib(
                 rspan,
                 nbins,
@@ -114,8 +114,8 @@ def plot_validation_figure(
                 if witherr:
                     ax_err.plot(hcens, hist - golsol, c=c, lw=lw)
 
-    if len(ensemble) > 1:
-        title = f"ensemble of {len(ensemble)} runs"
+    if len(superdrops_runs) > 1:
+        title = f"ensemble of {len(superdrops_runs)} runs"
         if isshaded:
             title += ": mean (line) and mean $\\pm$ 1 std (shaded)"
         ax.set_title(title)
