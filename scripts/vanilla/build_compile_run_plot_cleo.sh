@@ -26,7 +26,7 @@
 ###
 ### Supported examples (see common/examples.sh for full details):
 ###   as2017 cuspbifurc breakup coalescence shima2009 constthermo2d divfree2d
-###   eurec4a1d rainshaft1d python_bindings roughpaper
+###   eurec4a1d rainshaft1d python_bindings roughpaper unit_tests
 ###   Note: fromfile, fromfile_irreg and bubble3d need an HPC machine
 ###   (levante or jupiter).
 ### ============================================================ ###
@@ -40,7 +40,7 @@ machine_buildtypes=(serial threads openmp)
 machine_compilers=(gcc)
 machine_examples=(
   as2017 cuspbifurc breakup coalescence shima2009 constthermo2d divfree2d
-  eurec4a1d rainshaft1d python_bindings roughpaper
+  eurec4a1d rainshaft1d python_bindings roughpaper unit_tests
 )
 # TODO(CB): allow ``fromfile``, ``fromfile_irreg`` and ``bubble3d`` to run on vanilla machines
 #           (also update their vanilla tabs in docs/source/usage/examples/examples_list.rst)
