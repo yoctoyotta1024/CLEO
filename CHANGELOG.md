@@ -2,6 +2,20 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.84.0](https://github.com/yoctoyotta1024/CLEO/compare/4ec8ef83a3cbb4b82d58d9e7dc24a210ce6ab634..v0.84.0) - 2026-12-15
+#### Features
+- build the unit tests with build_compile_run_plot_cleo.sh - ([7faf32b](https://github.com/yoctoyotta1024/CLEO/commit/7faf32b8a28c0d73536a235930c36ab23cd4e680)) - Harshada Balasubramanian
+#### Documentation
+- describe every argument of build_compile_run_plot_cleo.sh - ([5559d3a](https://github.com/yoctoyotta1024/CLEO/commit/5559d3a25a0eea31a5aeabe370cc267774fda40e)) - Harshada Balasubramanian, Claude Opus 5.5
+- merge the three machine example pages into one - ([508c3e4](https://github.com/yoctoyotta1024/CLEO/commit/508c3e412e7f1f87e37e17ae354d02b011bfd04f)) - Harshada Balasubramanian, Claude Opus 5.5
+- add unit tests to SOURCES and LINKLIBS - ([b35b76a](https://github.com/yoctoyotta1024/CLEO/commit/b35b76a85197cd77e9a3ef4bedaccaf9adf0905a)) - Harshada Balasubramanian
+#### Build system
+- list unit test sources and libraries in variables - ([4ec8ef8](https://github.com/yoctoyotta1024/CLEO/commit/4ec8ef83a3cbb4b82d58d9e7dc24a210ce6ab634)) - Harshada Balasubramanian
+#### Continuous Integration
+- pass coupled dynamics and domain per experiment in cmake_flags - ([2090062](https://github.com/yoctoyotta1024/CLEO/commit/20900620e3ec70a0c74f40f298fe9dafeed5f9c2)) - Harshada Balasubramanian
+
+- - -
+
 ## [v0.83.0](https://github.com/yoctoyotta1024/CLEO/compare/a7bf1ded5b97fdc7f99d87505418f4f92f739bd3..v0.83.0) - 2026-12-09
 #### Features
 - run Straub kernel in breakup example by default - ([b1ef7ff](https://github.com/yoctoyotta1024/CLEO/commit/b1ef7ffc38f4e48dd1d1bbc6a21e5b0909ce3eb7)) - clara.bayley, Claude Opus 5.5
