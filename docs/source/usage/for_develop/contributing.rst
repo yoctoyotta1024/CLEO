@@ -175,9 +175,9 @@ The ``tests/cpp/`` directory mirrors ``libs/``, i.e. tests for ``libs/<path>/xxx
 e.g. ``uv run pytest tests/``. In CI, the C++ unit tests run in ``unit_tests / test:x86:gnu`` (see
 :doc:`ci`).
 
-Tests in ``tests/examples/`` check the output of a Cleo example against an analytical solution, e.g.
-``test_golovin.py`` compares the box model for the Golovin kernel against its analytical solution
-(see :doc:`ci`). These tests do not run Cleo themselves, they read the datasets that the example has
+Tests in ``tests/examples/`` check the output of a Cleo example, e.g. ``test_golovin.py`` compares
+the box model for the Golovin kernel against its analytical solution (see :doc:`ci`). These tests
+do not run Cleo themselves, they read the datasets that the example has
 already written. They are therefore skipped unless ``CLEO_PATH2BUILD`` is set to the build directory
 that contains these datasets (in ``bin_1_run<n>/``, as written by CI), e.g.
 
