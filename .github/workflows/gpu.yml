@@ -1,0 +1,104 @@
+name: gpu
+
+# Runs Cleo's unit tests on a Levante A100 GPU through DKRZ GitLab (.gitlab-ci.yml),
+# like earth-system-radiation/rte-rrtmgp: push the commit to GitLab, start its pipeline,
+# show each GitLab job's log here, then delete the branch on GitLab again.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gpu-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  trigger:
+    # never for PRs from forks or dependabot
+    if: >-
+      github.repository_owner == 'yoctoyotta1024' &&
+      (github.event_name != 'pull_request' ||
+       (github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.user.login != 'dependabot[bot]'))
+    runs-on: ubuntu-24.04
+    outputs:
+      ref-type: ${{ steps.push.outputs.ref-type }}
+      ref-name: ${{ steps.push.outputs.ref-name }}
+      pipeline-id: ${{ steps.pipeline.outputs.pipeline-id }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Push the commit to DKRZ GitLab
+        id: push
+        uses: skosukhin/git-ci-hub-lab/g-push-rev@d3ae7f5f0ecbbdc30958e191aad8399cb4a84b31 # v1.6.0
+        with:
+          remote-url: https://git.gitlab.dkrz.de/cleo/ci-testing.git
+          password: ${{ secrets.DKRZ_GITLAB_TOKEN }}
+          rev-id: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref-type: branch
+          force-push: true
+
+      - name: Start the GitLab pipeline
+        id: pipeline
+        uses: skosukhin/git-ci-hub-lab/gl-trigger-pipeline@d3ae7f5f0ecbbdc30958e191aad8399cb4a84b31 # v1.6.0
+        with:
+          server-url: https://gitlab.dkrz.de
+          project-name: cleo/ci-testing
+          token: ${{ secrets.DKRZ_GITLAB_TRIGGER_TOKEN }}
+          ref-name: ${{ steps.push.outputs.ref-name }}
+          expected-sha: ${{ steps.push.outputs.ref-commit }}
+
+  levante:
+    needs: trigger
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300  # includes the wait in Levante's GPU queue
+    strategy:
+      fail-fast: false
+      matrix:
+        job-name: ["unit_tests:a100:gnu"]  # jobs in .gitlab/ci/
+    name: ${{ matrix.job-name }}
+    steps:
+      - name: Wait for the GitLab job and show its log
+        uses: skosukhin/git-ci-hub-lab/gl-attach-job@d3ae7f5f0ecbbdc30958e191aad8399cb4a84b31 # v1.6.0
+        with:
+          server-url: https://gitlab.dkrz.de
+          project-name: cleo/ci-testing
+          token: ${{ secrets.DKRZ_GITLAB_TOKEN }}
+          pipeline-id: ${{ needs.trigger.outputs.pipeline-id }}
+          job-name: ${{ matrix.job-name }}
+          poll-timeout: 60
+
+  cleanup:
+    needs: [trigger, levante]
+    if: always() && needs.trigger.result != 'skipped'
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      # also stops the Levante job if this run was cancelled, e.g. by a newer commit
+      - name: Cancel the GitLab pipeline
+        if: needs.trigger.outputs.pipeline-id != ''
+        uses: skosukhin/git-ci-hub-lab/gl-cancel-pipeline@d3ae7f5f0ecbbdc30958e191aad8399cb4a84b31 # v1.6.0
+        with:
+          server-url: https://gitlab.dkrz.de
+          project-name: cleo/ci-testing
+          token: ${{ secrets.DKRZ_GITLAB_TOKEN }}
+          pipeline-id: ${{ needs.trigger.outputs.pipeline-id }}
+          force: true
+
+      - name: Delete the branch on GitLab
+        uses: skosukhin/git-ci-hub-lab/g-delete-ref@d3ae7f5f0ecbbdc30958e191aad8399cb4a84b31 # v1.6.0
+        with:
+          remote-url: https://git.gitlab.dkrz.de/cleo/ci-testing.git
+          password: ${{ secrets.DKRZ_GITLAB_TOKEN }}
+          ref-type: ${{ needs.trigger.outputs.ref-type }}
+          ref-name: ${{ needs.trigger.outputs.ref-name }}
+          force: true
