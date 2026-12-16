@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="Our Docs" href="ourdocs.html"><link rel="prev" title="Contributing Guidelines" href="contributing.html">
+<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="Our Docs" href="ourdocs.html"><link rel="prev" title="Continuous Integration" href="ci.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>Good Coding Practices - Cleo 0.X.Y documentation</title>
@@ -224,6 +224,7 @@
 </li>
 <li class="toctree-l1 current has-children"><a class="reference internal" href="for_develop.html">For Developers</a><input aria-label="Toggle navigation of For Developers" checked="" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="contributing.html">Contributing Guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci.html">Continuous Integration</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Good Coding Practices</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ourdocs.html">Our Docs</a></li>
 </ul>
@@ -551,6 +552,9 @@ run <code class="docutils literal notranslate"><span class="pre">pre-commit</spa
 <p><em>Note:</em> these commands do not update any manually-installed dependencies, e.g. Kokkos or YAC, nor
 the packages installed in a mamba environment (controlled by <code class="docutils literal notranslate"><span class="pre">environment.yml</span></code>). These commands
 also do not update any of the CI <code class="docutils literal notranslate"><span class="pre">uses</span></code> dependencies, e.g. for GitHub <code class="docutils literal notranslate"><span class="pre">actions</span></code> or <code class="docutils literal notranslate"><span class="pre">astral-sh</span></code>.</p>
+<p>To update the YAXT or YAC version used in CI, change it everywhere in <code class="docutils literal notranslate"><span class="pre">.github/actions/setup_yac</span></code>
+(download and cache key) <em>and</em> in the cache keys of <code class="docutils literal notranslate"><span class="pre">.github/actions/restore_yac</span></code>. If the cache key
+is not changed, CI keeps using the old cached build.</p>
 </section>
 </section>
 
@@ -568,14 +572,14 @@ also do not update any of the CI <code class="docutils literal notranslate"><spa
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="contributing.html">
+          <a class="prev-page" href="ci.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Contributing Guidelines</div>
+                <div class="title">Continuous Integration</div>
                 
               </div>
             </a>

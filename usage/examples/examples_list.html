@@ -224,6 +224,7 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../for_develop/for_develop.html">For Developers</a><input aria-label="Toggle navigation of For Developers" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../for_develop/contributing.html">Contributing Guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../for_develop/ci.html">Continuous Integration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../for_develop/good_code.html">Good Coding Practices</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../for_develop/ourdocs.html">Our Docs</a></li>
 </ul>
@@ -679,6 +680,10 @@ the <code class="docutils literal notranslate"><span class="pre">shima2009</span
 <p class="sd-card-text">This example models collision-coalescence using Golovin’s kernel.</p>
 <p class="sd-card-text">The plot produced, by default called <code class="docutils literal notranslate"><span class="pre">${CLEO_PATH2CLEO}/build_colls0d/shima2009/bin/golovin_validation.png</span></code>, should be
 comparable to Fig.2(a) of Shima et al. 2009 <span class="bibtex-citation" id="id24">[<a class="reference internal" href="../../references.html#id36" title="S. Shima, K. Kusano, A. Kawano, T. Sugiyama, and S. Kawahara. The super-droplet method for the numerical simulation of clouds and precipitation: a particle-based and probabilistic microphysics model coupled with a non-hydrostatic model. Quarterly Journal of the Royal Meteorological Society, 135(642):1307-1320, 2009. URL: https://rmets.onlinelibrary.wiley.com/doi/abs/10.1002/qj.441, arXiv:https://rmets.onlinelibrary.wiley.com/doi/pdf/10.1002/qj.441, doi:https://doi.org/10.1002/qj.441.">Shima <em>et al.</em>, 2009</a>]</span>.</p>
+<p class="sd-card-text">With <code class="docutils literal notranslate"><span class="pre">--ensemble_size</span> <span class="pre">N</span></code> (e.g. added to <code class="docutils literal notranslate"><span class="pre">script_args</span></code> in the <code class="docutils literal notranslate"><span class="pre">shima2009</span></code> entry of
+<code class="docutils literal notranslate"><span class="pre">scripts/common/examples.sh</span></code>), the example runs N times, each run with its own random initial
+super-droplets, and plots all runs together in one figure
+(their mean, with mean <span class="math notranslate nohighlight">\(\pm\)</span> 1 standard deviation shaded).</p>
 <p class="sd-card-text"><strong>Hydro1 and Hydro2</strong></p>
 <p class="sd-card-text">These examples model collision-coalescence using the hydrodynamic kernel with Berry’s
 parameterisation of the collision efficiency <span class="bibtex-citation" id="id25">[<a class="reference internal" href="../../references.html#id23" title="E. X. Berry. Cloud droplet growth by collection. Journal of Atmospheric Sciences, 24(6):688 - 701, 1967. URL: https://journals.ametsoc.org/view/journals/atsc/24/6/1520-0469_1967_024_0688_cdgbc_2_0_co_2.xml, doi:10.1175/1520-0469(1967)024&lt;0688:CDGBC&gt;2.0.CO;2.">Berry, 1967</a>]</span>. The two
@@ -1177,5 +1182,6 @@ with <code class="docutils literal notranslate"><span class="pre">cleopy</span><
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=35a8b989"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     </body>
 </html>

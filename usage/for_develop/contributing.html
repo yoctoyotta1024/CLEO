@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="Good Coding Practices" href="good_code.html"><link rel="prev" title="For Developers" href="for_develop.html">
+<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="Continuous Integration" href="ci.html"><link rel="prev" title="For Developers" href="for_develop.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>Contributing Guidelines - Cleo 0.X.Y documentation</title>
@@ -224,6 +224,7 @@
 </li>
 <li class="toctree-l1 current has-children"><a class="reference internal" href="for_develop.html">For Developers</a><input aria-label="Toggle navigation of For Developers" checked="" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Contributing Guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci.html">Continuous Integration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="good_code.html">Good Coding Practices</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ourdocs.html">Our Docs</a></li>
 </ul>
@@ -639,7 +640,17 @@ for all the tests.</p>
 in <code class="docutils literal notranslate"><span class="pre">tests/cpp/CMakeLists.txt</span></code> and, if it is not there yet, the library it tests to <code class="docutils literal notranslate"><span class="pre">LINKLIBS</span></code>.
 The <code class="docutils literal notranslate"><span class="pre">tests/cpp/</span></code> directory mirrors <code class="docutils literal notranslate"><span class="pre">libs/</span></code>, i.e. tests for <code class="docutils literal notranslate"><span class="pre">libs/&lt;path&gt;/xxx.cpp</span></code> go in
 <code class="docutils literal notranslate"><span class="pre">tests/cpp/&lt;path&gt;/test_xxx.cpp</span></code>. Python tests are in <code class="docutils literal notranslate"><span class="pre">tests/</span></code> and are run with <code class="docutils literal notranslate"><span class="pre">pytest</span></code>,
-e.g. <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">pytest</span> <span class="pre">tests/</span></code>.</p>
+e.g. <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">pytest</span> <span class="pre">tests/</span></code>. In CI, the C++ unit tests run in <code class="docutils literal notranslate"><span class="pre">unit_tests</span> <span class="pre">/</span> <span class="pre">test:x86:gnu</span></code> (see
+<a class="reference internal" href="ci.html"><span class="doc">Continuous Integration</span></a>).</p>
+<p>Tests in <code class="docutils literal notranslate"><span class="pre">tests/examples/</span></code> check the output of a Cleo example, e.g. <code class="docutils literal notranslate"><span class="pre">test_golovin.py</span></code> compares
+the box model for the Golovin kernel against its analytical solution (see <a class="reference internal" href="ci.html"><span class="doc">Continuous Integration</span></a>). These tests
+do not run Cleo themselves, they read the datasets that the example has
+already written. They are therefore skipped unless <code class="docutils literal notranslate"><span class="pre">CLEO_PATH2BUILD</span></code> is set to the build directory
+that contains these datasets (in <code class="docutils literal notranslate"><span class="pre">bin_1_run&lt;n&gt;/</span></code>, as written by CI), e.g.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nv">CLEO_PATH2BUILD</span><span class="o">=</span>./build<span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span>examples/exampleplotting/plotcleo<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/examples/test_golovin.py<span class="w"> </span>-s
+</pre></div>
+</div>
 </section>
 <section id="contributing-to-cleo-s-documentation">
 <span id="contrib-our-docs"></span><h2>Contributing to Cleo’s Documentation<a class="headerlink" href="#contributing-to-cleo-s-documentation" title="Link to this heading">¶</a></h2>
@@ -657,12 +668,12 @@ you edit.</p>
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="good_code.html">
+          <a class="next-page" href="ci.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Good Coding Practices</div>
+                <div class="title">Continuous Integration</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
