@@ -36,49 +36,89 @@ def plot_validation_figure(
     xlims=None,
     savename="",
     withgol=False,
+    minshade=5,
 ):
+    """time and superdrops are of one run, or lists with one per run of an ensemble.
+    Ensembles larger than minshade are drawn as their mean with mean +/- 1 std shaded,
+    smaller ones as one line per run."""
     if xlims is None:
         xlims = [10, 5000]
+    time_runs = time if isinstance(time, list) else [time]
+    superdrops_runs = superdrops if isinstance(superdrops, list) else [superdrops]
+
     variables2slice = ["time", "radius", "xi"]
-    superdrops_timeslice = superdrops.time_slice(
-        t2plts, variables2slice, attach_time=True, time=time.secs, time_units="s"
-    )
+    timeslices = [
+        sd.time_slice(
+            t2plts, variables2slice, attach_time=True, time=t.secs, time_units="s"
+        )
+        for t, sd in zip(time_runs, superdrops_runs)
+    ]
 
     nbins = 500
-    non_nanradius = ak.nan_to_none(superdrops["radius"])
-    rspan = [ak.min(non_nanradius), ak.max(non_nanradius)]
+    radii = [ak.nan_to_none(sd["radius"]) for sd in superdrops_runs]
+    rspan = [
+        min(ak.min(r) for r in radii),
+        max(ak.max(r) for r in radii),
+    ]  # same bins for all runs
+    RHO_L = superdrops_runs[0].RHO_L()
+    isshaded = len(superdrops_runs) > minshade
+    lw = 0.8 if len(superdrops_runs) > 1 else None  # thin lines for several runs
 
     fig, ax, ax_err = setup_validation_figure(witherr, xlims)
 
-    for n in range(len(superdrops_timeslice.time())):
-        t = superdrops_timeslice.time()[n]
-        tlab = f"t = {t:.2f}" + superdrops_timeslice.time_units()
+    for n in range(len(timeslices[0].time())):
+        t = timeslices[0].time()[n]
+        tlab = f"t = {t:.2f}" + timeslices[0].time_units()
         c = "C" + str(n)
 
+        if withgol or witherr:
+            golsol, golcens = golovin_analytical(rspan, t, nbins, n_a, r_a, RHO_L)
         if withgol:
-            golsol, hcens = golovin_analytical(
-                rspan, t, nbins, n_a, r_a, superdrops.RHO_L()
+            plot_golovin_analytical_solution(ax, golcens, golsol, n, c)
+
+        hists = []  # [run, bin]
+        for sd, timeslice in zip(superdrops_runs, timeslices):
+            hist, hcens = calc_massdens_distrib(
+                rspan,
+                nbins,
+                domainvol,
+                timeslice["xi"][n],
+                timeslice["radius"][n],
+                sd,
+                smoothsig,
             )
-            plot_golovin_analytical_solution(ax, hcens, golsol, n, c)
+            hists.append(hist)
+        hists = np.asarray(hists)
 
-        radius = superdrops_timeslice["radius"][n]
-        xi = superdrops_timeslice["xi"][n]
-        hist, hcens = calc_massdens_distrib(
-            rspan, nbins, domainvol, xi, radius, superdrops, smoothsig
-        )
-
-        if smoothsig:
-            ax.plot(hcens, hist, label=tlab, color=c)
+        if isshaded:
+            mean, std = hists.mean(axis=0), hists.std(axis=0)
+            ax.plot(hcens, mean, label=tlab, color=c)
+            ax.fill_between(hcens, mean - std, mean + std, color=c, alpha=0.3, lw=0)
+            if witherr:
+                ax_err.plot(hcens, mean - golsol, c=c)
+                ax_err.fill_between(
+                    hcens,
+                    mean - std - golsol,
+                    mean + std - golsol,
+                    color=c,
+                    alpha=0.3,
+                    lw=0,
+                )
         else:
-            ax.step(hcens, hist, label=tlab, where="mid", color=c)
+            for i, hist in enumerate(hists):
+                label = tlab if i == 0 else None
+                if smoothsig:
+                    ax.plot(hcens, hist, label=label, color=c, lw=lw)
+                else:
+                    ax.step(hcens, hist, label=label, where="mid", color=c, lw=lw)
+                if witherr:
+                    ax_err.plot(hcens, hist - golsol, c=c, lw=lw)
 
-        if witherr:
-            golsol, hcens = golovin_analytical(
-                rspan, t, nbins, n_a, r_a, superdrops.RHO_L()
-            )
-            diff = hist - golsol
-            ax_err.plot(hcens, diff, c=c)
-
+    if len(superdrops_runs) > 1:
+        title = f"ensemble of {len(superdrops_runs)} runs"
+        if isshaded:
+            title += ": mean (line) and mean $\\pm$ 1 std (shaded)"
+        ax.set_title(title)
     ax.legend()
 
     fig.tight_layout()

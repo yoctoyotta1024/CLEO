@@ -62,6 +62,12 @@ parser.add_argument(
     action="store_true",  # default is False
     help="Plot results of example",
 )
+parser.add_argument(
+    "--ensemble_size",
+    type=int,
+    default=1,
+    help="Number of runs, each with its own initial superdroplets, plotted together",
+)
 args = parser.parse_args()
 
 # %%
@@ -71,6 +77,7 @@ path2CLEO = args.path2CLEO
 path2build = args.path2build
 src_config_filename = args.src_config_filename
 kernels = args.kernels
+ensemble_size = args.ensemble_size
 
 ### --- additional/derived arguments --- ###
 tmppath = path2build / "tmp"
@@ -133,6 +140,19 @@ executables = {
 
 # %%
 ### ------------------------- FUNCTION DEFINITIONS ------------------------- ###
+def runs(ensemble_size):
+    """number of each run: None for a single run, else 1..ensemble_size"""
+    return [None] if ensemble_size == 1 else list(range(1, ensemble_size + 1))
+
+
+def run_filename(filename, n):
+    """file of run n of an ensemble, e.g. shima2009_golovin_config_run3.yaml"""
+    filename = Path(filename)
+    if n is None:
+        return filename
+    return filename.with_name(f"{filename.stem}_run{n}{filename.suffix}")
+
+
 def inputfiles(
     path2CLEO,
     path2build,
@@ -148,7 +168,11 @@ def inputfiles(
     gen_gbxs,
     gen_supers,
     isfigures,
+    ensemble_size=1,
 ):
+    """For an ensemble, each run gets its own config, initial superdroplets file,
+    setup file and dataset, e.g. shima2009_golovin_sol_run3.zarr. The grid is the
+    same for every run, so it is made only once."""
     from cleopy import editconfigfile
 
     ### --- ensure build, share and bin directories exist --- ###
@@ -161,68 +185,89 @@ def inputfiles(
     if savefigpath is not None:
         savefigpath.mkdir(exist_ok=True)
 
-    ### --- copy src_config_filename into tmp and edit parameters --- ###
-    if gen_config:
-        config_filename.unlink(missing_ok=True)  # delete any existing config
-        shutil.copy(src_config_filename, config_filename)
-        editconfigfile.edit_config_params(config_filename, config_params)
+    for n in runs(ensemble_size):
+        isfirst = n in (None, 1)  # grid and figures only for the first run
+        run_config_filename = run_filename(config_filename, n)
+        run_config_params = config_params
+        if n is not None:
+            initsupers = run_filename(config_params["initsupers_filename"], n)
+            setupfile = run_filename(config_params["setup_filename"], n)
+            dataset = run_filename(config_params["zarrbasedir"], n)
+            run_config_params = config_params | {
+                "seed": n,
+                "initsupers_filename": str(initsupers),
+                "setup_filename": str(setupfile),
+                "zarrbasedir": str(dataset),
+            }
 
-    ### --- delete any existing initial conditions --- ###
-    yaml = YAML()
-    with open(config_filename, "r") as file:
-        config = yaml.load(file)
-    if gen_gbxs:
-        Path(config["inputfiles"]["grid_filename"]).unlink(missing_ok=True)
-    if gen_supers:
-        Path(config["initsupers"]["initsupers_filename"]).unlink(missing_ok=True)
+        ### --- copy src_config_filename into tmp and edit parameters --- ###
+        if gen_config:
+            run_config_filename.unlink(missing_ok=True)  # delete any existing config
+            shutil.copy(src_config_filename, run_config_filename)
+            editconfigfile.edit_config_params(run_config_filename, run_config_params)
 
-    ### --- input binary files generation --- ###
-    # equivalent to ``import shima2009_inputfiles`` followed by
-    # ``shima2009_inputfiles.main(path2CLEO, path2build, ...)``
-    inputfiles_script = (
-        path2CLEO
-        / "examples"
-        / "boxmodelcollisions"
-        / "shima2009"
-        / "shima2009_inputfiles.py"
-    )
-    python = sys.executable
-    cmd = [
-        python,
-        inputfiles_script,
-        path2CLEO,
-        path2build,
-        config_filename,
-        kernel,
-    ]
-    if gen_gbxs:
-        cmd.append("--gen_gbxs")
-    if gen_supers:
-        cmd.append("--gen_supers")
-    if isfigures[0]:
-        cmd.append("--show_figures")
-    if isfigures[1]:
-        cmd.append("--save_figures")
-        cmd.append(f"--savefigpath={savefigpath}")
-    print(" ".join([str(c) for c in cmd]))
-    subprocess.run(cmd, check=True)
+        ### --- delete any existing initial conditions --- ###
+        yaml = YAML()
+        with open(run_config_filename, "r") as file:
+            config = yaml.load(file)
+        if gen_gbxs and isfirst:
+            Path(config["inputfiles"]["grid_filename"]).unlink(missing_ok=True)
+        if gen_supers:
+            Path(config["initsupers"]["initsupers_filename"]).unlink(missing_ok=True)
 
-
-def run_executable(executable, config_filename):
-    ### --- delete any existing output dataset and setup files --- ###
-    yaml = YAML()
-    with open(config_filename, "r") as file:
-        config = yaml.load(file)
-    Path(config["outputdata"]["setup_filename"]).unlink(missing_ok=True)
-    shutil.rmtree(Path(config["outputdata"]["zarrbasedir"]), ignore_errors=True)
-
-    ### --- run executable with given config file --- ###
-    cmd = [executable, config_filename]
-    print(" ".join([str(c) for c in cmd]))
-    subprocess.run(cmd, check=True)
+        ### --- input binary files generation --- ###
+        # equivalent to ``import shima2009_inputfiles`` followed by
+        # ``shima2009_inputfiles.main(path2CLEO, path2build, ...)``
+        inputfiles_script = (
+            path2CLEO
+            / "examples"
+            / "boxmodelcollisions"
+            / "shima2009"
+            / "shima2009_inputfiles.py"
+        )
+        python = sys.executable
+        cmd = [
+            python,
+            inputfiles_script,
+            path2CLEO,
+            path2build,
+            run_config_filename,
+            kernel,
+        ]
+        if gen_gbxs and isfirst:
+            cmd.append("--gen_gbxs")
+        if gen_supers:
+            cmd.append("--gen_supers")
+        if isfigures[0] and isfirst:
+            cmd.append("--show_figures")
+        if isfigures[1] and isfirst:
+            cmd.append("--save_figures")
+            cmd.append(f"--savefigpath={savefigpath}")
+        print(" ".join([str(c) for c in cmd]))
+        subprocess.run(cmd, check=True)
 
 
-def plot_results(path2CLEO, config_filename, savefigpath, kernel):
+def run_executable(executable, config_filename, ensemble_size=1):
+    """For an ensemble, runs the executable once per run with that run's config"""
+    for n in runs(ensemble_size):
+        run_config_filename = run_filename(config_filename, n)
+        yaml = YAML()
+        with open(run_config_filename, "r") as file:
+            config = yaml.load(file)
+        setupfile = Path(config["outputdata"]["setup_filename"])
+        dataset = Path(config["outputdata"]["zarrbasedir"])
+
+        ### --- delete any existing output dataset and setup files --- ###
+        setupfile.unlink(missing_ok=True)
+        shutil.rmtree(dataset, ignore_errors=True)
+
+        ### --- run executable with given config file --- ###
+        cmd = [executable, run_config_filename]
+        print(" ".join([str(c) for c in cmd]))
+        subprocess.run(cmd, check=True)
+
+
+def plot_results(path2CLEO, config_filename, savefigpath, kernel, ensemble_size=1):
     plotting_script = (
         path2CLEO
         / "examples"
@@ -232,12 +277,19 @@ def plot_results(path2CLEO, config_filename, savefigpath, kernel):
     )
     python = sys.executable
 
+    # take the first run as representative of the ensemble: all runs share its grid,
+    # and its output paths only differ from the others by _run<n>
+    n = runs(ensemble_size)[0]
+    run_config_filename = run_filename(config_filename, n)
     yaml = YAML()
-    with open(config_filename, "r") as file:
+    with open(run_config_filename, "r") as file:
         config = yaml.load(file)
     grid_filename = Path(config["inputfiles"]["grid_filename"])
     setupfile = Path(config["outputdata"]["setup_filename"])
     dataset = Path(config["outputdata"]["zarrbasedir"])
+    if n is not None:  # the plotting script replaces {run} by 1..ensemble_size
+        setupfile = setupfile.with_name(setupfile.name.replace(f"_run{n}", "_run{run}"))
+        dataset = dataset.with_name(dataset.name.replace(f"_run{n}", "_run{run}"))
 
     # equivalent to ``import shima2009_plotting`` followed by
     # ``shima2009_plotting.main(path2CLEO, savefigpath, ...)``
@@ -250,6 +302,7 @@ def plot_results(path2CLEO, config_filename, savefigpath, kernel):
         f"--setupfile={setupfile}",
         f"--dataset={dataset}",
         f"--kernel={kernel}",
+        f"--ensemble_size={ensemble_size}",
     ]
     print(" ".join([str(c) for c in cmd]))
     subprocess.run(cmd, check=True)
@@ -277,13 +330,14 @@ for kernel, [config_filename, config_params] in kernel_configs.items():
             gen_gbxs,
             gen_supers,
             isfigures,
+            ensemble_size,
         )
 
     if args.do_run_executable:
         executable = (
             path2build / "examples" / "boxmodelcollisions" / "src" / executables[kernel]
         )
-        run_executable(executable, config_filename)
+        run_executable(executable, config_filename, ensemble_size)
 
     if args.do_plot_results:
-        plot_results(path2CLEO, config_filename, savefigpath, kernel)
+        plot_results(path2CLEO, config_filename, savefigpath, kernel, ensemble_size)

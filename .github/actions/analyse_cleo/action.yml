@@ -1,0 +1,53 @@
+name: analyse CLEO
+description: download run outputs, run an analysis command, upload the results
+
+inputs:
+  name:
+    description: name of the uploaded artifact
+    required: true
+  run_artifact:
+    description: name of the artifact with the run outputs, downloaded into build/
+    required: true
+  input_artifact:
+    description: name of an artifact with input files, downloaded into build/
+    default: ""
+  command:
+    description: analysis command, e.g. a plotting script or a pytest
+    required: true
+  results:
+    description: files to upload
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Setup cleopy
+      uses: ./.github/actions/setup_cleopy
+
+    - name: Download Input Files
+      if: inputs.input_artifact != ''
+      uses: actions/download-artifact@v8
+      with:
+        name: ${{ inputs.input_artifact }}
+        path: build
+
+    - name: Download Run Outputs
+      uses: actions/download-artifact@v8
+      with:
+        name: ${{ inputs.run_artifact }}
+        path: build
+
+    - name: Analyse
+      shell: bash
+      run: |
+        export PYTHONPATH=examples/exampleplotting/plotcleo MPLBACKEND=Agg
+        ${{ inputs.command }}
+
+    - name: Upload Results
+      if: ${{ !cancelled() }} # keep the results even when a test fails
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ inputs.name }}
+        path: ${{ inputs.results }}
+        if-no-files-found: error
+        retention-days: 7
