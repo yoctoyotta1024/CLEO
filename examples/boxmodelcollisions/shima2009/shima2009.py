@@ -153,16 +153,6 @@ def run_filename(filename, n):
     return filename.with_name(f"{filename.stem}_run{n}{filename.suffix}")
 
 
-def output_paths(config_filename):
-    """setup file and dataset of one run, as in its config"""
-    yaml = YAML()
-    with open(config_filename, "r") as file:
-        config = yaml.load(file)
-    setupfile = Path(config["outputdata"]["setup_filename"])
-    dataset = Path(config["outputdata"]["zarrbasedir"])
-    return setupfile, dataset
-
-
 def inputfiles(
     path2CLEO,
     path2build,
@@ -261,7 +251,11 @@ def run_executable(executable, config_filename, ensemble_size=1):
     """For an ensemble, runs the executable once per run with that run's config"""
     for n in runs(ensemble_size):
         run_config_filename = run_filename(config_filename, n)
-        setupfile, dataset = output_paths(run_config_filename)
+        yaml = YAML()
+        with open(run_config_filename, "r") as file:
+            config = yaml.load(file)
+        setupfile = Path(config["outputdata"]["setup_filename"])
+        dataset = Path(config["outputdata"]["zarrbasedir"])
 
         ### --- delete any existing output dataset and setup files --- ###
         setupfile.unlink(missing_ok=True)
@@ -291,7 +285,8 @@ def plot_results(path2CLEO, config_filename, savefigpath, kernel, ensemble_size=
     with open(run_config_filename, "r") as file:
         config = yaml.load(file)
     grid_filename = Path(config["inputfiles"]["grid_filename"])
-    setupfile, dataset = output_paths(run_config_filename)
+    setupfile = Path(config["outputdata"]["setup_filename"])
+    dataset = Path(config["outputdata"]["zarrbasedir"])
     if n is not None:  # the plotting script replaces {run} by 1..ensemble_size
         setupfile = setupfile.with_name(setupfile.name.replace(f"_run{n}", "_run{run}"))
         dataset = dataset.with_name(dataset.name.replace(f"_run{n}", "_run{run}"))
