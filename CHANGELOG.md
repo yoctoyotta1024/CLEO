@@ -2,6 +2,36 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.85.0](https://github.com/yoctoyotta1024/CLEO/compare/df1b618c2fd99b3aaa02f70eb3c56c4fd5a20a6a..v0.85.0) - 2026-12-16
+#### Features
+- own initial superdroplets per ensemble member in shima2009 - ([05fd62f](https://github.com/yoctoyotta1024/CLEO/commit/05fd62f6884795b0a03ef1a7068dd587ed4ddc5e)) - Harshada Balasubramanian
+- plot all ensemble in one plot - ([be817ee](https://github.com/yoctoyotta1024/CLEO/commit/be817eeaaf0004b4fdc09ab39654ed214cfac1c7)) - Harshada Balasubramanian
+#### Bug Fixes
+- pass ensemble_size to shima2009 plotting main - ([b41ace7](https://github.com/yoctoyotta1024/CLEO/commit/b41ace780225cad4586893578eb565d888401976)) - Harshada Balasubramanian
+#### Continuous Integration
+- remove unused cleopy input from run_cleo - ([0d6d0e6](https://github.com/yoctoyotta1024/CLEO/commit/0d6d0e6876cb7373c324b865c126904a6d48e671)) - Harshada Balasubramanian
+- generate 30 golovin input files, one per run - ([f21b0df](https://github.com/yoctoyotta1024/CLEO/commit/f21b0df6ce3cc174cfd57b2670441dee6b93d2e2)) - Harshada Balasubramanian
+- follow shima2009 move into its own folder and plot all 30 golovin runs - ([a3e5284](https://github.com/yoctoyotta1024/CLEO/commit/a3e5284c9ee33a2d97a7a491831fd63a7ff386b7)) - Harshada Balasubramanian
+- name golovin analysis artifacts analysis_golcolls_*, drop step summary - ([c9b964c](https://github.com/yoctoyotta1024/CLEO/commit/c9b964c7c78993ffe2871089285592969ba10f91)) - Harshada Balasubramanian
+- add golovin RMS pytest as a parallel analysis job - ([0f6c17c](https://github.com/yoctoyotta1024/CLEO/commit/0f6c17c8fa43ba9be315f9942319f0e272b06ca0)) - Harshada Balasubramanian
+- rename golovin plot artifact to plot_golcolls - ([12eb9ef](https://github.com/yoctoyotta1024/CLEO/commit/12eb9ef99ed278b511e9943c442a6d2d63d2efe7)) - Harshada Balasubramanian
+- name artifacts by stage and experiment - ([6263e17](https://github.com/yoctoyotta1024/CLEO/commit/6263e17137f9fb838e95a1dab4f9d2170b258585)) - Harshada Balasubramanian
+- plot only one golovin run - ([4e74af4](https://github.com/yoctoyotta1024/CLEO/commit/4e74af48d267dcf6b66bfe81c4c71856f0b2a4a7)) - Harshada Balasubramanian
+- move golovin plotting into its own analysis job - ([04640a9](https://github.com/yoctoyotta1024/CLEO/commit/04640a9d212e1763d3a29c841db3002a9607d09c)) - Harshada Balasubramanian
+- plot each golovin run with the shima2009 plotting script - ([fc18677](https://github.com/yoctoyotta1024/CLEO/commit/fc18677f9d967e498ee880ee1f714d56e4317b2f)) - Harshada Balasubramanian
+- generate golovin input files in parallel with the build - ([1c67a7e](https://github.com/yoctoyotta1024/CLEO/commit/1c67a7ebf66c4612de1770a7a8cb15aa6a8c02a8)) - Harshada Balasubramanian
+- run golovin experiment as a 30-seed ensemble - ([924da19](https://github.com/yoctoyotta1024/CLEO/commit/924da1903c49c05201972506246a351dea5ae8e1)) - Harshada Balasubramanian
+- run golovin box model as an experiment - ([df1b618](https://github.com/yoctoyotta1024/CLEO/commit/df1b618c2fd99b3aaa02f70eb3c56c4fd5a20a6a)) - Harshada Balasubramanian
+#### Refactoring
+- read the output paths from each run's config, drop output_paths - ([03e3ec6](https://github.com/yoctoyotta1024/CLEO/commit/03e3ec601320cab70ffb55e9db583ffafa5271aa)) - Harshada Balasubramanian
+- set each run's output files in inputfiles, with its config - ([209cb19](https://github.com/yoctoyotta1024/CLEO/commit/209cb19fcc2a33e422de44d3be2813bcda080733)) - Harshada Balasubramanian
+- name ensemble outputs like their configs and clearer names - ([382f204](https://github.com/yoctoyotta1024/CLEO/commit/382f204fa4c1c75b37f07a88a007057de5b87d18)) - Harshada Balasubramanian
+- name ensemble members by run, not seed - ([a7fb2d2](https://github.com/yoctoyotta1024/CLEO/commit/a7fb2d284e02bdf3999a3a5b05ba86b2add3ba75)) - Harshada Balasubramanian
+- loop over ensemble runs in the existing shima2009 functions - ([8401506](https://github.com/yoctoyotta1024/CLEO/commit/84015062a1fc75e6990ea1200f205c8daf380b34)) - Harshada Balasubramanian
+- use CLEO_PATH2BUILD instead of CLEO_BUILD in test_golovin - ([bc3c792](https://github.com/yoctoyotta1024/CLEO/commit/bc3c7924e8bd2c53c7283873c236689446bd2e68)) - Harshada Balasubramanian
+
+- - -
+
 ## [v0.84.0](https://github.com/yoctoyotta1024/CLEO/compare/4ec8ef83a3cbb4b82d58d9e7dc24a210ce6ab634..v0.84.0) - 2026-12-15
 #### Features
 - build the unit tests with build_compile_run_plot_cleo.sh - ([7faf32b](https://github.com/yoctoyotta1024/CLEO/commit/7faf32b8a28c0d73536a235930c36ab23cd4e680)) - Harshada Balasubramanian
