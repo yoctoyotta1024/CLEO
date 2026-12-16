@@ -23,5 +23,6 @@ Contents:
    :maxdepth: 1
 
    contributing
+   ci
    good_code
    ourdocs
