@@ -52,8 +52,9 @@ NBINS = 500
 
 def rms_errors(run):
     """RMS of (CLEO - analytical) mass density at each time in TIMES for one run folder"""
-    setupfile = run / "shima2009_golovin_setup.txt"
-    dataset = run / "shima2009_golovin_sol.zarr"
+    n = run.name.split("run")[1]  # bin_1_run<n>
+    setupfile = run / f"shima2009_golovin_setup_run{n}.txt"
+    dataset = run / f"shima2009_golovin_sol_run{n}.zarr"
 
     config = pysetuptxt.get_config(setupfile, nattrs=3, isprint=False)
     consts = pysetuptxt.get_consts(setupfile, isprint=False)

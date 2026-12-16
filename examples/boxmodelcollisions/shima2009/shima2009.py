@@ -153,17 +153,13 @@ def run_filename(filename, n):
     return filename.with_name(f"{filename.stem}_run{n}{filename.suffix}")
 
 
-def output_paths(config_filename, n):
-    """setup file and dataset of one run: as in its config, or for a run of an
-    ensemble renamed like its config, e.g. shima2009_golovin_sol_run3.zarr"""
+def output_paths(config_filename):
+    """setup file and dataset of one run, as in its config"""
     yaml = YAML()
     with open(config_filename, "r") as file:
         config = yaml.load(file)
     setupfile = Path(config["outputdata"]["setup_filename"])
     dataset = Path(config["outputdata"]["zarrbasedir"])
-    if n is not None and not setupfile.stem.endswith(f"_run{n}"):
-        setupfile = run_filename(setupfile, n)
-        dataset = run_filename(dataset, n)
     return setupfile, dataset
 
 
@@ -184,8 +180,9 @@ def inputfiles(
     isfigures,
     ensemble_size=1,
 ):
-    """For an ensemble, each run gets its own config and its own initial
-    superdroplets file. The grid is the same for every run, so it is made only once."""
+    """For an ensemble, each run gets its own config, initial superdroplets file,
+    setup file and dataset, e.g. shima2009_golovin_sol_run3.zarr. The grid is the
+    same for every run, so it is made only once."""
     from cleopy import editconfigfile
 
     ### --- ensure build, share and bin directories exist --- ###
@@ -204,9 +201,13 @@ def inputfiles(
         run_config_params = config_params
         if n is not None:
             initsupers = run_filename(config_params["initsupers_filename"], n)
+            setupfile = run_filename(config_params["setup_filename"], n)
+            dataset = run_filename(config_params["zarrbasedir"], n)
             run_config_params = config_params | {
                 "seed": n,
                 "initsupers_filename": str(initsupers),
+                "setup_filename": str(setupfile),
+                "zarrbasedir": str(dataset),
             }
 
         ### --- copy src_config_filename into tmp and edit parameters --- ###
@@ -257,18 +258,10 @@ def inputfiles(
 
 
 def run_executable(executable, config_filename, ensemble_size=1):
-    """For an ensemble, runs the executable once per run with that run's config,
-    each writing its own setup file and dataset (see output_paths)"""
-    from cleopy import editconfigfile
-
+    """For an ensemble, runs the executable once per run with that run's config"""
     for n in runs(ensemble_size):
         run_config_filename = run_filename(config_filename, n)
-        setupfile, dataset = output_paths(run_config_filename, n)
-        if n is not None:
-            editconfigfile.edit_config_params(
-                run_config_filename,
-                {"setup_filename": str(setupfile), "zarrbasedir": str(dataset)},
-            )
+        setupfile, dataset = output_paths(run_config_filename)
 
         ### --- delete any existing output dataset and setup files --- ###
         setupfile.unlink(missing_ok=True)
@@ -298,7 +291,7 @@ def plot_results(path2CLEO, config_filename, savefigpath, kernel, ensemble_size=
     with open(run_config_filename, "r") as file:
         config = yaml.load(file)
     grid_filename = Path(config["inputfiles"]["grid_filename"])
-    setupfile, dataset = output_paths(run_config_filename, n)
+    setupfile, dataset = output_paths(run_config_filename)
     if n is not None:  # the plotting script replaces {run} by 1..ensemble_size
         setupfile = setupfile.with_name(setupfile.name.replace(f"_run{n}", "_run{run}"))
         dataset = dataset.with_name(dataset.name.replace(f"_run{n}", "_run{run}"))

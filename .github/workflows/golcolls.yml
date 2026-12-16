@@ -53,8 +53,8 @@ jobs:
             uv run python examples/boxmodelcollisions/shima2009/shima2009_plotting.py
             --path2CLEO=${PWD} --kernel=golovin --savefigpath=build --ensemble_size=30
             --grid_filename=build/share/shima2009_dimlessGBxboundaries.dat
-            --setupfile=build/bin_1_run{run}/shima2009_golovin_setup.txt
-            --dataset=build/bin_1_run{run}/shima2009_golovin_sol.zarr
+            --setupfile=build/bin_1_run{run}/shima2009_golovin_setup_run{run}.txt
+            --dataset=build/bin_1_run{run}/shima2009_golovin_sol_run{run}.zarr
           results: build/golovin_validation.png
 
   analysis_rms:
