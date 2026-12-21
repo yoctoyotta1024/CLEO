@@ -1,0 +1,36 @@
+# Pipeline of the DKRZ GitLab project for CLEO's GPU tests on Levante.
+# Layout follows ICON's .gitlab-ci.yml (BSD-3-Clause, icon-model.org).
+
+spec:
+  inputs:
+    unit:
+      type: boolean
+      default: true
+      description: >-
+        add the unit stage to the pipeline (ignored for pipelines started from GitHub)
+---
+
+workflow:
+  auto_cancel:
+    on_new_commit: none
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "trigger"
+      auto_cancel:
+        on_new_commit: interruptible
+
+stages:
+  - unit
+
+default:
+  interruptible: true
+
+variables:
+  CLEO_CI_UNIT: "$[[ inputs.unit ]]"
+
+include:
+  - project: 'anw_dienste/ci-templates'
+    file: '.slurm-ci.yml'
+  # Unit stage:
+  - local: .gitlab/ci/unit.yml
